@@ -1,0 +1,54 @@
+# Contributing to CSharp Caddie
+
+CSharp Caddie welcomes corrections, counterexamples, new C# techniques, combinations, and well-documented failed ideas.
+
+## Before proposing a technique
+
+Check that the contribution:
+
+- concerns C# rather than a different language or a C#-inspired golfing dialect;
+- demonstrates a concrete source-length opportunity;
+- declares whether it compares an expression, statement, function, or program;
+- states all required type, input, side-effect, overflow, culture, encoding, compiler, and runtime constraints;
+- does not describe production-code readability or speed as though those were code-golf scores;
+- identifies the source or inspiration when the contribution is not independently derived.
+
+Ideas without a demonstrated saving may still belong under `research/candidates/`.
+
+## Writing an entry
+
+Start from [`templates/technique-template.md`](templates/technique-template.md). Group variants that share the same underlying mechanism and constraints. Split techniques when their reasoning or failure modes differ materially.
+
+Use the canonical terms from [`GLOSSARY.md`](GLOSSARY.md): **baseline**, **golfed variant**, **constraint**, **measurement scope**, and **equivalence domain**.
+
+## Evidence and status
+
+Do not overstate validation:
+
+- `draft` means captured but not reviewed;
+- `syntax-reviewed` means reviewed against known C# rules but not necessarily compiled here;
+- `compiled`, `tested`, and `verified` require corresponding evidence.
+
+During the documentation-first phase, most new entries will be `draft` or `syntax-reviewed`.
+
+## Source and license rules
+
+By contributing original content, you agree to provide it under the repository’s MIT license. That does not relicense third-party content.
+
+- Do not copy prose or distinctive solutions from another source.
+- Explain techniques in your own words and use an independently constructed minimal example.
+- Link the source that inspired or documented a non-obvious technique.
+- Follow the source’s attribution and share-alike requirements where applicable.
+- Never add private contact details or unapproved correspondence.
+
+## Pull-request checklist
+
+- [ ] The page uses the template and valid metadata fields.
+- [ ] The measurement scope is explicit.
+- [ ] Counts refer to the exact snippets shown.
+- [ ] Constraints and at least one failure mode are documented.
+- [ ] Version requirements are stated.
+- [ ] Related techniques and useful combinations are linked where possible.
+- [ ] Sources and provenance are recorded.
+- [ ] The claimed status matches the evidence.
+
