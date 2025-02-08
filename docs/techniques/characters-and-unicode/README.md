@@ -1,0 +1,70 @@
+---
+title: Character arithmetic and Unicode source costs
+status: syntax-reviewed
+categories: [characters-and-unicode]
+mechanisms: [type-system, encoding]
+language-min: "1.0"
+runtime-min: null
+reference-language: "14"
+reference-runtime: ".NET 10"
+measurement-scopes: [expression, statement, function]
+level: intermediate
+applicability: common-constraint
+risk: assumption-sensitive
+obscurity: uncommon
+impact: data-dependent
+sources: []
+---
+
+# Character arithmetic and Unicode source costs
+
+C# `char` values are 16-bit UTF-16 code units and implicitly convert to several numeric types.
+
+## ASCII digit conversion
+
+```csharp
+c-'0'
+```
+
+```csharp
+c-48
+```
+
+| Variant | Scope | Characters | UTF-8 bytes |
+|---|---|---:|---:|
+| Baseline | expression | 5 | 5 |
+| Golfed | expression | 4 | 4 |
+| Saving | | 1 | 1 |
+
+Both require `c` to be an ASCII digit when the intended result is 0 through 9. `char.GetNumericValue` has broader Unicode semantics and is not equivalent.
+
+Reading one digit can combine input and conversion:
+
+```csharp
+Console.Read()-48
+```
+
+This does not parse multi-digit, signed, or whitespace-prefixed numbers.
+
+## Character literals as integer constants
+
+```csharp
+int n='A';
+```
+
+sets `n` to the UTF-16 value 65. A non-ASCII character literal can look shorter than a decimal constant while using more UTF-8 source bytes.
+
+## Escape forms
+
+Regular C# literals support short control escapes such as `\0`, `\n`, `\r`, `\t`, and, from C# 13, `\e`. Hex escape `\x` consumes one to four hexadecimal digits, which can make a following hexadecimal-looking character part of the same escape. Fixed-width `\u` avoids that ambiguity at a larger source cost.
+
+## Unicode layers
+
+Keep three different units separate:
+
+- UTF-8 bytes in the source file;
+- Unicode scalar values in the source text;
+- UTF-16 code units stored by `string` and `char` at runtime.
+
+A scalar value outside the Basic Multilingual Plane occupies two `char` positions in a .NET string and four bytes in UTF-8 source.
+
