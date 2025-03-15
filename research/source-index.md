@@ -15,13 +15,46 @@ This is a provenance and research queue, not a finished bibliography. Links here
 - [Bitwise and shift operators](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/bitwise-and-shift-operators)
 - [LINQ overview](https://learn.microsoft.com/dotnet/csharp/linq/)
 - [`System.Numerics.BitOperations`](https://learn.microsoft.com/dotnet/api/system.numerics.bitoperations)
+- [`Int32.PopCount`](https://learn.microsoft.com/dotnet/api/system.int32.popcount)
+- [`Int32.RotateLeft`](https://learn.microsoft.com/dotnet/api/system.int32.rotateleft)
+- [`Math.DivRem`](https://learn.microsoft.com/dotnet/api/system.math.divrem)
+- [`Enumerable.Order`](https://learn.microsoft.com/dotnet/api/system.linq.enumerable.order)
+- [`Enumerable.Index`](https://learn.microsoft.com/dotnet/api/system.linq.enumerable.index)
+- [`Enumerable.CountBy`](https://learn.microsoft.com/dotnet/api/system.linq.enumerable.countby)
+- [`Enumerable.AggregateBy`](https://learn.microsoft.com/dotnet/api/system.linq.enumerable.aggregateby)
 - [Standard numeric format strings](https://learn.microsoft.com/dotnet/standard/base-types/standard-numeric-format-strings)
+
+## Modern language specifications
+
+- [C# 14 null-conditional assignment](https://learn.microsoft.com/dotnet/csharp/language-reference/proposals/csharp-14.0/null-conditional-assignment)
+- [C# 14 first-class span types](https://learn.microsoft.com/dotnet/csharp/language-reference/proposals/csharp-14.0/first-class-span-types)
+- [C# 12 aliases for any type](https://learn.microsoft.com/dotnet/csharp/language-reference/proposals/csharp-12.0/using-alias-types)
+- [C# lambda expressions and natural types](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/lambda-expressions)
+- [C# primary constructors](https://learn.microsoft.com/dotnet/csharp/whats-new/tutorials/primary-constructors)
+- [`using` directives, aliases, and static imports](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/using-directive)
+- [Delegates](https://learn.microsoft.com/dotnet/csharp/programming-guide/delegates/)
+- [Floating-point arithmetic and division by zero](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/arithmetic-operators)
+- [Shift-count masking](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/right-shift-operator)
+- [Checked and unchecked arithmetic](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/checked-and-unchecked)
+- [Exception-handling statements](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/exception-handling-statements)
 
 ## Community starting points
 
 - [Code Golf wiki](https://github.com/code-golf/code-golf/wiki)
 - [Tips for golfing in C#](https://codegolf.stackexchange.com/questions/173/tips-for-code-golfing-in-c)
 - [General code-golf tips](https://codegolf.stackexchange.com/questions/5285/tips-for-golfing-in-all-languages)
+- [Acer's brute-force C# hash in “Calculate Bloons RBE”](https://codegolf.stackexchange.com/a/260082)
+- [A public C# loop-packing example in “Leibniz golf”](https://codegolf.stackexchange.com/a/49139)
+- [Milk and Scepheo's unsafe pointer expression in “Is it a Bumpy Word?”](https://codegolf.stackexchange.com/a/93042)
+- [code.golf execution, scoring, API, and solution-visibility rules](https://code.golf/about)
+
+## Research foundations
+
+- [Stochastic Superoptimization](https://arxiv.org/abs/1211.0557)
+- [Conditionally Correct Superoptimization](https://theory.stanford.edu/~aiken/publications/papers/oopsla15a.pdf)
+- [Enhanced Enumeration Techniques for Syntax-Guided Synthesis of Bit-Vector Manipulations](https://doi.org/10.1145/3632913)
+- [egg: Fast and Extensible Equality Saturation](https://arxiv.org/abs/2004.03082)
+- [Equality Saturation: A New Approach to Optimization](https://www.cs.cornell.edu/~ross/publications/eqsat/)
 
 Stack Exchange contributions use CC BY-SA versions determined by contribution date. Use these pages for discovery and provenance; do not copy their content into MIT-licensed project text without satisfying the applicable license.
 

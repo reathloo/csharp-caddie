@@ -2,6 +2,14 @@
 
 Techniques are grouped by the mechanism a golfer needs to understand, not merely by the token that happens to become shorter.
 
+Every example should label its longer comparison form **Baseline** and its shorter candidate **Golfed variant** immediately above the corresponding code block. Explain differences in their valid domains before claiming equivalence. If the page includes a comparison table, collect the table or tables in a measurement section at the very end of that page. This keeps the mechanism and caveats readable before the score summary.
+
+## Advanced focus
+
+- [Advanced and obscure techniques](advanced-and-obscure/README.md)
+
+This is the primary research frontier. It contains compiled modern-language shortcuts, primitive generic-math APIs, non-obvious compound-assignment semantics, modern LINQ operators, and packed truth-table representations.
+
 ## Foundations
 
 - [Declarations and types](declarations-and-types/README.md)
