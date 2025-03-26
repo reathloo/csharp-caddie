@@ -4,6 +4,8 @@
 
 C# Caddie is a practical, C#-only reference for making source code shorter under explicit code-golf rules. It collects both familiar shortcuts and unusual language, library, arithmetic, encoding, and algorithmic techniques—with the constraints that decide whether each transformation is actually valid.
 
+The editorial focus is deliberately advanced: foundational entries establish vocabulary, while new research prioritizes obscure compiler behavior, modern runtime APIs, packed representations, and transformations that are unlikely to be obvious to an ordinary C# developer.
+
 > [!IMPORTANT]
 > This project is in its documentation-first foundation phase. Examples marked `syntax-reviewed` have not necessarily been compiled or exhaustively tested yet. Treat every constraint as part of the technique.
 
@@ -11,6 +13,7 @@ C# Caddie is a practical, C#-only reference for making source code shorter under
 
 - [Start learning code golf](docs/getting-started/README.md)
 - [Browse techniques by category](docs/techniques/README.md)
+- [Go directly to advanced and obscure techniques](docs/techniques/advanced-and-obscure/README.md)
 - [Combine techniques in larger transformations](docs/combinations/README.md)
 - [Avoid common false optimizations](docs/pitfalls/README.md)
 - [Understand measurement and terminology](docs/reference/README.md)
@@ -49,7 +52,7 @@ C# Caddie distinguishes four scopes:
 - **Function** — the submitted function or lambda under a stated signature
 - **Program** — the complete source file under a stated build profile
 
-Character counts and UTF-8 byte counts are recorded separately. Scores from different scopes are not directly comparable. See [Rules and measurement](docs/getting-started/rules-and-measurement.md).
+Character counts and UTF-8 byte counts are recorded separately. Scores from different scopes are not directly comparable. See [Challenge contracts, correctness, and measurement](docs/getting-started/concepts-and-measurement.md).
 
 ## Reference environment
 
