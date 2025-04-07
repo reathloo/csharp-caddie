@@ -20,11 +20,13 @@ sources: []
 
 ## Expression-bodied functions
 
-A function containing only a returned expression can replace a block and `return`:
+### Baseline
 
 ```csharp
 int F(int x){return x*x;}
 ```
+
+### Golfed variant
 
 ```csharp
 int F(int x)=>x*x;
@@ -34,11 +36,13 @@ The expression-bodied form cannot directly contain multiple statements, although
 
 ## Local functions versus delegates
 
+### Baseline
+
 ```csharp
 int F(int x)=>x*x;
 ```
 
-and:
+### Golfed variant
 
 ```csharp
 Func<int,int>f=x=>x*x;
@@ -48,7 +52,13 @@ have different declaration, invocation, capture, and type costs. Lambdas are par
 
 ## Method groups
 
-When a lambda only forwards compatible arguments, a method group can remove the parameter and arrow:
+### Baseline
+
+```csharp
+a.Select(x=>int.Parse(x))
+```
+
+### Golfed variant
 
 ```csharp
 a.Select(int.Parse)
@@ -60,6 +70,14 @@ Overload resolution must still identify one compatible method.
 
 Recursion can replace loop syntax when the problem already has a compact recurrence:
 
+### Baseline
+
+```csharp
+int F(int n){var r=1;while(n>1)r*=n--;return r;}
+```
+
+### Golfed variant
+
 ```csharp
 int F(int n)=>n<2?1:n*F(n-1);
 ```
@@ -68,11 +86,18 @@ Declaration and call costs usually make recursion poor for simple counting. Deep
 
 ## Shared temporary variables
 
-An outer variable can capture an intermediate expression:
+An outer variable can capture an intermediate expression. The following candidate is usually longer in isolation, but may become shorter when the same temporary is reused elsewhere in the complete function.
+
+### Baseline
 
 ```csharp
-int n;
-int S(int c)=>(n=c-48)*n;
+int S(int c)=>(c-48)*(c-48);
+```
+
+### Candidate variant (requires reuse elsewhere)
+
+```csharp
+int n;int S(int c)=>(n=c-48)*n;
 ```
 
 This changes scope and introduces shared mutable state. It may break recursion, reentrancy, concurrency, or multiple evaluations even when it saves source locally.

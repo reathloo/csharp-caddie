@@ -18,35 +18,54 @@ sources: []
 
 # Character arithmetic and Unicode source costs
 
+Advanced continuation: [ASCII low-bit projections as parsers and case folders](../advanced-and-obscure/ascii-low-bit-projections.md).
+
 C# `char` values are 16-bit UTF-16 code units and implicitly convert to several numeric types.
 
 ## ASCII digit conversion
+
+### Baseline
 
 ```csharp
 c-'0'
 ```
 
+### Golfed variant
+
 ```csharp
 c-48
 ```
 
-| Variant | Scope | Characters | UTF-8 bytes |
-|---|---|---:|---:|
-| Baseline | expression | 5 | 5 |
-| Golfed | expression | 4 | 4 |
-| Saving | | 1 | 1 |
 
 Both require `c` to be an ASCII digit when the intended result is 0 through 9. `char.GetNumericValue` has broader Unicode semantics and is not equivalent.
 
-Reading one digit can combine input and conversion:
+For a line containing exactly one ASCII digit, parsing the line is the general form:
+
+### Baseline
+
+```csharp
+int.Parse(Console.ReadLine())
+```
+
+### Golfed variant
+
+Reading the first character and subtracting its code point combines input and conversion:
 
 ```csharp
 Console.Read()-48
 ```
 
-This does not parse multi-digit, signed, or whitespace-prefixed numbers.
+This is equivalent only when the line contains exactly one ASCII digit and the program does not need the unread line terminator later. It does not parse multi-digit, signed, or whitespace-prefixed numbers.
 
 ## Character literals as integer constants
+
+### Baseline
+
+```csharp
+int n=65;
+```
+
+### Golfed variant
 
 ```csharp
 int n='A';
@@ -56,7 +75,21 @@ sets `n` to the UTF-16 value 65. A non-ASCII character literal can look shorter 
 
 ## Escape forms
 
-Regular C# literals support short control escapes such as `\0`, `\n`, `\r`, `\t`, and, from C# 13, `\e`. Hex escape `\x` consumes one to four hexadecimal digits, which can make a following hexadecimal-looking character part of the same escape. Fixed-width `\u` avoids that ambiguity at a larger source cost.
+Regular C# literals support short control escapes such as `\0`, `\n`, `\r`, `\t`, and, from C# 13, `\e`. Compared with a Unicode escape, a short escape is often the golfed form:
+
+### Baseline
+
+```csharp
+"\u000A"
+```
+
+### Golfed variant
+
+```csharp
+"\n"
+```
+
+Hex escape `\x` consumes one to four hexadecimal digits, which can make a following hexadecimal-looking character part of the same escape. Fixed-width `\u` avoids that ambiguity at a larger source cost.
 
 ## Unicode layers
 
@@ -68,3 +101,12 @@ Keep three different units separate:
 
 A scalar value outside the Basic Multilingual Plane occupies two `char` positions in a .NET string and four bytes in UTF-8 source.
 
+## Measurement summary
+
+### ASCII digit conversion
+
+| Form | Scope | Characters | UTF-8 bytes |
+|---|---|---:|---:|
+| Baseline | expression | 5 | 5 |
+| Golfed variant | expression | 4 | 4 |
+| Saving | | 1 | 1 |

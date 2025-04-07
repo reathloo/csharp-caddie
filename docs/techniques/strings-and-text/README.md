@@ -18,13 +18,19 @@ sources: []
 
 # String slicing, construction, and transformation
 
+Advanced continuations: [inverse string lookups](../advanced-and-obscure/inverse-string-lookups.md) and [unsafe pointer walking with terminator sentinels](../advanced-and-obscure/unsafe-pointer-sentinels.md).
+
 ## Ranges and indexes from the end
 
 Modern C# can replace common substring and last-element forms:
 
+### Baseline
+
 ```csharp
 s.Substring(1)
 ```
+
+### Golfed variant
 
 ```csharp
 s[1..]
@@ -32,9 +38,13 @@ s[1..]
 
 and:
 
+### Baseline
+
 ```csharp
 s[s.Length-1]
 ```
+
+### Golfed variant
 
 ```csharp
 s[^1]
@@ -44,23 +54,47 @@ The last-element form requires a non-empty string. A range over `string` produce
 
 ## Stream reverse output instead of constructing a string
 
-When only output is required:
+When only output is required, compare direct reverse output with constructing a reversed string.
+
+### Baseline
 
 ```csharp
-for(int i=s.Length;i-->0;)Console.Write(s[i]);
+Console.Write(new string(s.Reverse().ToArray()));Console.WriteLine();
+```
+
+### Golfed variant
+
+```csharp
+for(int i=s.Length;i-->0;)Console.Write(s[i]);Console.WriteLine();
 ```
 
 can avoid the source and runtime cost of building a reversed string through LINQ. It is not equivalent when the reversed string is needed as a value.
 
 ## Repeat one character
 
+### Baseline
+
 ```csharp
-new string('0',n)
+var s="";for(int i=0;i<n;i++)s+='0';
 ```
 
-can replace a loop that appends or prints the same character `n` times. The best form depends on whether the result must be stored, written once, or interleaved with other output.
+### Golfed variant
+
+```csharp
+var s=new string('0',n);
+```
+
+For non-negative `n`, both forms assign the same string. The constructor replaces repeated concatenation; it does not directly replace a program that must interleave each character with other output.
 
 ## Convert to a string through concatenation
+
+### Baseline
+
+```csharp
+x.ToString()
+```
+
+### Golfed variant
 
 ```csharp
 x+""
@@ -71,6 +105,14 @@ can be shorter than `x.ToString()`. The two forms differ for `null`, custom oper
 ## Concatenate without a separator
 
 For a sequence of strings:
+
+### Baseline
+
+```csharp
+string.Join("",a)
+```
+
+### Golfed variant
 
 ```csharp
 string.Concat(a)

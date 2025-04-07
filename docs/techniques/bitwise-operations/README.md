@@ -22,11 +22,27 @@ Bit operations are valuable when the problem already has binary structure. They 
 
 ## Isolate or clear the lowest set bit
 
+### Baseline
+
+```csharp
+x&(~x+1)
+```
+
+### Golfed variant
+
 ```csharp
 x&-x
 ```
 
 isolates the least significant set bit. The expression depends on two’s-complement arithmetic and has checked-overflow concerns for the minimum signed value.
+
+### Baseline
+
+```csharp
+x-(x&-x)
+```
+
+### Golfed variant
 
 ```csharp
 x&(x-1)
@@ -42,7 +58,15 @@ The positivity guard is necessary because zero otherwise passes the bit test.
 
 ## Sign mask
 
-For a 32-bit signed `int`:
+For a 32-bit signed `int`, compare a conditional sign result with an arithmetic sign mask.
+
+### Baseline
+
+```csharp
+x<0?-1:0
+```
+
+### Golfed variant
 
 ```csharp
 x>>31
@@ -56,6 +80,14 @@ C# 11 added `>>>` for a logical right shift that fills with zero bits. `>>` and 
 
 For non-negative integers:
 
+### Baseline
+
+```csharp
+x%8
+```
+
+### Golfed variant
+
 ```csharp
 x&7
 ```
@@ -66,7 +98,15 @@ For negative values, signed remainder and masking produce different results.
 
 ## Test an unsigned-sized range with a mask
 
-For signed integer `x`, the expression:
+For signed integer `x`, compare the explicit inclusive range test with a high-bit mask.
+
+### Baseline
+
+```csharp
+x>=0&&x<=7
+```
+
+### Golfed variant
 
 ```csharp
 (x&~7)==0
@@ -76,11 +116,18 @@ accepts exactly values 0 through 7. The mask leaves only bits above the lowest t
 
 ## Packed fields
 
-For a `char` or other integer value `v` containing two bytes:
+For an unsigned value `v` in the range `0..65535`, compare quotient/remainder extraction with shifts and masks.
+
+### Baseline
 
 ```csharp
-v>>8
-v&255
+v/256;v%256
+```
+
+### Golfed variant
+
+```csharp
+v>>8;v&255
 ```
 
 extract the high and low byte. The source cost of packing and decoding must be compared against the array or table it replaces.
@@ -88,4 +135,8 @@ extract the high and low byte. The source cost of packing and decoding must be c
 ## `BitOperations`
 
 `System.Numerics.BitOperations` supplies operations such as population count, leading/trailing zero count, rotations, and power-of-two rounding. These calls can replace longer manual algorithms, but method names, namespace access, and casts to `uint` or `ulong` are part of the measured scope.
+
+On .NET 7 and later, primitive types expose many of the same generic-math operations through much shorter calls such as `int.PopCount(x)` and `int.RotateLeft(x,n)`. See [Generic-math APIs directly on primitive types](../advanced-and-obscure/primitive-generic-math.md).
+
+For small fixed domains, a literal can encode an entire bitset or multi-valued table. See [Packed bitsets and multi-bit lookup literals](../advanced-and-obscure/packed-bitset-lookups.md).
 

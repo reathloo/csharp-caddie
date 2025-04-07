@@ -22,11 +22,13 @@ Changing the algorithm can save more source than shortening individual tokens.
 
 ## Merge passes
 
+### Baseline
+
 ```csharp
 for(int i=0;i<n;i++)A(i);for(int i=0;i<n;i++)B(i);
 ```
 
-may become:
+### Golfed variant
 
 ```csharp
 for(int i=0;i<n;i++){A(i);B(i);}

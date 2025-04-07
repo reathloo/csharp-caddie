@@ -20,7 +20,15 @@ sources: []
 
 ## Remove whitespace only at valid token boundaries
 
-C# often permits:
+Whitespace can disappear only when token boundaries remain intact.
+
+### Baseline
+
+```csharp
+int[] f(int[] a) => a;
+```
+
+### Golfed variant
 
 ```csharp
 int[]f(int[]a)=>a;
@@ -30,11 +38,13 @@ but `int a` cannot become `inta`, because that creates one identifier. Comments,
 
 ## Use precedence instead of redundant parentheses
 
+### Baseline
+
 ```csharp
 a+(b*c)
 ```
 
-can become:
+### Golfed variant
 
 ```csharp
 a+b*c
@@ -44,7 +54,21 @@ because multiplication binds more tightly than addition. Operators on the same p
 
 ## Target typing
 
-Expected types can shorten `new`, collection expressions, lambdas, `default`, and conditional expressions. A transformation may stop compiling when moved out of the context that supplied the target type.
+Expected types can shorten `new`, collection expressions, lambdas, `default`, and conditional expressions. Compare a standalone construction with the target-typed form:
+
+### Baseline
+
+```csharp
+List<int>a=new List<int>();
+```
+
+### Golfed variant
+
+```csharp
+List<int>a=new();
+```
+
+A transformation may stop compiling when moved out of the context that supplied the target type.
 
 ## Generic inference and overload resolution
 
@@ -58,11 +82,21 @@ C# accepts many Unicode identifier characters and Unicode escapes, but a non-ASC
 
 `@` allows a keyword to be used as an identifier, but the extra character rarely helps a fresh golf solution. It matters when a supplied API already exposes an awkward name.
 
-An enum member can sometimes be constructed from its known underlying value:
+An enum member can sometimes be constructed from its known underlying value. Compare a named constant with the numeric representation when the mapping is fixed by the challenge.
+
+### Baseline
+
+```csharp
+DayOfWeek.Sunday
+```
+
+### Golfed variant
 
 ```csharp
 (DayOfWeek)0
 ```
 
 This is valid only when the numeric mapping is part of the declared contract. The cast may still be longer than the member access in the complete context.
+
+Modern features with unusually large structural savings—natural lambda types, primary constructors, `field`, and null-conditional assignment—are collected in [Modern C# syntax with structural savings](../advanced-and-obscure/modern-language-shortcuts.md).
 

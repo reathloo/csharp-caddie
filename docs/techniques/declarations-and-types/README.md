@@ -34,31 +34,38 @@ int a=1;int b=2;
 int a=1,b=2;
 ```
 
-| Variant | Scope | Characters | UTF-8 bytes |
-|---|---|---:|---:|
-| Baseline | statements | 16 | 16 |
-| Golfed | statements | 12 | 12 |
-| Saving | | 4 | 4 |
 
 The declarators must use the same explicit type. An implicitly typed local declaration cannot contain multiple declarators, so `var a=1,b=2;` is invalid.
 
 ## Compare `var` with the actual type
 
-`var` saves source only when it is shorter than the inferred type and the initializer already provides enough information.
+`var` saves source only when it is shorter than the inferred type and the initializer already provides enough information. For a simple `int`, it is not shorter:
+
+### Baseline
 
 ```csharp
-Dictionary<int,string>a=new();
+int x=1;
 ```
 
-may benefit from target-typed `new`, while replacing `int` with `var` produces no local saving because both tokens have three characters.
+### Golfed variant
+
+```csharp
+var x=1;
+```
+
+Both declarations have the same local length because `int` and `var` are three characters. `var` also requires an initializer and does not mean dynamic typing.
 
 ## Target-typed construction
 
-When the destination supplies the type, C# 9 and later can omit it from construction:
+When the destination supplies the type, C# 9 and later can omit it from construction.
+
+### Baseline
 
 ```csharp
 List<int>a=new List<int>();
 ```
+
+### Golfed variant
 
 ```csharp
 List<int>a=new();
@@ -68,17 +75,19 @@ The target type must be known. A standalone `var a=new();` has no type to infer.
 
 ## Infer array element types
 
+### Baseline
+
 ```csharp
 new int[]{1,2}
 ```
 
-can become:
+### Golfed variant
 
 ```csharp
 new[]{1,2}
 ```
 
-when all elements have a compatible best common type. C# 12 collection expressions can be shorter in target-typed contexts:
+when all elements have a compatible best common type. C# 12 collection expressions are another target-typed candidate:
 
 ```csharp
 int[]a=[1,2];
@@ -88,11 +97,13 @@ but `var a=[1,2];` has no target type and is invalid.
 
 ## Reuse an initialized value
 
+### Baseline
+
 ```csharp
 int a=s.Length,b=s.Length;
 ```
 
-can become:
+### Golfed variant
 
 ```csharp
 int a=s.Length,b=a;
@@ -128,3 +139,12 @@ This may replace a temporary when swapping values, but tuple syntax is not autom
 - Same-type declarations can expose opportunities for reused initializers.
 - Type changes can remove one declaration cost while introducing casts elsewhere; measure the complete scope.
 
+## Measurement summary
+
+### Combine declarations of the same type
+
+| Form | Scope | Characters | UTF-8 bytes |
+|---|---|---:|---:|
+| Baseline | statements | 16 | 16 |
+| Golfed variant | statements | 12 | 12 |
+| Saving | | 4 | 4 |

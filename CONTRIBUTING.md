@@ -21,6 +21,8 @@ Start from [`templates/technique-template.md`](templates/technique-template.md).
 
 Use the canonical terms from [`GLOSSARY.md`](GLOSSARY.md): **baseline**, **golfed variant**, **constraint**, **measurement scope**, and **equivalence domain**.
 
+Label each compared code block locally as **Baseline** or **Golfed variant** so readers never have to infer which is which from the prose. Keep the measurement table at the very end of the page, after the explanation, constraints, counterexamples, combinations, and sources.
+
 ## Evidence and status
 
 Do not overstate validation:

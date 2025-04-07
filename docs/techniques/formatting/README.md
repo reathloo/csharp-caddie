@@ -22,10 +22,23 @@ sources: []
 
 ## Standard numeric formats
 
-Interpolation can request decimal padding or hexadecimal output:
+For a non-negative integer `x` with at most five digits, compare a manual zero prefix with the standard numeric format.
+
+### Baseline
+
+```csharp
+new string('0',5-x.ToString().Length)+x
+```
+
+### Golfed variant
 
 ```csharp
 $"{x:D5}"
+```
+
+Interpolation can also request hexadecimal or binary output:
+
+```csharp
 $"{x:X}"
 ```
 
@@ -33,7 +46,13 @@ Modern .NET also supports binary integer formatting with `B`/`b`. Version requir
 
 ## Custom positive, negative, and zero sections
 
-A custom numeric format can contain separate sections:
+### Baseline
+
+```csharp
+x>0?"positive":x<0?"negative":"zero"
+```
+
+### Golfed variant
 
 ```csharp
 $"{x:'positive';'negative';'zero'}"
@@ -43,8 +62,16 @@ This is formatting, not general control flow. Literal text, escaping rules, cult
 
 ## Join existing sequences
 
+### Baseline
+
 ```csharp
-string.Join(" ",a)
+string F(string[]a){var r="";for(int i=0;i<a.Length;i++){if(i>0)r+=" ";r+=a[i];}return r;}
+```
+
+### Golfed variant
+
+```csharp
+string F(string[]a)=>string.Join(" ",a);
 ```
 
 can replace a loop that writes separators. For exactly two values, concatenation or interpolation may be shorter. For an empty sequence, leading/trailing separator behavior can differ from a hand-written loop.

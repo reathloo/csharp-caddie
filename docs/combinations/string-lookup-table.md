@@ -18,13 +18,15 @@ sources: []
 
 # Replace an array-shaped table with a string lookup
 
-## Baseline shape
+## Replace the array representation
+
+### Baseline
 
 ```csharp
 new[]{'A','B','C','D','E'}[i]
 ```
 
-## String lookup
+### Golfed variant
 
 ```csharp
 "ABCDE"[i]
