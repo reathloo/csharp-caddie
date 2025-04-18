@@ -2,7 +2,9 @@
 
 Techniques are grouped by the mechanism a golfer needs to understand, not merely by the token that happens to become shorter.
 
-Every example should label its longer comparison form **Baseline** and its shorter candidate **Golfed variant** immediately above the corresponding code block. Explain differences in their valid domains before claiming equivalence. If the page includes a comparison table, collect the table or tables in a measurement section at the very end of that page. This keeps the mechanism and caveats readable before the score summary.
+Every example should label its longer comparison form **Baseline** and its shorter candidate **Golfed variant** immediately above the corresponding code block. Explain differences in their valid domains before claiming equivalence. Collect comparison tables near the end of the page, after the explanation and caveats. The complete entry metadata and sources form the final section.
+
+Each entry starts with one compact summary line for level, applicability, risk, and obscurity. This gives readers the useful classification at a glance without placing a tall metadata block before the actual technique.
 
 ## Advanced focus
 
