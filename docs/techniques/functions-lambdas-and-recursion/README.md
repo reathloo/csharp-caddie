@@ -1,22 +1,6 @@
----
-title: Functions, lambdas, method groups, and recursion
-status: syntax-reviewed
-categories: [functions-lambdas-and-recursion]
-mechanisms: [syntax, type-system, algorithm]
-language-min: "7.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [function, program]
-level: intermediate
-applicability: common-constraint
-risk: assumption-sensitive
-obscurity: uncommon
-impact: structural
-sources: []
----
-
 # Functions, lambdas, method groups, and recursion
+
+> **Level:** Intermediate · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 ## Expression-bodied functions
 
@@ -102,3 +86,15 @@ int n;int S(int c)=>(n=c-48)*n;
 
 This changes scope and introduces shared mutable state. It may break recursion, reentrancy, concurrency, or multiple evaluations even when it saves source locally.
 
+## Entry metadata
+
+- **Entry title:** Functions, lambdas, method groups, and recursion
+- **Status:** `syntax-reviewed`
+- **Categories:** `functions-lambdas-and-recursion`
+- **Mechanisms:** `syntax`, `type-system`, `algorithm`
+- **Minimum C#:** 7.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `function`, `program`
+- **Typical impact:** Structural
+- **Sources:** None recorded.

@@ -1,22 +1,6 @@
----
-title: Loop forms and control-flow placement
-status: syntax-reviewed
-categories: [control-flow-and-loops]
-mechanisms: [syntax, control-flow]
-language-min: "1.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [statement, function, program]
-level: intermediate
-applicability: common-constraint
-risk: assumption-sensitive
-obscurity: uncommon
-impact: structural
-sources: []
----
-
 # Loop forms and control-flow placement
+
+> **Level:** Intermediate · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 Advanced continuations: [exception-terminated iteration](../advanced-and-obscure/exception-terminated-iteration.md) and [side-effect expression weaving](../advanced-and-obscure/side-effect-expression-weaving.md).
 
@@ -140,3 +124,16 @@ Constraints include multiplication overflow, division by zero, stable dimensions
 | Baseline | statement | 12 | 12 |
 | Golfed variant | statement | 8 | 8 |
 | Saving | | 4 | 4 |
+
+## Entry metadata
+
+- **Entry title:** Loop forms and control-flow placement
+- **Status:** `syntax-reviewed`
+- **Categories:** `control-flow-and-loops`
+- **Mechanisms:** `syntax`, `control-flow`
+- **Minimum C#:** 1.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `statement`, `function`, `program`
+- **Typical impact:** Structural
+- **Sources:** None recorded.

@@ -1,22 +1,6 @@
----
-title: Assignment, increment, and Boolean operators
-status: syntax-reviewed
-categories: [operators-and-booleans]
-mechanisms: [syntax, control-flow]
-language-min: "1.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [expression, statement]
-level: foundational
-applicability: general
-risk: assumption-sensitive
-obscurity: familiar
-impact: local
-sources: []
----
-
 # Assignment, increment, and Boolean operators
+
+> **Level:** Foundational · **Applicability:** General · **Risk:** Assumption Sensitive · **Obscurity:** Familiar
 
 ## Compound assignment
 
@@ -181,3 +165,16 @@ This can replace two comparisons, but all tuple elements are evaluated and the f
 | Baseline | expression | 4 | 4 |
 | Golfed variant | expression | 3 | 3 |
 | Saving | | 1 | 1 |
+
+## Entry metadata
+
+- **Entry title:** Assignment, increment, and Boolean operators
+- **Status:** `syntax-reviewed`
+- **Categories:** `operators-and-booleans`
+- **Mechanisms:** `syntax`, `control-flow`
+- **Minimum C#:** 1.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `expression`, `statement`
+- **Typical impact:** Local
+- **Sources:** None recorded.

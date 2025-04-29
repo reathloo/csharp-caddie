@@ -1,22 +1,6 @@
----
-title: Runtime and project configuration
-status: syntax-reviewed
-categories: [runtime-and-project-configuration]
-mechanisms: [environment, compiler]
-language-min: "9.0"
-runtime-min: ".NET 5"
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [program]
-level: advanced
-applicability: narrow-special-case
-risk: implementation-dependent
-obscurity: uncommon
-impact: structural
-sources: []
----
-
 # Runtime and project configuration
+
+> **Level:** Advanced · **Applicability:** Narrow Special Case · **Risk:** Implementation Dependent · **Obscurity:** Uncommon
 
 Project configuration can remove source from one file by moving it elsewhere. That is valid only when the competition explicitly provides or excludes the configuration.
 
@@ -86,3 +70,15 @@ REPLs, challenge platforms, and function-submission judges can provide imports, 
 
 Pointers, `stackalloc`, `Span<T>`, `MemoryMarshal`, and `Unsafe` are research candidates until a complete example demonstrates a source-length benefit. Their availability can depend on compiler options, packages, and runtime version.
 
+## Entry metadata
+
+- **Entry title:** Runtime and project configuration
+- **Status:** `syntax-reviewed`
+- **Categories:** `runtime-and-project-configuration`
+- **Mechanisms:** `environment`, `compiler`
+- **Minimum C#:** 9.0
+- **Minimum runtime:** .NET 5
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `program`
+- **Typical impact:** Structural
+- **Sources:** None recorded.

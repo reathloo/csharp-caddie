@@ -1,22 +1,6 @@
----
-title: Arithmetic identities and range-dependent comparisons
-status: syntax-reviewed
-categories: [arithmetic-and-numerics]
-mechanisms: [arithmetic, syntax]
-language-min: "1.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [expression, statement]
-level: intermediate
-applicability: common-constraint
-risk: assumption-sensitive
-obscurity: uncommon
-impact: local
-sources: []
----
-
 # Arithmetic identities and range-dependent comparisons
+
+> **Level:** Intermediate · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 Advanced continuation: [floating sentinels, masked shifts, and overflow state machines](../advanced-and-obscure/numeric-domain-abuse.md).
 
@@ -135,3 +119,16 @@ equals `b-48`. The form can remove parentheses when used next to multiplication 
 | Baseline | expression | 4 | 4 |
 | Golfed variant | expression | 3 | 3 |
 | Saving | | 1 | 1 |
+
+## Entry metadata
+
+- **Entry title:** Arithmetic identities and range-dependent comparisons
+- **Status:** `syntax-reviewed`
+- **Categories:** `arithmetic-and-numerics`
+- **Mechanisms:** `arithmetic`, `syntax`
+- **Minimum C#:** 1.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `expression`, `statement`
+- **Typical impact:** Local
+- **Sources:** None recorded.

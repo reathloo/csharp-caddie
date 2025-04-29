@@ -1,22 +1,6 @@
----
-title: Output formatting as a shortening tool
-status: syntax-reviewed
-categories: [formatting, input-and-output]
-mechanisms: [library]
-language-min: "6.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [expression, statement, function, program]
-level: intermediate
-applicability: common-constraint
-risk: assumption-sensitive
-obscurity: uncommon
-impact: structural
-sources: []
----
-
 # Output formatting as a shortening tool
+
+> **Level:** Intermediate · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 .NET formatting can replace manual padding, base conversion, and sign-dependent branches.
 
@@ -80,3 +64,15 @@ can replace a loop that writes separators. For exactly two values, concatenation
 
 Decimal separators, signs, group separators, and some parsing/formatting results depend on the current culture. A golf solution may rely on a platform-guaranteed culture, but the constraint must be stated.
 
+## Entry metadata
+
+- **Entry title:** Output formatting as a shortening tool
+- **Status:** `syntax-reviewed`
+- **Categories:** `formatting`, `input-and-output`
+- **Mechanisms:** `library`
+- **Minimum C#:** 6.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `expression`, `statement`, `function`, `program`
+- **Typical impact:** Structural
+- **Sources:** None recorded.

@@ -1,22 +1,6 @@
----
-title: Algorithmic transformations
-status: syntax-reviewed
-categories: [algorithmic-transformations]
-mechanisms: [algorithm, arithmetic, control-flow]
-language-min: "1.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [function, program]
-level: advanced
-applicability: common-constraint
-risk: assumption-sensitive
-obscurity: uncommon
-impact: structural
-sources: []
----
-
 # Algorithmic transformations
+
+> **Level:** Advanced · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 Changing the algorithm can save more source than shortening individual tokens.
 
@@ -62,3 +46,15 @@ Include decoder cost and collision constraints in the comparison.
 
 A variable can sometimes serve multiple roles at different points in the algorithm. This reduces declarations but can force conversions, complicate evaluation order, and prevent other transformations. Measure the final combined form rather than the isolated reuse.
 
+## Entry metadata
+
+- **Entry title:** Algorithmic transformations
+- **Status:** `syntax-reviewed`
+- **Categories:** `algorithmic-transformations`
+- **Mechanisms:** `algorithm`, `arithmetic`, `control-flow`
+- **Minimum C#:** 1.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `function`, `program`
+- **Typical impact:** Structural
+- **Sources:** None recorded.

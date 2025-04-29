@@ -1,22 +1,6 @@
----
-title: Pattern matching and switch expressions
-status: syntax-reviewed
-categories: [pattern-matching]
-mechanisms: [syntax, type-system, control-flow]
-language-min: "8.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [expression, function]
-level: advanced
-applicability: common-constraint
-risk: assumption-sensitive
-obscurity: uncommon
-impact: structural
-sources: []
----
-
 # Pattern matching and switch expressions
+
+> **Level:** Advanced · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 Patterns can combine testing, destructuring, and binding, but their keywords are not automatically shorter than ordinary operators.
 
@@ -102,3 +86,15 @@ x switch{1=>a,2=>b,_=>c}
 
 This can replace value-producing `switch` statements or nested conditionals. Exhaustiveness, pattern order, and exception behavior are part of equivalence.
 
+## Entry metadata
+
+- **Entry title:** Pattern matching and switch expressions
+- **Status:** `syntax-reviewed`
+- **Categories:** `pattern-matching`
+- **Mechanisms:** `syntax`, `type-system`, `control-flow`
+- **Minimum C#:** 8.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `expression`, `function`
+- **Typical impact:** Structural
+- **Sources:** None recorded.
