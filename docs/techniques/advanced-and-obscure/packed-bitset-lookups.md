@@ -1,23 +1,6 @@
----
-title: Packed bitsets and multi-bit lookup literals
-status: compiled
-categories: [advanced-and-obscure, data-packing-and-lookups, bitwise-operations]
-mechanisms: [encoding, arithmetic, algorithm]
-language-min: "1.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [expression, function]
-level: expert
-applicability: narrow-special-case
-risk: assumption-sensitive
-obscurity: esoteric
-impact: data-dependent
-sources:
-  - "https://learn.microsoft.com/dotnet/csharp/language-reference/operators/bitwise-and-shift-operators"
----
-
 # Packed bitsets and multi-bit lookup literals
+
+> **Level:** Expert · **Applicability:** Narrow Special Case · **Risk:** Assumption Sensitive · **Obscurity:** Esoteric
 
 An integer literal can serve as a Boolean set, truth table, or small fixed-width lookup table. The decoder can be only a shift and mask.
 
@@ -119,3 +102,17 @@ The membership and two-bit lookup expressions were compiled and executed with .N
 | Baseline | expression | 17 | 17 |
 | Golfed variant | expression | 10 | 10 |
 | Saving | | 7 | 7 |
+
+## Entry metadata
+
+- **Entry title:** Packed bitsets and multi-bit lookup literals
+- **Status:** `compiled`
+- **Categories:** `advanced-and-obscure`, `data-packing-and-lookups`, `bitwise-operations`
+- **Mechanisms:** `encoding`, `arithmetic`, `algorithm`
+- **Minimum C#:** 1.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `expression`, `function`
+- **Typical impact:** Data Dependent
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/bitwise-and-shift-operators>

@@ -1,25 +1,6 @@
----
-title: Exceptions as loop sentinels and implicit bounds tests
-status: compiled
-categories: [advanced-and-obscure, control-flow-and-loops, algorithmic-transformations]
-mechanisms: [exceptions, control-flow, side-effects]
-language-min: "1.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [statement, function, program]
-level: expert
-applicability: narrow-special-case
-risk: exploit-like
-obscurity: esoteric
-impact: structural
-sources:
-  - "https://codegolf.stackexchange.com/questions/173/tips-for-code-golfing-in-c/"
-  - "https://learn.microsoft.com/dotnet/csharp/language-reference/statements/exception-handling-statements"
-  - "https://learn.microsoft.com/dotnet/csharp/language-reference/operators/member-access-operators"
----
-
 # Exceptions as loop sentinels and implicit bounds tests
+
+> **Level:** Expert · **Applicability:** Narrow Special Case · **Risk:** Exploit Like · **Obscurity:** Esoteric
 
 An array access already performs a bounds check. Under sufficiently narrow rules, its failure can replace the explicit loop condition.
 
@@ -84,3 +65,19 @@ An array variant was compiled and executed with .NET SDK 10.0.400 and C# 14. It 
 | Baseline | statement | 33 | 33 |
 | Golfed variant | statement | 32 | 32 |
 | Saving | | 1 | 1 |
+
+## Entry metadata
+
+- **Entry title:** Exceptions as loop sentinels and implicit bounds tests
+- **Status:** `compiled`
+- **Categories:** `advanced-and-obscure`, `control-flow-and-loops`, `algorithmic-transformations`
+- **Mechanisms:** `exceptions`, `control-flow`, `side-effects`
+- **Minimum C#:** 1.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `statement`, `function`, `program`
+- **Typical impact:** Structural
+- **Sources:**
+  - <https://codegolf.stackexchange.com/questions/173/tips-for-code-golfing-in-c/>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/statements/exception-handling-statements>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/member-access-operators>

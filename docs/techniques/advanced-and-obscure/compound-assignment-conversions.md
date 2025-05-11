@@ -1,23 +1,6 @@
----
-title: Compound assignment as an implicit cast and single evaluation
-status: compiled
-categories: [advanced-and-obscure, operators-and-booleans, declarations-and-types]
-mechanisms: [compiler, type-system, syntax]
-language-min: "1.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [statement, function]
-level: advanced
-applicability: common-constraint
-risk: assumption-sensitive
-obscurity: obscure
-impact: structural
-sources:
-  - "https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/expressions#12245-compound-assignment"
----
-
 # Compound assignment as an implicit cast and single evaluation
+
+> **Level:** Advanced · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Obscure
 
 Compound assignment is not merely textual shorthand for an ordinary assignment. C# applies an implicit conversion back to the left operand’s type and evaluates the left operand only once.
 
@@ -95,3 +78,17 @@ The `byte` example was compiled with .NET SDK 10.0.400 and C# 14.
 | Baseline | statement | 14 | 14 |
 | Golfed variant | statement | 5 | 5 |
 | Saving | | 9 | 9 |
+
+## Entry metadata
+
+- **Entry title:** Compound assignment as an implicit cast and single evaluation
+- **Status:** `compiled`
+- **Categories:** `advanced-and-obscure`, `operators-and-booleans`, `declarations-and-types`
+- **Mechanisms:** `compiler`, `type-system`, `syntax`
+- **Minimum C#:** 1.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `statement`, `function`
+- **Typical impact:** Structural
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/expressions#12245-compound-assignment>

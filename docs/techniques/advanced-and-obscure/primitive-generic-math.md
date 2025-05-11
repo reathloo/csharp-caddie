@@ -1,26 +1,6 @@
----
-title: Generic-math APIs directly on primitive types
-status: compiled
-categories: [advanced-and-obscure, arithmetic-and-numerics, bitwise-operations]
-mechanisms: [library, type-system, arithmetic]
-language-min: "11.0"
-runtime-min: ".NET 7"
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [expression, function]
-level: expert
-applicability: common-constraint
-risk: safe
-obscurity: obscure
-impact: structural
-sources:
-  - "https://learn.microsoft.com/dotnet/api/system.int32.popcount"
-  - "https://learn.microsoft.com/dotnet/api/system.int32.rotateleft"
-  - "https://learn.microsoft.com/dotnet/api/system.int32.divrem"
-  - "https://learn.microsoft.com/dotnet/api/system.numerics.ibinarynumber-1"
----
-
 # Generic-math APIs directly on primitive types
+
+> **Level:** Expert · **Applicability:** Common Constraint · **Risk:** Safe · **Obscurity:** Obscure
 
 Since .NET 7, primitive numeric types implement generic-math interfaces through public static methods. A golfer can call many operations directly on the C# keyword type instead of qualifying `Math` or `BitOperations`.
 
@@ -114,3 +94,20 @@ The listed `int` calls were compiled and executed with .NET SDK 10.0.400. Repres
 | Baseline | expression | 31 | 31 |
 | Golfed variant | expression | 15 | 15 |
 | Saving | | 16 | 16 |
+
+## Entry metadata
+
+- **Entry title:** Generic-math APIs directly on primitive types
+- **Status:** `compiled`
+- **Categories:** `advanced-and-obscure`, `arithmetic-and-numerics`, `bitwise-operations`
+- **Mechanisms:** `library`, `type-system`, `arithmetic`
+- **Minimum C#:** 11.0
+- **Minimum runtime:** .NET 7
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `expression`, `function`
+- **Typical impact:** Structural
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/api/system.int32.popcount>
+  - <https://learn.microsoft.com/dotnet/api/system.int32.rotateleft>
+  - <https://learn.microsoft.com/dotnet/api/system.int32.divrem>
+  - <https://learn.microsoft.com/dotnet/api/system.numerics.ibinarynumber-1>

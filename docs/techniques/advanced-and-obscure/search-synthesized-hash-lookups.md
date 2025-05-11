@@ -1,25 +1,6 @@
----
-title: Search-synthesized hashes for finite-domain lookups
-status: compiled
-categories: [advanced-and-obscure, data-packing-and-lookups, algorithmic-transformations]
-mechanisms: [search, hashing, encoding, algorithm]
-language-min: "3.0"
-runtime-min: ".NET 3.5"
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [expression, function]
-level: expert
-applicability: narrow-special-case
-risk: assumption-sensitive
-obscurity: esoteric
-impact: structural
-sources:
-  - "https://codegolf.stackexchange.com/a/260082"
-  - "https://theory.stanford.edu/~aiken/publications/papers/oopsla15a.pdf"
-  - "https://doi.org/10.1145/3632913"
----
-
 # Search-synthesized hashes for finite-domain lookups
+
+> **Level:** Expert · **Applicability:** Narrow Special Case · **Risk:** Assumption Sensitive · **Obscurity:** Esoteric
 
 A golf hash does not need to be secure, stable for unknown values, or collision-free over all strings. It only needs to send the challenge's finite valid inputs to table positions whose outputs are correct.
 
@@ -114,3 +95,19 @@ The eight-domain example was compiled and executed with .NET SDK 10.0.400 and C#
 | Baseline | expression | 118 | 118 |
 | Golfed variant | expression | 32 | 32 |
 | Saving | | 86 | 86 |
+
+## Entry metadata
+
+- **Entry title:** Search-synthesized hashes for finite-domain lookups
+- **Status:** `compiled`
+- **Categories:** `advanced-and-obscure`, `data-packing-and-lookups`, `algorithmic-transformations`
+- **Mechanisms:** `search`, `hashing`, `encoding`, `algorithm`
+- **Minimum C#:** 3.0
+- **Minimum runtime:** .NET 3.5
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `expression`, `function`
+- **Typical impact:** Structural
+- **Sources:**
+  - <https://codegolf.stackexchange.com/a/260082>
+  - <https://theory.stanford.edu/~aiken/publications/papers/oopsla15a.pdf>
+  - <https://doi.org/10.1145/3632913>

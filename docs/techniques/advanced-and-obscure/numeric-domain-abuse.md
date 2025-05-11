@@ -1,25 +1,6 @@
----
-title: Floating sentinels, masked shifts, and overflow state machines
-status: compiled
-categories: [advanced-and-obscure, arithmetic-and-numerics, bitwise-operations]
-mechanisms: [floating-point, overflow, bitwise, encoding]
-language-min: "1.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [expression, statement, function]
-level: expert
-applicability: narrow-special-case
-risk: implementation-dependent
-obscurity: esoteric
-impact: structural
-sources:
-  - "https://learn.microsoft.com/dotnet/csharp/language-reference/operators/arithmetic-operators"
-  - "https://learn.microsoft.com/dotnet/csharp/language-reference/operators/right-shift-operator"
-  - "https://learn.microsoft.com/dotnet/csharp/language-reference/statements/checked-and-unchecked"
----
-
 # Floating sentinels, masked shifts, and overflow state machines
+
+> **Level:** Expert · **Applicability:** Narrow Special Case · **Risk:** Implementation Dependent · **Obscurity:** Esoteric
 
 Numeric edge behavior can manufacture constants, normalize state, or terminate algorithms without explicit branches.
 
@@ -159,3 +140,19 @@ NaN, both infinities, the self-inequality test, masked shifts, signed and unsign
 | Not a number | `double.NaN` | 10 | `0d/0` | 4 |
 | Positive infinity | `double.PositiveInfinity` | 23 | `1d/0` | 4 |
 | Negative infinity | `double.NegativeInfinity` | 23 | `-1d/0` | 5 |
+
+## Entry metadata
+
+- **Entry title:** Floating sentinels, masked shifts, and overflow state machines
+- **Status:** `compiled`
+- **Categories:** `advanced-and-obscure`, `arithmetic-and-numerics`, `bitwise-operations`
+- **Mechanisms:** `floating-point`, `overflow`, `bitwise`, `encoding`
+- **Minimum C#:** 1.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `expression`, `statement`, `function`
+- **Typical impact:** Structural
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/arithmetic-operators>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/right-shift-operator>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/statements/checked-and-unchecked>

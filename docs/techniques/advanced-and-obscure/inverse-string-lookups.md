@@ -1,24 +1,6 @@
----
-title: Strings as inverse maps and finite-state encoders
-status: compiled
-categories: [advanced-and-obscure, strings-and-text, data-packing-and-lookups]
-mechanisms: [encoding, library, algorithm]
-language-min: "1.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [expression, function]
-level: advanced
-applicability: narrow-special-case
-risk: assumption-sensitive
-obscurity: obscure
-impact: structural
-sources:
-  - "https://learn.microsoft.com/dotnet/api/system.string.indexof"
-  - "https://learn.microsoft.com/dotnet/api/system.string.contains"
----
-
 # Strings as inverse maps and finite-state encoders
+
+> **Level:** Advanced · **Applicability:** Narrow Special Case · **Risk:** Assumption Sensitive · **Obscurity:** Obscure
 
 A string is not only a table indexed by a number. `IndexOf` turns it into the inverse mapping: a character selects its numeric position.
 
@@ -96,3 +78,18 @@ The inverse lookup, membership, and packed-follow-up expressions were compiled a
 | Baseline | expression | 36 | 36 |
 | Golfed variant | expression | 16 | 16 |
 | Saving | | 20 | 20 |
+
+## Entry metadata
+
+- **Entry title:** Strings as inverse maps and finite-state encoders
+- **Status:** `compiled`
+- **Categories:** `advanced-and-obscure`, `strings-and-text`, `data-packing-and-lookups`
+- **Mechanisms:** `encoding`, `library`, `algorithm`
+- **Minimum C#:** 1.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `expression`, `function`
+- **Typical impact:** Structural
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/api/system.string.indexof>
+  - <https://learn.microsoft.com/dotnet/api/system.string.contains>

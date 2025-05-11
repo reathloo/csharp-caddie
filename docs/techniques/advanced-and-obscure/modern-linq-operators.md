@@ -1,27 +1,6 @@
----
-title: Modern LINQ operators that erase lambdas and groupings
-status: compiled
-categories: [advanced-and-obscure, collections-and-linq]
-mechanisms: [library, algorithm, type-system]
-language-min: "10.0"
-runtime-min: ".NET 7"
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [expression, function]
-level: advanced
-applicability: common-constraint
-risk: assumption-sensitive
-obscurity: obscure
-impact: structural
-sources:
-  - "https://learn.microsoft.com/dotnet/api/system.linq.enumerable.order"
-  - "https://learn.microsoft.com/dotnet/api/system.linq.enumerable.index"
-  - "https://learn.microsoft.com/dotnet/api/system.linq.enumerable.countby"
-  - "https://learn.microsoft.com/dotnet/api/system.linq.enumerable.aggregateby"
-  - "https://learn.microsoft.com/dotnet/core/whats-new/dotnet-9/libraries#linq"
----
-
 # Modern LINQ operators that erase lambdas and groupings
+
+> **Level:** Advanced · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Obscure
 
 Recent .NET releases added operators whose names are shorter than the selector/grouping pipelines they replace. They matter most when LINQ is already available in the measurement profile.
 
@@ -127,3 +106,21 @@ These operators are candidates, not guaranteed wins. Count the lambda, required 
 | Baseline | expression | 44 | 44 |
 | Golfed variant | expression | 15 | 15 |
 | Saving | | 29 | 29 |
+
+## Entry metadata
+
+- **Entry title:** Modern LINQ operators that erase lambdas and groupings
+- **Status:** `compiled`
+- **Categories:** `advanced-and-obscure`, `collections-and-linq`
+- **Mechanisms:** `library`, `algorithm`, `type-system`
+- **Minimum C#:** 10.0
+- **Minimum runtime:** .NET 7
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `expression`, `function`
+- **Typical impact:** Structural
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/api/system.linq.enumerable.order>
+  - <https://learn.microsoft.com/dotnet/api/system.linq.enumerable.index>
+  - <https://learn.microsoft.com/dotnet/api/system.linq.enumerable.countby>
+  - <https://learn.microsoft.com/dotnet/api/system.linq.enumerable.aggregateby>
+  - <https://learn.microsoft.com/dotnet/core/whats-new/dotnet-9/libraries#linq>
