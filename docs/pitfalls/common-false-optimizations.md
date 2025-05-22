@@ -1,22 +1,6 @@
----
-title: Common false optimizations
-status: syntax-reviewed
-categories: [pitfalls]
-mechanisms: [syntax, arithmetic, encoding, environment]
-language-min: null
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [expression, statement, function, program]
-level: foundational
-applicability: general
-risk: safe
-obscurity: familiar
-impact: local
-sources: []
----
-
 # Common false optimizations
+
+> **Level:** Foundational · **Applicability:** General · **Risk:** Safe · **Obscurity:** Familiar
 
 ## `var` is always shorter
 
@@ -62,3 +46,15 @@ An alias, decoder, helper, import, cast, or project setting can make the complet
 
 Compilation proves syntax and typing, not behavior over the declared domain. Evaluation order, mutation, exceptions, culture, overflow, and empty inputs can still differ.
 
+## Entry metadata
+
+- **Entry title:** Common false optimizations
+- **Status:** `syntax-reviewed`
+- **Categories:** `pitfalls`
+- **Mechanisms:** `syntax`, `arithmetic`, `encoding`, `environment`
+- **Minimum C#:** Not specified
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `expression`, `statement`, `function`, `program`
+- **Typical impact:** Local
+- **Sources:** None recorded.
