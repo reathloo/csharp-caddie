@@ -36,6 +36,20 @@ This combines three ideas:
 
 No single token substitution explains the saving. The result comes from representing reversal as streamed output and reorganizing loop structure around destructive numeric state.
 
+## Related techniques
+
+- [Control flow and loops](../techniques/control-flow-and-loops/README.md)
+- [Input and output](../techniques/input-and-output/README.md)
+- [Algorithmic transformations](../techniques/algorithmic-transformations/README.md)
+
+## Measurement summary
+
+| Form | Scope | Characters | UTF-8 bytes |
+|---|---|---:|---:|
+| Baseline | statement | 38 | 38 |
+| Golfed variant | statement | 36 | 36 |
+| Saving | statement | 2 | 2 |
+
 ## Entry metadata
 
 - **Entry title:** Reverse positive integer digits while writing
@@ -47,4 +61,7 @@ No single token substitution explains the saving. The result comes from represen
 - **Reference environment:** C# 14 · .NET 10
 - **Measurement scopes:** `statement`, `program`
 - **Typical impact:** Structural
-- **Sources:** None recorded.
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/statements/iteration-statements>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/arithmetic-operators>
+  - <https://learn.microsoft.com/dotnet/api/system.console.write>
