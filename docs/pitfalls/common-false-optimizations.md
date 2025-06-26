@@ -46,6 +46,23 @@ An alias, decoder, helper, import, cast, or project setting can make the complet
 
 Compilation proves syntax and typing, not behavior over the declared domain. Evaluation order, mutation, exceptions, culture, overflow, and empty inputs can still differ.
 
+## Minimal counterexamples
+
+| Claim | Counterexample | What changes |
+|---|---|---|
+| `x>0` means non-zero | `x=-1` | `x!=0` is true; `x>0` is false |
+| `x&7` always equals `x%8` | `x=-1` | results are `7` and `-1` |
+| `x>>1` equals `x/2` | `x=-3` | results are `-2` and `-1` |
+| `A&B` can replace `A&&B` | `A=false`, `B` throws | only `&` evaluates `B` |
+| one source character is one byte | `é` in UTF-8 | one scalar occupies two bytes |
+
+## Related techniques
+
+- [Measurement and correctness](../getting-started/concepts-and-measurement.md)
+- [Operators and Boolean logic](../techniques/operators-and-booleans/README.md)
+- [Bitwise operations](../techniques/bitwise-operations/README.md)
+- [Characters and Unicode](../techniques/characters-and-unicode/README.md)
+
 ## Entry metadata
 
 - **Entry title:** Common false optimizations
@@ -57,4 +74,8 @@ Compilation proves syntax and typing, not behavior over the declared domain. Eva
 - **Reference environment:** C# 14 · .NET 10
 - **Measurement scopes:** `expression`, `statement`, `function`, `program`
 - **Typical impact:** Local
-- **Sources:** None recorded.
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/bitwise-and-shift-operators>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/boolean-logical-operators>
+  - <https://learn.microsoft.com/dotnet/standard/base-types/character-encoding-introduction>
