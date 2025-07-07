@@ -46,6 +46,23 @@ Include decoder cost and collision constraints in the comparison.
 
 A variable can sometimes serve multiple roles at different points in the algorithm. This reduces declarations but can force conversions, complicate evaluation order, and prevent other transformations. Measure the final combined form rather than the isolated reuse.
 
+## Boundaries and related techniques
+
+- A fused pass may change observable ordering even when both calls still occur.
+- Closed forms must preserve integer division, rounding, and overflow behavior.
+- Streaming is valid only when later work does not need the stored value.
+- A packed table wins only after its decoder and constants are counted.
+
+Continue with [control-flow transformations](../control-flow-and-loops/README.md),
+[packed representations](../data-packing-and-lookups/README.md), and the
+[combination case studies](../../combinations/README.md).
+
+## Measurement summary
+
+| Comparison | Scope | Baseline | Golfed variant | Saving |
+|---|---|---:|---:|---:|
+| Merge two passes | statement | 50 | 32 | 18 |
+
 ## Entry metadata
 
 - **Entry title:** Algorithmic transformations
@@ -57,4 +74,6 @@ A variable can sometimes serve multiple roles at different points in the algorit
 - **Reference environment:** C# 14 · .NET 10
 - **Measurement scopes:** `function`, `program`
 - **Typical impact:** Structural
-- **Sources:** None recorded.
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/statements/iteration-statements>
+  - <https://learn.microsoft.com/dotnet/csharp/linq/>

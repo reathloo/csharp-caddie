@@ -74,6 +74,28 @@ See [Break-even aliasing for repeated long calls](../advanced-and-obscure/break-
 
 Unlike value-returning input or parsing methods, `Console.Write` and `WriteLine` cannot participate in a value-producing assignment expression. They can appear in a `for` iterator because statement expressions may return `void`.
 
+## Boundaries and related techniques
+
+- `Read()` consumes one UTF-16 code unit and returns `-1` at end of input.
+- `ReadLine()` removes the line terminator and may return `null`.
+- Reading to end waits for EOF and changes interactive behavior.
+- Static imports and delegates must recover their declaration cost.
+
+See [break-even aliasing](../advanced-and-obscure/break-even-aliasing.md),
+[formatting](../formatting/README.md), and the
+[streamed reverse-digits case study](../../combinations/reverse-digits-while-writing.md).
+
+## Measurement summary
+
+| Comparison | Scope | Baseline | Golfed variant | Saving |
+|---|---|---:|---:|---:|
+| Read one guaranteed ASCII digit | statement | 36 | 24 | 12 |
+| Parse one complete line | statement | 44 | 36 | 8 |
+| Static import across three calls | program fragment | 63 | 67 | -4 |
+
+The read-to-end example is omitted from this table because the displayed forms
+produce different result shapes and are not measured at the same scope.
+
 ## Entry metadata
 
 - **Entry title:** Console input and output
@@ -85,4 +107,7 @@ Unlike value-returning input or parsing methods, `Console.Write` and `WriteLine`
 - **Reference environment:** C# 14 · .NET 10
 - **Measurement scopes:** `statement`, `function`, `program`
 - **Typical impact:** Structural
-- **Sources:** None recorded.
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/api/system.console>
+  - <https://learn.microsoft.com/dotnet/api/system.io.textreader.readtoend>
+  - <https://learn.microsoft.com/dotnet/api/system.string.split>

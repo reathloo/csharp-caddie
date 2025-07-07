@@ -110,6 +110,17 @@ b%48
 
 equals `b-48`. The form can remove parentheses when used next to multiplication or division, but it is a narrow range identity rather than a general subtraction replacement.
 
+## Boundaries and related techniques
+
+- Algebraic identities must preserve integer promotion, overflow, and rounding.
+- Division-based rewrites need explicit sign and divisibility assumptions.
+- Scientific notation changes literal type when suffixes or context differ.
+- A range identity is valid only over the documented interval.
+
+See [bitwise operations](../bitwise-operations/README.md),
+[numeric-domain abuse](../advanced-and-obscure/numeric-domain-abuse.md), and
+[primitive generic math](../advanced-and-obscure/primitive-generic-math.md).
+
 ## Measurement summary
 
 ### Integer-boundary rewrites
@@ -131,4 +142,6 @@ equals `b-48`. The form can remove parentheses when used next to multiplication 
 - **Reference environment:** C# 14 · .NET 10
 - **Measurement scopes:** `expression`, `statement`
 - **Typical impact:** Local
-- **Sources:** None recorded.
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/arithmetic-operators>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/floating-point-numeric-types>

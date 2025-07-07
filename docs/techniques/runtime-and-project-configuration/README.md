@@ -70,6 +70,25 @@ REPLs, challenge platforms, and function-submission judges can provide imports, 
 
 Pointers, `stackalloc`, `Span<T>`, `MemoryMarshal`, and `Unsafe` are research candidates until a complete example demonstrates a source-length benefit. Their availability can depend on compiler options, packages, and runtime version.
 
+## Boundaries and related techniques
+
+- Top-level statements and implicit usings depend on the project profile.
+- Imports count when the challenge measures a complete source file.
+- Aliases can introduce ambiguous or frozen overload selection.
+- Unsafe code requires an explicit compilation option and compatible runner.
+
+See [break-even aliasing](../advanced-and-obscure/break-even-aliasing.md),
+[modern language shortcuts](../advanced-and-obscure/modern-language-shortcuts.md),
+and the [reference environment](../../reference/reference-environment.md).
+
+## Measurement summary
+
+| Comparison | Scope | Baseline | Golfed variant | Saving |
+|---|---|---:|---:|---:|
+| Explicit `Main` to top-level statement | program | 33 | 4 | 29 |
+| Explicit `System` import to implicit using | program | 34 | 21 | 13 |
+| Static import across two calls | program | 56 | 54 | 2 |
+
 ## Entry metadata
 
 - **Entry title:** Runtime and project configuration
@@ -81,4 +100,8 @@ Pointers, `stackalloc`, `Span<T>`, `MemoryMarshal`, and `Unsafe` are research ca
 - **Reference environment:** C# 14 · .NET 10
 - **Measurement scopes:** `program`
 - **Typical impact:** Structural
-- **Sources:** None recorded.
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/csharp/fundamentals/program-structure/top-level-statements>
+  - <https://learn.microsoft.com/dotnet/core/project-sdk/overview#implicit-using-directives>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/using-directive>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/unsafe-code>
