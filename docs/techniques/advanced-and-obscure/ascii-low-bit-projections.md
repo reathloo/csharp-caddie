@@ -105,9 +105,25 @@ These expressions project bit patterns; they do not validate the input class. Th
 - Combine `c&15` with a multiply-add parser.
 - Search masks and offsets together with a finite-domain hash instead of assuming the conventional conversion is shortest.
 
+## Related techniques
+
+- [Characters and Unicode](../characters-and-unicode/README.md)
+- [Bitwise operations](../bitwise-operations/README.md)
+- [Packed integer lookups](packed-bitset-lookups.md)
+- [Packed alphabet combination](../../combinations/packed-alphabet-lookup.md)
+
 ## Verification
 
 Digit projection, case-insensitive alphabet positions, and upper/lower ASCII folding were compiled and executed over representative boundary characters with .NET SDK 10.0.400 and C# 14.
+
+## Measurement summary
+
+| Comparison | Scope | Baseline | Golfed variant | Saving |
+|---|---|---:|---:|---:|
+| Decimal digit value | expression | 5 | 4 | 1 |
+| Case-insensitive alphabet position | expression | 16 | 4 | 12 |
+| Fold ASCII to lowercase | expression | 21 | 12 | 9 |
+| Fold ASCII to uppercase | expression | 21 | 12 | 9 |
 
 ## Entry metadata
 

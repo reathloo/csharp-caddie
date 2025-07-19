@@ -127,6 +127,13 @@ The project compiler option can enable checked arithmetic. Constant expressions 
 - Exploit masked shifts when a packed table is cyclic or symmetric.
 - Combine compound assignment with a narrow type so conversion and modulo truncation happen in one operator.
 
+## Related techniques
+
+- [Arithmetic and numerics](../arithmetic-and-numerics/README.md)
+- [Bitwise operations](../bitwise-operations/README.md)
+- [Compound-assignment conversions](compound-assignment-conversions.md)
+- [Packed integer lookups](packed-bitset-lookups.md)
+
 ## Verification
 
 NaN, both infinities, the self-inequality test, masked shifts, signed and unsigned sign extraction, and byte wraparound were compiled and executed with .NET SDK 10.0.400 and C# 14.

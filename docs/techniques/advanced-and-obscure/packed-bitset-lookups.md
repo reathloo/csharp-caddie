@@ -89,6 +89,13 @@ C# does not implicitly convert `bool` to `0` or `1`, so packing is less attracti
 - Use a modular or arithmetic index before the shift to exploit symmetry.
 - Combine adjacent fields with masks already needed elsewhere in the algorithm.
 
+## Related techniques
+
+- [Bitwise operations](../bitwise-operations/README.md)
+- [Inverse string lookups](inverse-string-lookups.md)
+- [Synthesized finite-domain hashes](search-synthesized-hash-lookups.md)
+- [Packed alphabet combination](../../combinations/packed-alphabet-lookup.md)
+
 ## Verification
 
 The membership and two-bit lookup expressions were compiled and executed with .NET SDK 10.0.400 and C# 14. The four decoded values were checked against the source table.

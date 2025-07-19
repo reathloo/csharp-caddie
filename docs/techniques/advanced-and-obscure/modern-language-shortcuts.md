@@ -116,6 +116,12 @@ M(s)
 
 The exact saving is API-dependent, and overload resolution may change when moving from C# 13 to C# 14. Treat a shorter call as environment-dependent until compiled against the declared target.
 
+## Related techniques
+
+- [Compiler and language rules](../compiler-and-language-rules/README.md)
+- [Declarations and target typing](../declarations-and-types/README.md)
+- [Runtime and project configuration](../runtime-and-project-configuration/README.md)
+
 ## Verification
 
 The null-conditional assignment, natural lambda, tuple alias, primary-constructor, and `field` examples were compiled with .NET SDK 10.0.400 and C# 14.

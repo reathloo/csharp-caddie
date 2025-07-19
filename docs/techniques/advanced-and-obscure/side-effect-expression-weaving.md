@@ -91,9 +91,24 @@ old state -> comparison -> postfix mutation -> body side effect
 
 Document the timeline explicitly. Two expressions with the same final values can still differ in output order, exception timing, or which array index they access.
 
+## Related techniques
+
+- [Operators and Boolean logic](../operators-and-booleans/README.md)
+- [Control flow and loops](../control-flow-and-loops/README.md)
+- [Compound-assignment conversions](compound-assignment-conversions.md)
+- [Flatten-grid combination](../../combinations/flatten-grid-while-writing.md)
+
 ## Verification
 
 Post-decrement termination, forced Boolean evaluation, and zero-valued side-effect embedding were compiled and executed with .NET SDK 10.0.400 and C# 14.
+
+## Measurement summary
+
+| Comparison | Scope | Baseline | Golfed variant | Saving |
+|---|---|---:|---:|---:|
+| Post-decrement loop state | statement | 21 | 17 | 4 |
+| Force a Boolean side effect | expression | 12 | 11 | 1 |
+| Neutralize a value, keep its effect | statements | 12 | 11 | 1 |
 
 ## Entry metadata
 

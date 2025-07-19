@@ -66,6 +66,13 @@ Milk's public C# answer to “Is it a Bumpy Word?”, improved with suggestions 
 - Pointer arithmetic is measured in `char` elements, not bytes.
 - The wrapper, compiler flags, and counted scope must be stated.
 
+## Related techniques
+
+- [Exception-terminated iteration](exception-terminated-iteration.md)
+- [Strings and text](../strings-and-text/README.md)
+- [Runtime and unsafe configuration](../runtime-and-project-configuration/README.md)
+- [Side-effect expression weaving](side-effect-expression-weaving.md)
+
 ## Verification
 
 The moving-pointer summation function was compiled with unsafe blocks enabled and executed against a fixed `"abc"` string using .NET SDK 10.0.400 and C# 14. It returned 294, the sum of the three UTF-16 code units.
