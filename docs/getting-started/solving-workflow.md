@@ -1,6 +1,20 @@
 # A systematic C# code-golf workflow
 
-Code golf is a search problem. A good workflow moves from a correct, measured baseline toward shorter representations while preserving the challenge contract. It also keeps enough evidence to explain why a candidate is valid and where its savings come from.
+Code golf is a search problem. Move from a correct, measured baseline toward
+shorter representations while preserving the challenge contract.
+
+## The working loop
+
+```text
+specify → solve → measure → transform → challenge assumptions → verify → repeat
+```
+
+Keep one previous valid candidate. When a combined rewrite fails, this makes the
+broken assumption easier to isolate.
+
+> [!TIP]
+> Start with the largest structural cost. Algorithm, representation, input, and
+> output changes usually save more than punctuation.
 
 ## 1. Extract the complete contract
 

@@ -1,6 +1,21 @@
 # Reading golfed C#
 
-A short C# program is often difficult to read because several separate questions have been compressed into one line: what each expression means, which overload is selected, what value it returns, and when side effects occur. The reliable way to read it is to reconstruct those facts in order, then check the result against the challenge contract.
+A short C# program compresses types, values, overload selection, control flow,
+and side effects into the same source. Recover those facts in a fixed order before
+judging whether the program is correct.
+
+## Four reading passes
+
+| Pass | Question |
+|---|---|
+| Tokens | What did the compiler actually parse? |
+| Types | Which conversions and overloads were selected? |
+| State | In what order do values and side effects change? |
+| Contract | Does that behavior cover every permitted input? |
+
+> [!TIP]
+> Format and parenthesize a scratch copy, but always return to the untouched
+> source for byte counting.
 
 ## Start from the exact submitted text
 

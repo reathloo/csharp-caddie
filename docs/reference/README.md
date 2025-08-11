@@ -1,11 +1,16 @@
-# Reference
+# Reference desk
 
-Project-wide definitions and rules used by every technique page.
+These pages define the rules shared by every technique entry.
 
-- [Measurement profiles](measurement-profiles.md)
-- [Metadata and classification](metadata.md)
-- [Status model](status-model.md)
-- [Reference environment](reference-environment.md)
-- [Source and attribution policy](source-policy.md)
-- [Glossary](../../GLOSSARY.md)
+| Reference | Use it for |
+|---|---|
+| [Measurement profiles](measurement-profiles.md) | deciding what source belongs in a score |
+| [Metadata and classification](metadata.md) | reading level, risk, status, and environment labels |
+| [Status model](status-model.md) | distinguishing reviewed, compiled, tested, and verified claims |
+| [Reference environment](reference-environment.md) | reproducing the stable C# and .NET profile |
+| [Source policy](source-policy.md) | attribution, provenance, and reuse boundaries |
+| [Glossary](../../GLOSSARY.md) | canonical project terminology |
 
+> [!NOTE]
+> Technique-specific constraints override general expectations. A page's final
+> metadata block records the environment and evidence claimed for that entry.
