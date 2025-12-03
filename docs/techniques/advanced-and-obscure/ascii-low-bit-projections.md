@@ -32,6 +32,34 @@ This also returns zero through nine for the guaranteed ASCII digits and can comb
 
 It is not a general digit parser. Many nondigit characters have the same low nibble.
 
+## Encode subtraction inside remainder precedence
+
+For every integer `c` in the half-open interval `48<=c<96`, `c%48` equals
+`c-48`. ASCII decimal digits are a particularly useful subset of that interval.
+The replacement becomes shorter when the result is immediately multiplied,
+because `%` and `*` share multiplicative precedence while subtraction needs
+parentheses.
+
+### Baseline
+
+```csharp
+(c-48)*k
+```
+
+### Golfed variant
+
+```csharp
+c%48*k
+```
+
+For digit input, both expressions multiply the digit value by `k`. The saving
+does not come from `%` being shorter than `-`; it comes from deleting the
+parentheses around the lower-precedence subtraction.
+
+The general identity is `x%q==x-q` for positive integers constrained by
+`q<=x<2*q`. It fails below `q`, at `2*q`, for a wider domain, and needs separate
+reasoning for negative operands because C# remainder keeps the dividend's sign.
+
 ## Case-insensitive alphabet position
 
 For ASCII `A`–`Z` and `a`–`z`, compare a conditional case normalization with a low-bit projection.
@@ -103,6 +131,8 @@ These expressions project bit patterns; they do not validate the input class. Th
 - Feed `c&31` directly into a string or packed-integer lookup.
 - Hash words case-insensitively by accumulating projected letter values.
 - Combine `c&15` with a multiply-add parser.
+- Replace a parenthesized bounded subtraction with `%` when a following
+  multiplication or division exposes the precedence saving.
 - Search masks and offsets together with a finite-domain hash instead of assuming the conventional conversion is shortest.
 
 ## Related techniques
@@ -114,13 +144,24 @@ These expressions project bit patterns; they do not validate the input class. Th
 
 ## Verification
 
-Digit projection, case-insensitive alphabet positions, and upper/lower ASCII folding were compiled and executed over representative boundary characters with .NET SDK 10.0.400 and C# 14.
+Digit projection, case-insensitive alphabet positions, and upper/lower ASCII
+folding were compiled and executed over representative boundary characters
+with .NET SDK 10.0.400 and C# 14. The remainder substitution was compared with
+the subtraction form for every ASCII digit and multipliers from `-5` through
+`5`; counterexamples outside the stated interval were also checked.
+
+## Provenance
+
+The `%48` digit-subtraction technique was published by **VisualMelon** in the
+C# tips thread. The domain proof, measurements, and tests here were independently
+reconstructed.
 
 ## Measurement summary
 
 | Comparison | Scope | Baseline | Golfed variant | Saving |
 |---|---|---:|---:|---:|
 | Decimal digit value | expression | 5 | 4 | 1 |
+| Multiply a decimal digit value | expression | 8 | 6 | 2 |
 | Case-insensitive alphabet position | expression | 16 | 4 | 12 |
 | Fold ASCII to lowercase | expression | 21 | 12 | 9 |
 | Fold ASCII to uppercase | expression | 21 | 12 | 9 |
@@ -139,3 +180,5 @@ Digit projection, case-insensitive alphabet positions, and upper/lower ASCII fol
 - **Sources:**
   - <https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/char>
   - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/bitwise-and-shift-operators>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/expressions#12134-remainder-operator>
+  - <https://codegolf.stackexchange.com/a/119610>

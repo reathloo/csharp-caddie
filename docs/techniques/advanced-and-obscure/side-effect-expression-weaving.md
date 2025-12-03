@@ -93,6 +93,7 @@ Document the timeline explicitly. Two expressions with the same final values can
 
 ## Related techniques
 
+- [Tuple expression sequencing](tuple-expression-sequencing.md)
 - [Operators and Boolean logic](../operators-and-booleans/README.md)
 - [Control flow and loops](../control-flow-and-loops/README.md)
 - [Compound-assignment conversions](compound-assignment-conversions.md)
