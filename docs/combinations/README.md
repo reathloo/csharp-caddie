@@ -1,10 +1,10 @@
-# Combinations and case studies
+# Combinations and solution studies
 
 Top-level golf gains usually come from interactions: a representation change
 enables shorter arithmetic, which changes the loop, which makes another value
 reusable. These pages preserve the intermediate reasoning and the full scope.
 
-## Case studies
+## Combination studies
 
 | Case study | Mechanisms combined |
 |---|---|
@@ -15,6 +15,22 @@ reusable. These pages preserve the intermediate reasoning and the full scope.
 | [Flatten a grid while writing](flatten-grid-while-writing.md) | loop flattening, string data, postfix increment |
 | [Fold ASCII digits with LINQ](ascii-digit-fold.md) | expression body, LINQ aggregation, character arithmetic |
 
+## Full solution autopsies
+
+| Challenge | Transformation route | Status |
+|---|---|---|
+| [Look-and-Say](look-and-say-regex-autopsy.md) | explicit run scanner → regex transducer → loop-state packing → qualification break-even | `tested` |
+
+The first table contains compact studies of one useful interaction. A
+**solution autopsy** is deeper: it records the complete route from a correct
+baseline through major algorithm and representation changes to the final
+measured program. New autopsies use the
+[solution-autopsy template](../../templates/solution-autopsy-template.md) and
+are added only after their intermediate stages and verification are available.
+
 > [!IMPORTANT]
 > A combination is valid only on the intersection of every participating
 > technique's assumptions. Recount the complete combined source.
+
+For choosing a structural direction before combining techniques, use the
+[problem-solving map](../problem-solving/README.md).
