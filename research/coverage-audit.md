@@ -9,6 +9,11 @@ This audit tracks conceptual coverage of the starting corpus without storing or 
 - modern LINQ operators (`Order`, `Index`, `CountBy`, `AggregateBy`);
 - modern language features with structural savings;
 - integer bitsets and fixed-width lookup packing;
+- tested 2:1 BMP and 3:1 CRT Unicode packing for character-counted source;
+- built-in base conversion as an ASCII-safe decompressor for digit output;
+- runtime metadata as an implicit table for standardized names;
+- algebraic relabeling that replaces a finite transition table;
+- `BigInteger` digits used as parallel dynamic-programming lanes;
 - inverse string lookups and finite-state encodings;
 - complete-program break-even analysis for static imports, type aliases, and cached delegates;
 - search-synthesized finite-domain hashes and lookup tables;
@@ -17,6 +22,23 @@ This audit tracks conceptual coverage of the starting corpus without storing or 
 - floating sentinels, masked shifts, sign masks, and overflow state machines;
 - ASCII low-bit projections for parsing and case folding;
 - unsafe pointer walking with terminator-based recursion.
+- mixed-type declaration compression and long return-type replacement with `dynamic`;
+- expression-local temporaries through property-pattern captures;
+- Roslyn's implementation-dependent `voidExpression is GC` bridge for terminal LINQ iteration;
+- .NET 10 `LeftJoin` and `Shuffle` as structural operator substitutions.
+- tuple literals as left-to-right expression sequencing with a selected result;
+- remainder precedence as parenthesis-free subtraction on a bounded integer domain.
+
+## Promoted into algorithmic patterns and solution studies
+
+- finite-domain behavior encoded as a packed truth table;
+- bounded recurrence history reduced to fixed scalar state;
+- intermediate storage removed through pass fusion and streamed output;
+- rectangular nested loops linearized through quotient and remainder;
+- periodic symmetric lookup data replaced with a canonical formula;
+- a tested Look-and-Say autopsy from explicit scanner to regex transducer;
+- equivalent-output search that removes unnecessary canonicalization;
+- conservation-law counting that replaces event simulation with a potential difference.
 
 ## Covered in foundational technique pages
 
@@ -36,8 +58,8 @@ These areas need a concrete complete-source win before promotion:
 - `BigInteger`, base-N, polynomial, and floating/decimal table packing;
 - regular expressions as whole algorithms rather than ordinary text replacement;
 - `Span<T>`, `MemoryMarshal`, `BinaryPrimitives`, `CollectionsMarshal`, and unsafe memory reinterpretation;
-- custom operators, implicit conversions, and `dynamic` in an already supplied type environment;
-- exception filters, unusual runtime exceptions, constructor side effects, and compiler-version quirks;
+- custom operators and implicit conversions in an already supplied type environment;
+- exception filters, unusual runtime exceptions, constructor side effects, and additional compiler-version quirks;
 - source generators, expression trees, reflection, and emitted code;
 - de Bruijn-style bit-index mappings versus primitive generic-math APIs.
 
@@ -53,7 +75,13 @@ The following familiar APIs may appear in comparisons, but do not deserve standa
 
 ## Remaining investigation queue
 
-- determine exact break-even points for packed decoders and repeated multi-stage mappings;
+- extend the measured packing break-even points to reusable decoders, alternate alphabets, and repeated multi-stage mappings;
+- implement the documentation-first packing-optimizer plan only after its measurement and verification profile is fixed;
+- search stable BCL metadata as a dictionary and score recovered bytes per source character;
+- test grammar/rewrite compression and short recurrence synthesis against complete C# decoder cost;
+- test seed mining only for multi-witness challenges under a pinned runtime profile;
+- synthesize weighted statistics, modular substitutions, and separating witnesses identified by the go/codegolf transfer audit;
+- co-synthesize initializer, transition, terminal sentinel, and output decoder rather than optimizing each locally;
 - search .NET 10 APIs for short instance/static calls that replace selector pipelines;
 - test C# 14 span overload resolution for call-site savings and semantic hazards;
 - construct verified multi-stage state-machine and truth-table case studies;
@@ -63,3 +91,7 @@ The following familiar APIs may appear in comparisons, but do not deserve standa
 - build a finite-domain expression enumerator with a UTF-8-aware C# cost model;
 - co-synthesize hash functions and their lookup-table layouts;
 - reconstruct public elite solutions from revision histories without inferring hidden leaderboard source.
+- find complete-program break-even points for `BigInteger` digit vectors and regex state machines;
+- compare transferable mechanisms from array, functional, dynamic, and golfing languages without assuming their syntax or truthiness model;
+- search for more operator substitutions where a higher-precedence operator encodes a
+  lower-precedence operation on a proven finite domain.

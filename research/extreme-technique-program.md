@@ -84,6 +84,8 @@ Represent a loop as transitions over a small tuple of integers and search for:
 - packed transition tables;
 - output embedded in iterator expressions;
 - exception or sentinel termination.
+- algebraic relabelings that turn a transition table into an affine or modular recurrence;
+- coupled initialization and output decoding selected together with the transition.
 
 ### Literal and representation search
 
@@ -97,6 +99,7 @@ Given a finite table, compare representations:
 - sparse hashes;
 - floating-point or decimal bit containers;
 - generated sequences plus corrections.
+- positional `BigInteger` digits as independently updated DP lanes.
 
 ## Candidate hypotheses requiring experiments
 
@@ -106,12 +109,31 @@ These belong in research before promotion to verified technique pages:
 - storing 96 useful bits in a `decimal` literal and amortizing `decimal.GetBits`;
 - exception filters as simultaneous tests, assignments, and control-flow routing;
 - array covariance failures as a deliberately generated exception sentinel;
-- `dynamic` as a way to defer or shorten repeated overload adaptation;
 - user-defined implicit conversions that turn required wrapper types into free computation;
 - regex replacement callbacks as stateful scanners when the regex also performs tokenization;
 - `Span<T>`, `MemoryMarshal`, or unsafe reinterpretation when a supplied wrapper removes their qualification cost;
 - constructor, property, or operator side effects when a challenge already requires the containing type;
 - culture-specific parsing or formatting only in a judge profile that fixes the culture.
+
+## Cross-language transfer discipline
+
+Foreign-language golf is a hypothesis source, not evidence that the same spelling
+or semantics exists in C#. Translate each idea into a language-neutral mechanism:
+
+- assignment while producing a value;
+- side-effect sequencing inside one expression;
+- digit-vector or packed-table representation;
+- loop fusion and coordinate reconstruction;
+- failure-driven termination;
+- whole-sequence or regex-based transformation;
+- exhaustive search over a finite behavior space.
+
+Then compare every plausible C# carrier at complete scope. Static typing, namespace
+cost, eager evaluation, UTF-8 source scoring, and missing truthiness frequently
+reverse a win that is obvious in Python, JavaScript, Haskell, or a golfing language.
+
+See [Transfer code-golf ideas into C#](../docs/getting-started/cross-language-transfer.md)
+for the working translation matrix and rejection checklist.
 
 ## Verification ladder
 

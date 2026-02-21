@@ -14,6 +14,7 @@ This is a provenance and research queue, not a finished bibliography. Links here
 - [Boolean logical operators](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/boolean-logical-operators)
 - [Bitwise and shift operators](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/bitwise-and-shift-operators)
 - [LINQ overview](https://learn.microsoft.com/dotnet/csharp/linq/)
+- [`Regex.Replace` and `MatchEvaluator`](https://learn.microsoft.com/dotnet/api/system.text.regularexpressions.regex.replace)
 - [`System.Numerics.BitOperations`](https://learn.microsoft.com/dotnet/api/system.numerics.bitoperations)
 - [`Int32.PopCount`](https://learn.microsoft.com/dotnet/api/system.int32.popcount)
 - [`Int32.RotateLeft`](https://learn.microsoft.com/dotnet/api/system.int32.rotateleft)
@@ -23,6 +24,9 @@ This is a provenance and research queue, not a finished bibliography. Links here
 - [`Enumerable.CountBy`](https://learn.microsoft.com/dotnet/api/system.linq.enumerable.countby)
 - [`Enumerable.AggregateBy`](https://learn.microsoft.com/dotnet/api/system.linq.enumerable.aggregateby)
 - [Standard numeric format strings](https://learn.microsoft.com/dotnet/standard/base-types/standard-numeric-format-strings)
+- [`Convert.ToString` base conversion](https://learn.microsoft.com/dotnet/api/system.convert.tostring)
+- [`Enum.GetNames`](https://learn.microsoft.com/dotnet/api/system.enum.getnames)
+- [`Random` implementation and reproducibility notes](https://learn.microsoft.com/dotnet/fundamentals/runtime-libraries/system-random)
 
 ## Modern language specifications
 
@@ -37,6 +41,14 @@ This is a provenance and research queue, not a finished bibliography. Links here
 - [Shift-count masking](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/right-shift-operator)
 - [Checked and unchecked arithmetic](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/checked-and-unchecked)
 - [Exception-handling statements](https://learn.microsoft.com/dotnet/csharp/language-reference/statements/exception-handling-statements)
+- [Static and dynamic binding](https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/expressions#123-static-and-dynamic-binding)
+- [Patterns specification](https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/patterns)
+- [Tuple literals and evaluation order](https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/expressions#1286-tuple-literals)
+- [Integer remainder semantics](https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/expressions#12134-remainder-operator)
+- [Pattern compiler diagnostics](https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-messages/pattern-matching-warnings)
+- [`Enumerable.LeftJoin`](https://learn.microsoft.com/dotnet/api/system.linq.enumerable.leftjoin)
+- [`Enumerable.RightJoin`](https://learn.microsoft.com/dotnet/api/system.linq.enumerable.rightjoin)
+- [`Enumerable.Shuffle`](https://learn.microsoft.com/dotnet/api/system.linq.enumerable.shuffle)
 
 ## Community starting points
 
@@ -47,6 +59,34 @@ This is a provenance and research queue, not a finished bibliography. Links here
 - [A public C# loop-packing example in “Leibniz golf”](https://codegolf.stackexchange.com/a/49139)
 - [Milk and Scepheo's unsafe pointer expression in “Is it a Bumpy Word?”](https://codegolf.stackexchange.com/a/93042)
 - [code.golf execution, scoring, API, and solution-visibility rules](https://code.golf/about)
+- [code.golf C# wiki](https://code.golf/wiki/langs/c-sharp)
+- [code.golf C# runner source](https://github.com/code-golf/code-golf/blob/master/langs/c-sharp/c-sharp.cs)
+- [code.golf Python packing techniques](https://code.golf/wiki/langs/python)
+- [code.golf Ruby packing techniques](https://code.golf/wiki/langs/ruby)
+- [code.golf C++ packing techniques](https://code.golf/wiki/langs/cpp)
+- [code.golf J packing techniques](https://code.golf/wiki/langs/j)
+- [General large-number and CRT representation tips](https://codegolf.stackexchange.com/questions/123435/general-tips-for-representing-large-numbers)
+- [.NET character encoding introduction](https://learn.microsoft.com/dotnet/standard/base-types/character-encoding-introduction)
+- [.NET Unicode scalar API (`Rune`)](https://learn.microsoft.com/dotnet/api/system.text.rune)
+- [Unicode Standard](https://www.unicode.org/versions/Unicode17.0.0/UnicodeStandard-17.0.pdf)
+- [OEIS A005150: Look-and-Say](https://oeis.org/A005150)
+- [the default.'s mixed-type `dynamic` declaration tip](https://codegolf.stackexchange.com/a/196280)
+- [Adám's `dynamic` return-type tip](https://codegolf.stackexchange.com/a/197807)
+- [the default.'s pattern-variable temporary tip](https://codegolf.stackexchange.com/a/196282)
+- [the default.'s tuple-field sequencing tip](https://codegolf.stackexchange.com/a/203962)
+- [the default.'s side-effecting LINQ iteration tip](https://codegolf.stackexchange.com/a/183366)
+- [VisualMelon's remainder-as-bounded-subtraction tip](https://codegolf.stackexchange.com/a/119610)
+- [go/codegolf benchmark methodology and highlighted solutions](https://bjin.github.io/go-codegolf-benchmark/)
+- [go/codegolf public model-solution corpus](https://github.com/bjin/go-codegolf-benchmark/tree/master/solutions)
+
+## Cross-language transfer corpus
+
+- [code.golf general strategies](https://code.golf/wiki)
+- [Python golf wiki](https://github.com/code-golf/code-golf/wiki/Python)
+- [JavaScript golf wiki](https://github.com/code-golf/code-golf/wiki/JavaScript)
+- [Rust golf wiki](https://github.com/code-golf/code-golf/wiki/Rust)
+- [Haskell golf wiki](https://github.com/code-golf/code-golf/wiki/Haskell)
+- [PHP golf wiki](https://github.com/code-golf/code-golf/wiki/PHP)
 
 ## Research foundations
 
@@ -55,6 +95,8 @@ This is a provenance and research queue, not a finished bibliography. Links here
 - [Enhanced Enumeration Techniques for Syntax-Guided Synthesis of Bit-Vector Manipulations](https://doi.org/10.1145/3632913)
 - [egg: Fast and Extensible Equality Saturation](https://arxiv.org/abs/2004.03082)
 - [Equality Saturation: A New Approach to Optimization](https://www.cs.cornell.edu/~ross/publications/eqsat/)
+- [The Smallest Grammar Problem](https://doi.org/10.1109/TIT.2005.850116)
+- [Berlekamp–Massey register synthesis notes](https://www.math.ias.edu/~goresky/pdf/algebraic0.pdf)
 
 Stack Exchange contributions use CC BY-SA versions determined by contribution date. Use these pages for discovery and provenance; do not copy their content into MIT-licensed project text without satisfying the applicable license.
 
