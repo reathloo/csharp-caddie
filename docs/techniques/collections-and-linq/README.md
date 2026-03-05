@@ -82,6 +82,9 @@ For a spread, `int[]b=[0,..a,9]` creates a new array containing the prefix, all 
 
 For newer operators that remove selectors and grouping pipelines, see [Modern LINQ operators](../advanced-and-obscure/modern-linq-operators.md).
 
+An implementation-dependent extreme case can even adapt a `void` side effect to
+an always-false `Any` predicate. See [`void` calls as false predicates](../advanced-and-obscure/void-calls-as-false-predicates.md) before reusing that compiler quirk.
+
 ## Boundaries and related techniques
 
 - Deferred pipelines may enumerate a source later or more than once.
@@ -91,6 +94,7 @@ For newer operators that remove selectors and grouping pipelines, see [Modern LI
 
 Related entries cover [functions and method groups](../functions-lambdas-and-recursion/README.md),
 [modern LINQ operators](../advanced-and-obscure/modern-linq-operators.md),
+[side-effecting terminal enumeration](../advanced-and-obscure/void-calls-as-false-predicates.md),
 and an [ASCII digit fold](../../combinations/ascii-digit-fold.md).
 
 ## Measurement summary

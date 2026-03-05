@@ -115,7 +115,7 @@ This may replace a temporary when swapping values, but tuple syntax is not autom
 
 ## `dynamic` is a semantic change
 
-`dynamic` can place different runtime types in one explicit declaration, but it moves member and operator binding to runtime. Treat it as a separate technique candidate rather than a harmless replacement for static types.
+`dynamic` can place different runtime types in one explicit declaration, but it moves member and operator binding to runtime. The advanced [`dynamic` declaration-compression entry](../advanced-and-obscure/dynamic-declaration-compression.md) measures the narrow cases where that semantic change saves source.
 
 ## Combinations
 
@@ -132,6 +132,7 @@ This may replace a temporary when swapping values, but tuple syntax is not autom
 
 See [compiler inference](../compiler-and-language-rules/README.md),
 [compound-assignment conversions](../advanced-and-obscure/compound-assignment-conversions.md),
+[dynamic declaration compression](../advanced-and-obscure/dynamic-declaration-compression.md),
 and [modern language shortcuts](../advanced-and-obscure/modern-language-shortcuts.md).
 
 ## Measurement summary

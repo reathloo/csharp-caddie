@@ -66,6 +66,10 @@ The advanced [break-even analysis](../advanced-and-obscure/break-even-aliasing.m
 
 REPLs, challenge platforms, and function-submission judges can provide imports, arguments, output capture, or helper functions. Their submissions are separate measurement profiles and must not be presented as standalone `.cs` programs.
 
+The dated [code.golf C# profile](../../reference/code-golf-platform-profile.md)
+records that platform's actual global usings, referenced assemblies, unsafe
+setting, compiler/runtime version, and invariant-globalization environment.
+
 ## Unsafe and low-level features
 
 Pointers, `stackalloc`, `Span<T>`, `MemoryMarshal`, and `Unsafe` are research candidates until a complete example demonstrates a source-length benefit. Their availability can depend on compiler options, packages, and runtime version.
@@ -80,6 +84,7 @@ Pointers, `stackalloc`, `Span<T>`, `MemoryMarshal`, and `Unsafe` are research ca
 See [break-even aliasing](../advanced-and-obscure/break-even-aliasing.md),
 [modern language shortcuts](../advanced-and-obscure/modern-language-shortcuts.md),
 and the [reference environment](../../reference/reference-environment.md).
+For site-specific work, compare it with the [current code.golf profile](../../reference/code-golf-platform-profile.md).
 
 ## Measurement summary
 

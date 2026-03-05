@@ -2,7 +2,7 @@
 
 > **Level:** Advanced · **Applicability:** Narrow Special Case · **Risk:** Assumption Sensitive · **Obscurity:** Obscure
 
-Advanced continuations: [packed bitsets and multi-bit lookup literals](../advanced-and-obscure/packed-bitset-lookups.md), [inverse string lookups](../advanced-and-obscure/inverse-string-lookups.md), and [search-synthesized finite-domain hashes](../advanced-and-obscure/search-synthesized-hash-lookups.md).
+Advanced continuations: [packed bitsets and multi-bit lookup literals](../advanced-and-obscure/packed-bitset-lookups.md), [inverse string lookups](../advanced-and-obscure/inverse-string-lookups.md), [Unicode character packing](../advanced-and-obscure/unicode-character-packing.md), and [search-synthesized finite-domain hashes](../advanced-and-obscure/search-synthesized-hash-lookups.md).
 
 String literals remove array punctuation and can carry integer data through their UTF-16 code units.
 
@@ -107,7 +107,8 @@ These are research directions until a concrete table and complete shorter decode
 - A formula must reproduce every table entry in the declared domain.
 
 See [inverse string lookups](../advanced-and-obscure/inverse-string-lookups.md),
-[packed integer tables](../advanced-and-obscure/packed-bitset-lookups.md), and
+[packed integer tables](../advanced-and-obscure/packed-bitset-lookups.md),
+[Unicode character packing](../advanced-and-obscure/unicode-character-packing.md), and
 [synthesized finite-domain hashes](../advanced-and-obscure/search-synthesized-hash-lookups.md).
 
 ## Measurement summary
