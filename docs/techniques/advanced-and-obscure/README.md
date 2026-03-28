@@ -5,6 +5,9 @@ These entries target mechanisms that are easy to miss even with professional C# 
 > [!WARNING]
 > Advanced does not mean universally shorter. Check the input domain, required language version, runtime assumptions, and break-even point before reusing a technique.
 
+For the smaller, evidence-based selection of techniques with the greatest
+structural impact, begin with [Exceptional leverage](../exceptional-leverage.md).
+
 ## Choose the mechanism
 
 ### Encode data or decisions
@@ -13,6 +16,11 @@ These entries target mechanisms that are easy to miss even with professional C# 
 |---|---|
 | a small Boolean membership set | [Packed bitsets](packed-bitset-lookups.md) |
 | a small multi-value lookup | [Inverse string lookups](inverse-string-lookups.md) |
+| a small structured transition table | [Algebraic state encodings](algebraic-state-encodings.md) |
+| a bounded nonnegative DP vector | [BigInteger digit-vector DP](big-integer-digit-vectorization.md) |
+| long embedded data on a character-counted leaderboard | [Unicode character packing](unicode-character-packing.md) |
+| long binary, octal, or hexadecimal digit output | [Base conversion as decompression](base-conversion-decompression.md) |
+| required labels already exist in the runtime | [Runtime metadata as data](runtime-metadata-as-data.md) |
 | ASCII with a narrow input domain | [ASCII low-bit projections](ascii-low-bit-projections.md) |
 | a fixed table worth synthesizing | [Search-synthesized hashes](search-synthesized-hash-lookups.md) |
 
@@ -21,6 +29,9 @@ These entries target mechanisms that are easy to miss even with professional C# 
 | When the program needs... | Investigate... |
 |---|---|
 | a value and mutation in one expression | [Side-effect expression weaving](side-effect-expression-weaving.md) |
+| a temporary inside an expression | [Pattern captures](pattern-captures-as-temporaries.md) |
+| several ordered expressions but one result | [Tuple expression sequencing](tuple-expression-sequencing.md) |
+| a `void` side effect inside a LINQ predicate | [Always-false `void` predicates](void-calls-as-false-predicates.md) |
 | implicit termination at an invalid index | [Exception-terminated iteration](exception-terminated-iteration.md) |
 | state hidden in numeric edge behavior | [Numeric-domain abuse](numeric-domain-abuse.md) |
 | sentinel traversal without managed bounds checks | [Unsafe pointer sentinels](unsafe-pointer-sentinels.md) |
@@ -30,6 +41,8 @@ These entries target mechanisms that are easy to miss even with professional C# 
 | When repeated syntax is expensive... | Investigate... |
 |---|---|
 | conversion plus mutation | [Compound-assignment conversions](compound-assignment-conversions.md) |
+| bounded subtraction followed by multiplication | [Remainder precedence in ASCII projections](ascii-low-bit-projections.md#encode-subtraction-inside-remainder-precedence) |
+| several locals need different runtime types | [`dynamic` declaration compression](dynamic-declaration-compression.md) |
 | a new syntax form replaces structure | [Modern language shortcuts](modern-language-shortcuts.md) |
 | a primitive type exposes generic-math APIs | [Primitive generic math](primitive-generic-math.md) |
 | a newer LINQ operator removes a lambda or grouping | [Modern LINQ operators](modern-linq-operators.md) |

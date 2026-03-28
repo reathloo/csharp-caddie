@@ -3,6 +3,9 @@
 Use the catalog as a lookup table. Status describes evidence, not difficulty;
 `compiled` does not imply that every boundary has been exhaustively tested.
 
+For a curated route through the most unusual structure-removing mechanisms,
+use [Exceptional leverage](exceptional-leverage.md).
+
 ## Foundation and language mechanics
 
 | Entry | Primary mechanism | Level | Status |
@@ -28,19 +31,28 @@ Use the catalog as a lookup table. Status describes evidence, not difficulty;
 
 | Entry | Primary mechanism | Level | Status |
 |---|---|---|---|
+| [Algebraic state encodings](advanced-and-obscure/algebraic-state-encodings.md) | state relabeling and modular recurrence | Expert | `tested` |
 | [ASCII low-bit projections](advanced-and-obscure/ascii-low-bit-projections.md) | encoding and bit projection | Expert | `compiled` |
+| [Base conversion as decompression](advanced-and-obscure/base-conversion-decompression.md) | numeric carrier and library decoder | Expert | `compiled` |
+| [BigInteger digit-vector DP](advanced-and-obscure/big-integer-digit-vectorization.md) | packed parallel state update | Expert | `tested` |
 | [Break-even aliasing](advanced-and-obscure/break-even-aliasing.md) | fixed versus repeated cost | Expert | `compiled` |
 | [Compound-assignment conversions](advanced-and-obscure/compound-assignment-conversions.md) | implicit cast and single evaluation | Advanced | `compiled` |
+| [`dynamic` declaration compression](advanced-and-obscure/dynamic-declaration-compression.md) | mixed-type declarations and runtime binding | Expert | `compiled` |
 | [Exception-terminated iteration](advanced-and-obscure/exception-terminated-iteration.md) | exception sentinel | Expert | `compiled` |
 | [Inverse string lookups](advanced-and-obscure/inverse-string-lookups.md) | inverse map and finite state | Advanced | `compiled` |
 | [Modern language shortcuts](advanced-and-obscure/modern-language-shortcuts.md) | recent compiler features | Expert | `compiled` |
 | [Modern LINQ operators](advanced-and-obscure/modern-linq-operators.md) | selector and grouping removal | Advanced | `compiled` |
 | [Numeric-domain abuse](advanced-and-obscure/numeric-domain-abuse.md) | floating sentinels and overflow | Expert | `compiled` |
 | [Packed bitset lookups](advanced-and-obscure/packed-bitset-lookups.md) | integer truth tables | Expert | `compiled` |
+| [Pattern captures as temporaries](advanced-and-obscure/pattern-captures-as-temporaries.md) | expression-local binding | Expert | `tested` |
 | [Primitive generic math](advanced-and-obscure/primitive-generic-math.md) | static abstract numeric APIs | Expert | `compiled` |
+| [Runtime metadata as data](advanced-and-obscure/runtime-metadata-as-data.md) | framework-resident dictionary | Expert | `compiled` |
 | [Search-synthesized hashes](advanced-and-obscure/search-synthesized-hash-lookups.md) | finite-domain synthesis | Expert | `compiled` |
 | [Side-effect expression weaving](advanced-and-obscure/side-effect-expression-weaving.md) | evaluation order and state | Expert | `compiled` |
+| [Tuple expression sequencing](advanced-and-obscure/tuple-expression-sequencing.md) | left-to-right evaluation and result selection | Expert | `tested` |
+| [Unicode character packing](advanced-and-obscure/unicode-character-packing.md) | multi-value Unicode carrier | Expert | `compiled` |
 | [Unsafe pointer sentinels](advanced-and-obscure/unsafe-pointer-sentinels.md) | pointers and terminators | Expert | `compiled` |
+| [`void` calls as false predicates](advanced-and-obscure/void-calls-as-false-predicates.md) | compiler quirk and terminal enumeration | Expert | `environment-dependent` |
 
 ## Complete combinations
 
@@ -53,14 +65,34 @@ Use the catalog as a lookup table. Status describes evidence, not difficulty;
 | [Flatten a grid while writing](../combinations/flatten-grid-while-writing.md) | flattened loops, string data, postfix state | `syntax-reviewed` |
 | [Fold ASCII digits with LINQ](../combinations/ascii-digit-fold.md) | character arithmetic, `Sum`, expression body | `syntax-reviewed` |
 
+## Algorithmic patterns
+
+| Pattern | Structural change | Status |
+|---|---|---|
+| [Finite-domain behavior](../problem-solving/patterns/finite-domain-behavior.md) | computation to truth table or packed mapping | `tested` |
+| [Bounded recurrence state](../problem-solving/patterns/bounded-state-recurrences.md) | stored history to fixed-size state | `tested` |
+| [Pass fusion and streaming](../problem-solving/patterns/pass-fusion-and-streaming.md) | intermediate collection to direct consumption | `tested` |
+| [Grid linearization](../problem-solving/patterns/grid-linearization.md) | nested traversal to one encoded index | `tested` |
+| [Symmetry and periodicity](../problem-solving/patterns/symmetry-and-periodicity.md) | repeated lookup to canonical formula | `tested` |
+| [Equivalent-output search](../problem-solving/patterns/equivalent-output-search.md) | canonical output to cheapest accepted representative | `tested` |
+| [Conservation-law counting](../problem-solving/patterns/conservation-law-counting.md) | event simulation to fixed potential difference | `tested` |
+
+For selection by visible challenge properties, begin with the
+[problem-signature index](../problem-solving/problem-signatures.md).
+
 ## Choose by constraint
 
 - **Finite input domain:** start with [packed bitsets](advanced-and-obscure/packed-bitset-lookups.md),
   [inverse maps](advanced-and-obscure/inverse-string-lookups.md), and
   [synthesized hashes](advanced-and-obscure/search-synthesized-hash-lookups.md).
 - **Repeated long calls:** use [break-even aliasing](advanced-and-obscure/break-even-aliasing.md).
+- **Mixed runtime types or long return types:** test [`dynamic` compression](advanced-and-obscure/dynamic-declaration-compression.md).
+- **A computed value repeats inside one expression:** compare [pattern captures](advanced-and-obscure/pattern-captures-as-temporaries.md).
+- **Several effects must fit into one expression:** compare [tuple sequencing](advanced-and-obscure/tuple-expression-sequencing.md)
+  with [side-effect weaving](advanced-and-obscure/side-effect-expression-weaving.md).
 - **ASCII-only text:** compare [character arithmetic](characters-and-unicode/README.md)
-  with [low-bit projections](advanced-and-obscure/ascii-low-bit-projections.md).
+  with [low-bit projections](advanced-and-obscure/ascii-low-bit-projections.md); for long embedded data on a
+  character-counted leaderboard, measure [Unicode packing](advanced-and-obscure/unicode-character-packing.md).
 - **New runtime available:** inspect [modern language shortcuts](advanced-and-obscure/modern-language-shortcuts.md)
   and [modern LINQ](advanced-and-obscure/modern-linq-operators.md).
 - **Environment permits unsafe behavior:** read [exception sentinels](advanced-and-obscure/exception-terminated-iteration.md)

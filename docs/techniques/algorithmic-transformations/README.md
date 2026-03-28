@@ -3,6 +3,10 @@
 > **Level:** Advanced · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 Changing the algorithm can save more source than shortening individual tokens.
+If you are starting from the shape of a challenge rather than a known mechanism,
+use the [problem-solving map](../../problem-solving/README.md) first.
+Verified structural patterns are indexed under
+[Algorithmic patterns](../../problem-solving/patterns/README.md).
 
 ## Merge passes
 
@@ -55,7 +59,7 @@ A variable can sometimes serve multiple roles at different points in the algorit
 
 Continue with [control-flow transformations](../control-flow-and-loops/README.md),
 [packed representations](../data-packing-and-lookups/README.md), and the
-[combination case studies](../../combinations/README.md).
+[combination and solution studies](../../combinations/README.md).
 
 ## Measurement summary
 

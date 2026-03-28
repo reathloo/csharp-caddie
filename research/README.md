@@ -30,4 +30,20 @@ Before interviews begin, define consent, quotation, attribution, anonymization, 
 - [Working source index](source-index.md)
 - [Initial concept coverage audit](coverage-audit.md)
 - [Extreme-technique research program](extreme-technique-program.md)
+- [Packing optimizer research plan](packing-optimizer.md)
+- [High-leverage mechanisms beyond local syntax](high-leverage-mechanisms.md)
+- [go/codegolf benchmark transfer audit](go-codegolf-benchmark-transfer.md)
+
+## Editorial path
+
+Research is promoted according to the kind of evidence it produces:
+
+```text
+candidate → verified mechanism → technique entry
+          → reusable structural change → algorithmic pattern
+          → complete transformation chain → solution autopsy
+```
+
+The public [problem-solving map](../docs/problem-solving/README.md) contains
+reusable, reader-ready material. Unverified hypotheses remain in `research/`.
 

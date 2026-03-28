@@ -20,14 +20,41 @@ are equivalent here, and why they are not interchangeable in every expression.
 
 ## Choose your route
 
-| If you want to… | Start here |
+Start with the question you have now. Each route reveals more detail only when
+you need it.
+
+| Your goal | Start here |
 |---|---|
-| learn the scoring and correctness model | [Getting started](docs/getting-started/README.md) |
-| find a technique for a specific problem | [Technique catalog](docs/techniques/catalog.md) |
-| browse by language mechanism | [Technique map](docs/techniques/README.md) |
-| study unusual compiler and runtime tricks | [Advanced techniques](docs/techniques/advanced-and-obscure/README.md) |
-| see several techniques working together | [Combinations](docs/combinations/README.md) |
-| avoid attractive but invalid rewrites | [Pitfalls](docs/pitfalls/README.md) |
+| learn the rules and build a correct baseline | [Getting started](docs/getting-started/README.md) |
+| shorten an algorithmically difficult solution | [Problem-solving map](docs/problem-solving/README.md) |
+| find the most unusual structure-removing techniques | [Exceptional leverage](docs/techniques/exceptional-leverage.md) |
+| look up a specific C# shortening mechanism | [Technique map](docs/techniques/README.md) |
+| study several techniques working together | [Combinations and solution studies](docs/combinations/README.md) |
+
+<details>
+<summary><strong>More focused routes</strong></summary>
+
+- [Complete technique catalog](docs/techniques/catalog.md)
+- [Advanced and obscure techniques](docs/techniques/advanced-and-obscure/README.md)
+- [Expert practice](docs/getting-started/expert-practice.md)
+- [Cross-language transfer](docs/getting-started/cross-language-transfer.md)
+- [Pitfalls and false optimizations](docs/pitfalls/README.md)
+- [Current code.golf platform profile](docs/reference/code-golf-platform-profile.md)
+- [Reference and editorial rules](docs/reference/README.md)
+- [Research program and evidence queue](research/README.md)
+
+</details>
+
+## From challenge to short program
+
+```text
+contract → problem signature → algorithm or representation
+         → C# techniques → combinations → verification
+```
+
+The [problem-solving map](docs/problem-solving/README.md) covers the structural
+half of this route. The [technique map](docs/techniques/README.md) covers the
+C#-specific half.
 
 ## How to read an entry
 
@@ -70,6 +97,6 @@ A page may support older versions. Its minimum requirements appear in the final
 ## Current state
 
 The repository contains foundational guides, compiler-checked advanced entries,
-multi-technique case studies, and an active research queue. The next evidence
+multi-technique solution studies, and an active research queue. The next evidence
 layer is reproducible snippet compilation, behavioral comparison, and generated
 byte measurements.

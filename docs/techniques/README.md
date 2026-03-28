@@ -3,12 +3,18 @@
 Use this page when you know which part of the solution is expensive. Use the
 [catalog](catalog.md) when you want to filter by level, status, or mechanism.
 
+If you do not yet know which mechanism you need, begin with the
+[problem-solving map](../problem-solving/README.md). It starts from properties
+of the challenge rather than C# terminology.
+
 ## Advanced route
 
 > [!NOTE]
-> [Advanced and obscure techniques](advanced-and-obscure/README.md) is the
-> research frontier: packed representations, compiler behavior, unsafe memory,
-> exception sentinels, modern runtime APIs, and synthesized expressions.
+> Start with [Exceptional leverage](exceptional-leverage.md) for the curated
+> shortlist of mechanisms that can remove whole tables, loops, data structures,
+> algorithms, or literals. Continue to
+> [Advanced and obscure techniques](advanced-and-obscure/README.md) for the
+> complete specialist collection.
 
 ## Foundations
 
