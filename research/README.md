@@ -2,6 +2,10 @@
 
 CSharp Caddie begins as a practical encyclopedia. Its structured entries are intended to support later research into how programmers discover, evaluate, combine, and communicate unusually short solutions.
 
+The project-level sequence, deliverables, and completion gates are maintained in
+the [roadmap](../ROADMAP.md). This section contains the experiments and evidence
+queues that support those outcomes.
+
 ## Long-term questions
 
 - Which opportunities do experienced C# golfers inspect first?

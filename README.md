@@ -34,6 +34,8 @@ you need it.
 <details>
 <summary><strong>More focused routes</strong></summary>
 
+- [Project roadmap](ROADMAP.md)
+- [Reproduce technique evidence](verification/README.md)
 - [Complete technique catalog](docs/techniques/catalog.md)
 - [Advanced and obscure techniques](docs/techniques/advanced-and-obscure/README.md)
 - [Expert practice](docs/getting-started/expert-practice.md)
@@ -97,6 +99,7 @@ A page may support older versions. Its minimum requirements appear in the final
 ## Current state
 
 The repository contains foundational guides, compiler-checked advanced entries,
-multi-technique solution studies, and an active research queue. The next evidence
-layer is reproducible snippet compilation, behavioral comparison, and generated
-byte measurements.
+multi-technique solution studies, and an active research queue. A compact
+[verification module](verification/README.md) now reproduces the first measured
+Baseline/Golfed comparisons; the next evidence layer expands that registry and
+adds generated reports and continuous checks.

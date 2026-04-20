@@ -118,6 +118,9 @@ The table, arithmetic recurrence, and an independent conventional quaternion
 multiplication table were compiled under .NET SDK 10.0.400 and C# 14. All
 87,380 strings over `1ijk` of lengths one through eight produced identical
 results.
+The exact measured snippets are also registered in the central
+[verification registry](../../../verification/cases.json) for repeatable
+compilation, measurement, and differential execution.
 
 ## Measurement summary
 

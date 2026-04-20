@@ -42,6 +42,11 @@ Do not overstate validation:
 
 During the documentation-first phase, most new entries will be `draft` or `syntax-reviewed`.
 
+Reproducible Baseline/Golfed comparisons belong in the central
+[`verification/cases.json`](verification/cases.json) registry. Do not create a
+new test project for each entry; the shared verifier builds isolated temporary
+projects from the registry.
+
 ## Source and license rules
 
 By contributing original content, you agree to provide it under the repository’s MIT license. That does not relicense third-party content.

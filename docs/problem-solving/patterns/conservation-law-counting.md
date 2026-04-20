@@ -114,6 +114,9 @@ for this encyclopedia and use a smaller bounded integer profile.
 Both functions were compiled with .NET SDK 10.0.400 and C# 14. They were
 compared for all one million pairs `0 <= a,b < 1000`. The declared domain also
 requires `a+b` to remain in `int` range.
+The exact measured snippets are also registered in the central
+[verification registry](../../../verification/cases.json) for repeatable
+compilation, measurement, and differential execution.
 
 ## Measurement summary
 
