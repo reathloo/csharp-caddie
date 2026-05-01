@@ -59,6 +59,13 @@ This is one reason challenge-domain assumptions are part of the program, not an 
 - [Unsafe pointer sentinels](unsafe-pointer-sentinels.md)
 - [Common false optimizations](../../pitfalls/common-false-optimizations.md)
 
+## Provenance
+
+Exception-driven termination appears in the public C# code-golf tips corpus.
+The nested-array break-even example, side-effect analysis, measurements, and
+verification harness on this page were independently constructed for CSharp
+Caddie.
+
 ## Verification
 
 An array variant was compiled and executed with .NET SDK 10.0.400 and C# 14. It summed `[1,2,3]`, terminated on the first invalid access, and left the post-incremented index at four.

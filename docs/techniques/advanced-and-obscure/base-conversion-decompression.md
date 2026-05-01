@@ -111,6 +111,13 @@ suffix.
 - [Representation strategies](../../problem-solving/representation-strategies.md)
 - [Equivalent-output search](../../problem-solving/patterns/equivalent-output-search.md)
 
+## Provenance
+
+The public base-conversion challenge was used as a discovery source for treating
+conversion as decompression. The hexadecimal carrier, complete C# programs,
+break-even analysis, measurements, and tests on this page were independently
+constructed for CSharp Caddie.
+
 ## Verification
 
 Both complete programs were compiled and executed with .NET SDK 10.0.400 and

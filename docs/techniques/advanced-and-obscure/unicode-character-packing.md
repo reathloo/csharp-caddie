@@ -227,6 +227,13 @@ can disappear through a formula, symmetry, generation, or a smaller alphabet.
 - [Representation strategies](../../problem-solving/representation-strategies.md)
 - [Packing optimizer research plan](../../../research/packing-optimizer.md)
 
+## Provenance
+
+The supplied TIO fragment and public packing references were used to identify
+the CRT mechanism and its cross-language context. The C# carriers, decoder
+comparisons, break-even calculations, safety analysis, and executable examples
+on this page were independently constructed for CSharp Caddie.
+
 ## Verification
 
 Two complete .NET console programs were built for each experiment: one with
