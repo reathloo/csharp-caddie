@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use CSharp Caddie in research, please cite the repository."
+title: "CSharp Caddie"
+type: software
+authors:
+  - name: "CSharp Caddie contributors"
+repository-code: "https://github.com/reathloo/csharp-caddie"
+license: MIT
+abstract: >-
+  An open encyclopedia of C# code-golf techniques, structural transformations,
+  measured comparisons, and reproducible verification cases.
