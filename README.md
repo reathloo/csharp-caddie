@@ -2,14 +2,40 @@
 
 **The open encyclopedia of C# code-golf techniques.**
 
+[Start learning](docs/getting-started/README.md) ·
+[Explore exceptional techniques](docs/techniques/exceptional-leverage.md) ·
+[Browse the catalog](docs/techniques/catalog.md) ·
+[Reproduce evidence](verification/README.md)
+
 > [!WARNING]
 > **Project status: pre-1.0 research preview.** The structure and advanced
 > corpus are usable, but not every documented technique has reproducible
 > behavioral verification yet. Evidence labels describe the current confidence
 > of each entry.
 
-C# Caddie explains how short C# programs are built: which language rule makes
-a transformation work, what it saves, and where it stops being correct.
+C# Caddie explains how short C# programs are built: which language rule or
+mathematical transformation makes a technique work, what it saves, and where
+it stops being correct. Read the encyclopedia directly on GitHub; no setup is
+needed unless you want to run the verification tools.
+
+## Beyond local syntax
+
+The specialist collection follows transformations that can remove entire
+tables, loops, and intermediate structures:
+
+| Starting structure | Alternative representation |
+|---|---|
+| a dynamic-programming array | [parallel digits of one `BigInteger`](docs/techniques/advanced-and-obscure/big-integer-digit-vectorization.md) |
+| a finite transition table | [an algebraic state encoding](docs/techniques/advanced-and-obscure/algebraic-state-encodings.md) |
+| an embedded vocabulary | [runtime metadata as data](docs/techniques/advanced-and-obscure/runtime-metadata-as-data.md) |
+| a local-event simulation | [a conservation-law calculation](docs/problem-solving/patterns/conservation-law-counting.md) |
+
+The [Exceptional leverage](docs/techniques/exceptional-leverage.md) selection
+explains the measured gains, applicable domains, and evidence behind these
+mechanisms. Foundational transformations remain part of the same reference.
+
+<details>
+<summary>A small example: why assumptions matter even for two bytes</summary>
 
 ```csharp
 a=a+1;  // 6 bytes
@@ -18,6 +44,8 @@ a++;    // 4 bytes
 
 The easy saving is two bytes. The useful knowledge is why the two statements
 are equivalent here, and why they are not interchangeable in every expression.
+
+</details>
 
 > [!IMPORTANT]
 > This is an advanced, documentation-first reference. `syntax-reviewed` means
@@ -108,4 +136,19 @@ The repository contains foundational guides, compiler-checked advanced entries,
 multi-technique solution studies, and an active research queue. A compact
 [verification module](verification/README.md) now reproduces the first measured
 Baseline/Golfed comparisons; the next evidence layer expands that registry and
-adds generated reports and continuous checks.
+adds generated reports and broader coverage. The existing CI runs the
+registered comparisons; it does not verify every example in the encyclopedia.
+
+## Reproduce a comparison
+
+With the .NET 10 SDK installed, run from the repository root:
+
+```sh
+dotnet run --project tools/Caddie.Verify -- verify
+```
+
+Read the [verification guide](verification/README.md) for measurement commands
+and the limits of differential testing. Development priorities are recorded in
+the [roadmap](ROADMAP.md). Editorial requirements, source handling, and citation
+information are available in [Contributing](CONTRIBUTING.md),
+[Source policy](docs/reference/source-policy.md), and [CITATION.cff](CITATION.cff).
