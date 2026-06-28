@@ -1,5 +1,7 @@
 # Advanced and obscure techniques
 
+[C# Caddie](../../../README.md) · [Technique map](../README.md) · [Catalog](../catalog.md)
+
 These entries target mechanisms that are easy to miss even with professional C# experience. Each one saves structure, packs state, or exploits a precisely bounded language/runtime behavior.
 
 > [!WARNING]

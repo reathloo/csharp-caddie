@@ -1,7 +1,23 @@
 # Functions, lambdas, method groups, and recursion
 
+[C# Caddie](../../../README.md) · [Technique map](../README.md) · [Catalog](../catalog.md)
+
 > **Level:** Intermediate · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
+
+<details>
+<summary>On this page</summary>
+
+- [Expression-bodied functions](#expression-bodied-functions)
+- [Local functions versus delegates](#local-functions-versus-delegates)
+- [Method groups](#method-groups)
+- [Recursion](#recursion)
+- [Shared temporary variables](#shared-temporary-variables)
+- [Boundaries and related techniques](#boundaries-and-related-techniques)
+- [Measurement summary](#measurement-summary)
+- [Entry metadata](#entry-metadata)
+
+</details>
 ## Expression-bodied functions
 
 ### Baseline

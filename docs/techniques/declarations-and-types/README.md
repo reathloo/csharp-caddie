@@ -1,9 +1,28 @@
 # Declarations and type inference
 
+[C# Caddie](../../../README.md) · [Technique map](../README.md) · [Catalog](../catalog.md)
+
 > **Level:** Foundational · **Applicability:** General · **Risk:** Safe · **Obscurity:** Familiar
 
 Declaration costs depend on how often a type name, initializer, or constructor must appear across the measured scope.
 
+
+<details>
+<summary>On this page</summary>
+
+- [Combine declarations of the same type](#combine-declarations-of-the-same-type)
+- [Compare `var` with the actual type](#compare-var-with-the-actual-type)
+- [Target-typed construction](#target-typed-construction)
+- [Infer array element types](#infer-array-element-types)
+- [Reuse an initialized value](#reuse-an-initialized-value)
+- [Contextual literals and declarations](#contextual-literals-and-declarations)
+- [`dynamic` is a semantic change](#dynamic-is-a-semantic-change)
+- [Combinations](#combinations)
+- [Boundaries and related techniques](#boundaries-and-related-techniques)
+- [Measurement summary](#measurement-summary)
+- [Entry metadata](#entry-metadata)
+
+</details>
 ## Combine declarations of the same type
 
 ### Baseline

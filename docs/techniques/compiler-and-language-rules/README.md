@@ -1,7 +1,24 @@
 # Tokenization, precedence, and compiler inference
 
+[C# Caddie](../../../README.md) · [Technique map](../README.md) · [Catalog](../catalog.md)
+
 > **Level:** Advanced · **Applicability:** General · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
+
+<details>
+<summary>On this page</summary>
+
+- [Remove whitespace only at valid token boundaries](#remove-whitespace-only-at-valid-token-boundaries)
+- [Use precedence instead of redundant parentheses](#use-precedence-instead-of-redundant-parentheses)
+- [Target typing](#target-typing)
+- [Generic inference and overload resolution](#generic-inference-and-overload-resolution)
+- [Unicode identifiers are not free bytes](#unicode-identifiers-are-not-free-bytes)
+- [Verbatim identifiers and enum casts](#verbatim-identifiers-and-enum-casts)
+- [Boundaries and related techniques](#boundaries-and-related-techniques)
+- [Measurement summary](#measurement-summary)
+- [Entry metadata](#entry-metadata)
+
+</details>
 ## Remove whitespace only at valid token boundaries
 
 Whitespace can disappear only when token boundaries remain intact.

@@ -1,9 +1,27 @@
 # String slicing, construction, and transformation
 
+[C# Caddie](../../../README.md) · [Technique map](../README.md) · [Catalog](../catalog.md)
+
 > **Level:** Intermediate · **Applicability:** General · **Risk:** Assumption Sensitive · **Obscurity:** Familiar
 
 Advanced continuations: [inverse string lookups](../advanced-and-obscure/inverse-string-lookups.md) and [unsafe pointer walking with terminator sentinels](../advanced-and-obscure/unsafe-pointer-sentinels.md).
 
+
+<details>
+<summary>On this page</summary>
+
+- [Ranges and indexes from the end](#ranges-and-indexes-from-the-end)
+- [Stream reverse output instead of constructing a string](#stream-reverse-output-instead-of-constructing-a-string)
+- [Repeat one character](#repeat-one-character)
+- [Convert to a string through concatenation](#convert-to-a-string-through-concatenation)
+- [Concatenate without a separator](#concatenate-without-a-separator)
+- [Transform only as much as required](#transform-only-as-much-as-required)
+- [Literal forms](#literal-forms)
+- [Boundaries and related techniques](#boundaries-and-related-techniques)
+- [Measurement summary](#measurement-summary)
+- [Entry metadata](#entry-metadata)
+
+</details>
 ## Ranges and indexes from the end
 
 Modern C# can replace common substring and last-element forms:

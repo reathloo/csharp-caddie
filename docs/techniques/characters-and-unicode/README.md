@@ -1,11 +1,26 @@
 # Character arithmetic and Unicode source costs
 
+[C# Caddie](../../../README.md) · [Technique map](../README.md) · [Catalog](../catalog.md)
+
 > **Level:** Intermediate · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 Advanced continuations: [ASCII low-bit projections as parsers and case folders](../advanced-and-obscure/ascii-low-bit-projections.md) and [Unicode character packing](../advanced-and-obscure/unicode-character-packing.md).
 
 C# `char` values are 16-bit UTF-16 code units and implicitly convert to several numeric types.
 
+
+<details>
+<summary>On this page</summary>
+
+- [ASCII digit conversion](#ascii-digit-conversion)
+- [Character literals as integer constants](#character-literals-as-integer-constants)
+- [Escape forms](#escape-forms)
+- [Unicode layers](#unicode-layers)
+- [Boundaries and related techniques](#boundaries-and-related-techniques)
+- [Measurement summary](#measurement-summary)
+- [Entry metadata](#entry-metadata)
+
+</details>
 ## ASCII digit conversion
 
 ### Baseline

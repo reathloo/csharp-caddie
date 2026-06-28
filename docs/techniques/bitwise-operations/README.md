@@ -1,9 +1,26 @@
 # Bit masks, shifts, and bit identities
 
+[C# Caddie](../../../README.md) · [Technique map](../README.md) · [Catalog](../catalog.md)
+
 > **Level:** Advanced · **Applicability:** Narrow Special Case · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 Bit operations are valuable when the problem already has binary structure. They are not automatically shorter or equivalent to arithmetic for signed values.
 
+
+<details>
+<summary>On this page</summary>
+
+- [Isolate or clear the lowest set bit](#isolate-or-clear-the-lowest-set-bit)
+- [Sign mask](#sign-mask)
+- [Modulo by a power of two](#modulo-by-a-power-of-two)
+- [Test an unsigned-sized range with a mask](#test-an-unsigned-sized-range-with-a-mask)
+- [Packed fields](#packed-fields)
+- [`BitOperations`](#bitoperations)
+- [Boundaries and related techniques](#boundaries-and-related-techniques)
+- [Measurement summary](#measurement-summary)
+- [Entry metadata](#entry-metadata)
+
+</details>
 ## Isolate or clear the lowest set bit
 
 ### Baseline

@@ -1,7 +1,26 @@
 # Assignment, increment, and Boolean operators
 
+[C# Caddie](../../../README.md) · [Technique map](../README.md) · [Catalog](../catalog.md)
+
 > **Level:** Foundational · **Applicability:** General · **Risk:** Assumption Sensitive · **Obscurity:** Familiar
 
+
+<details>
+<summary>On this page</summary>
+
+- [Compound assignment](#compound-assignment)
+- [Increment and decrement](#increment-and-decrement)
+- [Chained assignment](#chained-assignment)
+- [Boolean XOR for inequality](#boolean-xor-for-inequality)
+- [Non-short-circuit Boolean operators](#non-short-circuit-boolean-operators)
+- [Conditional and null operators](#conditional-and-null-operators)
+- [Tuple equality](#tuple-equality)
+- [Combinations](#combinations)
+- [Boundaries and related techniques](#boundaries-and-related-techniques)
+- [Measurement summary](#measurement-summary)
+- [Entry metadata](#entry-metadata)
+
+</details>
 ## Compound assignment
 
 ### Baseline

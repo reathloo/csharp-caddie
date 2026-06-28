@@ -1,5 +1,7 @@
 # Algorithmic transformations
 
+[C# Caddie](../../../README.md) · [Technique map](../README.md) · [Catalog](../catalog.md)
+
 > **Level:** Advanced · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 Changing the algorithm can save more source than shortening individual tokens.
@@ -8,6 +10,20 @@ use the [problem-solving map](../../problem-solving/README.md) first.
 Verified structural patterns are indexed under
 [Algorithmic patterns](../../problem-solving/patterns/README.md).
 
+
+<details>
+<summary>On this page</summary>
+
+- [Merge passes](#merge-passes)
+- [Replace iteration with a formula](#replace-iteration-with-a-formula)
+- [Stream instead of store](#stream-instead-of-store)
+- [Replace a table with structure](#replace-a-table-with-structure)
+- [Reuse state](#reuse-state)
+- [Boundaries and related techniques](#boundaries-and-related-techniques)
+- [Measurement summary](#measurement-summary)
+- [Entry metadata](#entry-metadata)
+
+</details>
 ## Merge passes
 
 ### Baseline

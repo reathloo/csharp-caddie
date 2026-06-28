@@ -1,9 +1,25 @@
 # Pattern matching and switch expressions
 
+[C# Caddie](../../../README.md) · [Technique map](../README.md) · [Catalog](../catalog.md)
+
 > **Level:** Advanced · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 Patterns can combine testing, destructuring, and binding, but their keywords are not automatically shorter than ordinary operators.
 
+
+<details>
+<summary>On this page</summary>
+
+- [Multiple constants](#multiple-constants)
+- [Relational patterns](#relational-patterns)
+- [Property and list patterns](#property-and-list-patterns)
+- [Bind a value inside an expression](#bind-a-value-inside-an-expression)
+- [Switch expressions](#switch-expressions)
+- [Boundaries and related techniques](#boundaries-and-related-techniques)
+- [Measurement summary](#measurement-summary)
+- [Entry metadata](#entry-metadata)
+
+</details>
 ## Multiple constants
 
 ### Baseline

@@ -1,9 +1,26 @@
 # Collections, LINQ, and method groups
 
+[C# Caddie](../../../README.md) · [Technique map](../README.md) · [Catalog](../catalog.md)
+
 > **Level:** Intermediate · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Familiar
 
 LINQ can replace whole loops, but method names, lambdas, imports, deferred execution, and materialization are part of the comparison.
 
+
+<details>
+<summary>On this page</summary>
+
+- [Method group instead of forwarding lambda](#method-group-instead-of-forwarding-lambda)
+- [Use terminal operations directly](#use-terminal-operations-directly)
+- [`Any` for existence](#any-for-existence)
+- [Sequence construction](#sequence-construction)
+- [Adjacent pairs](#adjacent-pairs)
+- [Collection expressions](#collection-expressions)
+- [Boundaries and related techniques](#boundaries-and-related-techniques)
+- [Measurement summary](#measurement-summary)
+- [Entry metadata](#entry-metadata)
+
+</details>
 ## Method group instead of forwarding lambda
 
 ### Baseline

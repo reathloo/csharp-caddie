@@ -1,11 +1,29 @@
 # Loop forms and control-flow placement
 
+[C# Caddie](../../../README.md) · [Technique map](../README.md) · [Catalog](../catalog.md)
+
 > **Level:** Intermediate · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 Advanced continuations: [exception-terminated iteration](../advanced-and-obscure/exception-terminated-iteration.md) and [side-effect expression weaving](../advanced-and-obscure/side-effect-expression-weaving.md).
 
 The shortest loop depends on initialization, termination, update order, body size, and whether a counter must survive the loop.
 
+
+<details>
+<summary>On this page</summary>
+
+- [Infinite loops](#infinite-loops)
+- [Postfix decrement in the condition](#postfix-decrement-in-the-condition)
+- [Use the `for` iterator](#use-the-for-iterator)
+- [Remove braces only around one statement](#remove-braces-only-around-one-statement)
+- [`do` when one iteration is guaranteed](#do-when-one-iteration-is-guaranteed)
+- [Flatten nested loops](#flatten-nested-loops)
+- [Rare control-flow candidates](#rare-control-flow-candidates)
+- [Boundaries and related techniques](#boundaries-and-related-techniques)
+- [Measurement summary](#measurement-summary)
+- [Entry metadata](#entry-metadata)
+
+</details>
 ## Infinite loops
 
 ### Baseline
