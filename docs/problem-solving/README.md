@@ -1,5 +1,7 @@
 # Problem-solving map
 
+[C# Caddie](../../README.md) · [Reference desk](../reference/README.md)
+
 Use this section when the solution is correct but the main opportunity is still
 algorithmic. It begins with visible properties of the challenge, not with C#
 feature names.

@@ -1,5 +1,7 @@
 # Combinations and solution studies
 
+[C# Caddie](../../README.md) · [Reference desk](../reference/README.md)
+
 Top-level golf gains usually come from interactions: a representation change
 enables shorter arithmetic, which changes the loop, which makes another value
 reusable. These pages preserve the intermediate reasoning and the full scope.
