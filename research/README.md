@@ -1,5 +1,7 @@
 # Research direction
 
+[C# Caddie](../README.md) · [Reference desk](../docs/reference/README.md)
+
 CSharp Caddie begins as a practical encyclopedia. Its structured entries are intended to support later research into how programmers discover, evaluate, combine, and communicate unusually short solutions.
 
 The project-level sequence, deliverables, and completion gates are maintained in
@@ -28,15 +30,17 @@ Future research should distinguish:
 
 Before interviews begin, define consent, quotation, attribution, anonymization, withdrawal, storage, and publication procedures. Do not store contact lists, private correspondence, or unapproved responses in this repository.
 
-## Current candidates
+## Choose a research route
 
-- [Advanced research candidates](candidates/advanced-research-fields.md)
-- [Working source index](source-index.md)
-- [Initial concept coverage audit](coverage-audit.md)
-- [Extreme-technique research program](extreme-technique-program.md)
-- [Packing optimizer research plan](packing-optimizer.md)
-- [High-leverage mechanisms beyond local syntax](high-leverage-mechanisms.md)
-- [go/codegolf benchmark transfer audit](go-codegolf-benchmark-transfer.md)
+| Purpose | Read | What to expect |
+|---|---|---|
+| identify the largest open opportunities | [High-leverage mechanisms](high-leverage-mechanisms.md) | demonstrated results alongside explicitly labeled hypotheses |
+| explore a specific search space | [Advanced research candidates](candidates/advanced-research-fields.md) | mechanisms awaiting a complete C# win |
+| design a systematic experiment | [Extreme-technique program](extreme-technique-program.md) | search strategies and verification requirements |
+| compare carriers and decoders | [Packing optimizer](packing-optimizer.md) | a proposed tool and its measurement contract |
+| examine a worked transfer analysis | [Benchmark transfer audit](go-codegolf-benchmark-transfer.md) | public solutions, reconstructed mechanisms, and limitations |
+| check existing coverage | [Coverage audit](coverage-audit.md) | promoted ideas and remaining gaps |
+| locate original evidence | [Source index](source-index.md) | discovery sources and primary references |
 
 ## Editorial path
 
