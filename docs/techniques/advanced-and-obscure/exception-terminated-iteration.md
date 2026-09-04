@@ -34,12 +34,19 @@ That normally looks like an unwanted side effect. In golf code it can be consume
 The same pattern can use any exception that is guaranteed to occur exactly at the desired boundary:
 
 - indexing beyond an array or string;
+- `First`, `Last`, or another required lookup finding no matching element;
 - consuming an exhausted enumerator through a wrapper that throws;
 - parsing a deliberately placed invalid token;
 - integer division by a state that eventually becomes zero;
 - a null dereference at the end of a linked structure.
 
 These are separate equivalence claims. Do not generalize the array proof to another exception source without testing its exact order of side effects.
+
+The [Topological Sort autopsy](../../combinations/topological-sort-peeling-autopsy.md)
+shows a complete-program instance: `Last` selects the next sink until no
+unmarked node remains, then its failure terminates the otherwise unbounded
+loop. The same `catch{}` also hides unrelated failures, so the narrow input and
+body guarantees remain part of the proof.
 
 ## Dangerous catch widening
 

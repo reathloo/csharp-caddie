@@ -16,6 +16,7 @@ Verified structural patterns are indexed under
 
 - [Merge passes](#merge-passes)
 - [Replace iteration with a formula](#replace-iteration-with-a-formula)
+- [Construct from the cheaper end](#construct-from-the-cheaper-end)
 - [Stream instead of store](#stream-instead-of-store)
 - [Replace a table with structure](#replace-a-table-with-structure)
 - [Reuse state](#reuse-state)
@@ -44,6 +45,21 @@ or move one call into the iterator. The original order is all `A` calls followed
 
 Arithmetic series, parity, modular cycles, closed recurrences, and combinatorial identities can eliminate loops. The formula must match the full input domain, including overflow and rounding behavior under the chosen numeric type.
 
+## Construct from the cheaper end
+
+The contract may fix the final order without requiring the program to discover
+it in the same direction. Compare the cost of selecting and removing the next
+item from both ends, then prepend or reverse only if that reconstruction is
+cheaper than forward traversal.
+
+This is especially useful when a guaranteed unique terminal item is easier to
+recognize than the first item. The [Topological Sort autopsy](../../combinations/topological-sort-peeling-autopsy.md)
+uses a Hamiltonian-path guarantee to make the current sink unique, removes its
+incoming edges directly from the raw input string, and prepends each sink to
+the answer. The guarantee is essential: a general directed acyclic graph can
+have several sinks, and choosing an arbitrary one may not reproduce a required
+order.
+
 ## Stream instead of store
 
 When the contract observes only output, generate elements directly rather than constructing a collection or final string. This can remove source for declarations, allocation, conversion, and joining.
@@ -70,6 +86,8 @@ A variable can sometimes serve multiple roles at different points in the algorit
 
 - A fused pass may change observable ordering even when both calls still occur.
 - Closed forms must preserve integer division, rounding, and overflow behavior.
+- Reverse construction requires a proof that the chosen terminal item is valid
+  and that reconstruction restores an accepted forward result.
 - Streaming is valid only when later work does not need the stored value.
 - A packed table wins only after its decoder and constants are counted.
 
