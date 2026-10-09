@@ -22,3 +22,7 @@ jobs:
         run: dotnet build tools/Caddie.Verify/Caddie.Verify.csproj -c Release --nologo --warnaserror
       - name: Verify registered comparisons
         run: dotnet run --project tools/Caddie.Verify -c Release --no-build -- verify
+      - name: Check documentation links and registered sources
+        run: dotnet run --project tools/Caddie.Verify -c Release --no-build -- check-docs
+      - name: Check generated verification report
+        run: dotnet run --project tools/Caddie.Verify -c Release --no-build -- check-report
