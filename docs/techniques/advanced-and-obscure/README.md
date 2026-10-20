@@ -12,7 +12,7 @@ structural impact, begin with [Exceptional leverage](../exceptional-leverage.md)
 
 ## Choose the mechanism
 
-### Encode data or decisions
+### Encode or transform data and decisions
 
 | When the problem contains... | Investigate... |
 |---|---|
@@ -25,6 +25,7 @@ structural impact, begin with [Exceptional leverage](../exceptional-leverage.md)
 | required labels already exist in the runtime | [Runtime metadata as data](runtime-metadata-as-data.md) |
 | ASCII with a narrow input domain | [ASCII low-bit projections](ascii-low-bit-projections.md) |
 | a fixed table worth synthesizing | [Search-synthesized hashes](search-synthesized-hash-lookups.md) |
+| text scanning and rebuilding that share the same boundaries | [Regex transducers](regex-transducers.md) |
 
 ### Compress control and state
 
@@ -37,6 +38,7 @@ structural impact, begin with [Exceptional leverage](../exceptional-leverage.md)
 | implicit termination at an invalid index | [Exception-terminated iteration](exception-terminated-iteration.md) |
 | state hidden in numeric edge behavior | [Numeric-domain abuse](numeric-domain-abuse.md) |
 | sentinel traversal without managed bounds checks | [Unsafe pointer sentinels](unsafe-pointer-sentinels.md) |
+| a writable per-element value or terminal result can replace a loop frame | [LINQ terminal loop shells](linq-terminal-operators-as-loop-shells.md) |
 
 ### Exploit language and library shape
 
@@ -44,7 +46,7 @@ structural impact, begin with [Exceptional leverage](../exceptional-leverage.md)
 |---|---|
 | conversion plus mutation | [Compound-assignment conversions](compound-assignment-conversions.md) |
 | bounded subtraction followed by multiplication | [Remainder precedence in ASCII projections](ascii-low-bit-projections.md#encode-subtraction-inside-remainder-precedence) |
-| several locals need different runtime types | [`dynamic` declaration compression](dynamic-declaration-compression.md) |
+| locals or algorithm phases need different runtime types | [`dynamic` declarations and phase-typed state](dynamic-declaration-compression.md) |
 | a new syntax form replaces structure | [Modern language shortcuts](modern-language-shortcuts.md) |
 | a primitive type exposes generic-math APIs | [Primitive generic math](primitive-generic-math.md) |
 | a newer LINQ operator removes a lambda or grouping | [Modern LINQ operators](modern-linq-operators.md) |
