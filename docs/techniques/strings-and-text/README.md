@@ -126,6 +126,9 @@ can be shorter than `string.Join("",a)`. The applicable overload depends on the 
 
 `Split`, `Replace`, `IndexOf`, `Contains`, `Trim`, and range slicing can replace manual loops. Their comparison must preserve details such as empty entries, comparison rules, Unicode behavior, and allocation. A regex is a candidate only when its pattern plus namespace/access cost beats the direct operations.
 
+When matching also supplies traversal boundaries, captures, and rebuilding,
+continue with [regex transducers as whole algorithms](../advanced-and-obscure/regex-transducers.md).
+
 ## Literal forms
 
 Compare regular, verbatim, and raw string literals based on the actual content. Raw strings reduce escaping only when the saved backslashes or quotes outweigh their longer delimiters.

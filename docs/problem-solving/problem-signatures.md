@@ -19,6 +19,7 @@ will win.
 | an accepted terminal failure | sentinel or exception-driven termination |
 | multiple outputs, orders, labels, or approximations are accepted | [equivalent-output search](patterns/equivalent-output-search.md) |
 | repeated local events have a fixed global effect | [conservation-law counting](patterns/conservation-law-counting.md) |
+| input, visited state, latest item, and output repeat the same information | [state-role fusion](patterns/state-role-fusion.md) |
 
 ## Small finite domains
 
@@ -55,6 +56,17 @@ equivalent.
 
 Continue with [algorithmic transformations](../techniques/algorithmic-transformations/README.md)
 and [pass fusion and streaming](patterns/pass-fusion-and-streaming.md).
+
+## Overlapping state roles
+
+List what each variable must preserve and when its final read occurs. An input
+buffer may also be the mutable working structure; emitted output may encode the
+visited set; its first or last item may already be the current state. Fuse roles
+only when every later consumer can recover its required fact and the encodings
+cannot collide on permitted inputs.
+
+Continue with [state-role fusion](patterns/state-role-fusion.md). It includes a
+liveness worksheet, invariant-intersection test, and a complete graph example.
 
 ## Fixed-effect event counts
 

@@ -82,6 +82,10 @@ Include decoder cost and collision constraints in the comparison.
 
 A variable can sometimes serve multiple roles at different points in the algorithm. This reduces declarations but can force conversions, complicate evaluation order, and prevent other transformations. Measure the final combined form rather than the isolated reuse.
 
+For the stronger case where input, working structure, visited information,
+current state, delimiter, or output share one recoverable representation, use
+the [state-role fusion pattern](../../problem-solving/patterns/state-role-fusion.md).
+
 ## Boundaries and related techniques
 
 - A fused pass may change observable ordering even when both calls still occur.

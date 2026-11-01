@@ -63,6 +63,11 @@ values.Any()
 
 `Enumerable.Range`, `Repeat`, `Zip`, `Skip`, and `Take` can eliminate indexing code when a sequence transformation already uses LINQ. They are usually not competitive against a tiny standalone `for` loop unless they unlock further chained operations.
 
+At the specialist end, a terminal operator can be selected for its enumeration,
+writable lambda parameter, short-circuit point, or accumulator rather than its
+nominal aggregate. See [LINQ terminal operators as loop shells](../advanced-and-obscure/linq-terminal-operators-as-loop-shells.md)
+for the complete-source break-even and empty-input hazards.
+
 ## Adjacent pairs
 
 ### Baseline

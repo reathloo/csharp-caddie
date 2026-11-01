@@ -16,6 +16,7 @@ branches before local C# syntax is optimized.
 | a lookup repeats through a cycle or mirror | [Reduce periodic and symmetric behavior](symmetry-and-periodicity.md) |
 | several different outputs are accepted | [Search the cheapest equivalent output](equivalent-output-search.md) |
 | every counted event changes one quantity by a fixed amount | [Count through a conservation law](conservation-law-counting.md) |
+| several variables store overlapping live information | [Fuse state roles into one representation](state-role-fusion.md) |
 
 ## How to use a pattern
 

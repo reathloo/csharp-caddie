@@ -116,7 +116,9 @@ compared for all one million pairs `0 <= a,b < 1000`. The declared domain also
 requires `a+b` to remain in `int` range.
 The exact measured snippets are also registered in the central
 [verification registry](../../../verification/cases.json) for repeatable
-compilation, measurement, and differential execution.
+compilation, measurement, and differential execution. Its current harness
+reproduces that full million-pair domain and compares the two functions' output
+exactly rather than sampling it.
 
 ## Measurement summary
 
