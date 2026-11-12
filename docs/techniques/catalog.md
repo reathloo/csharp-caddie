@@ -37,15 +37,17 @@ use [Exceptional leverage](exceptional-leverage.md).
 | [BigInteger digit-vector DP](advanced-and-obscure/big-integer-digit-vectorization.md) | packed parallel state update | Expert | `tested` |
 | [Break-even aliasing](advanced-and-obscure/break-even-aliasing.md) | fixed versus repeated cost | Expert | `compiled` |
 | [Compound-assignment conversions](advanced-and-obscure/compound-assignment-conversions.md) | implicit cast and single evaluation | Advanced | `compiled` |
-| [`dynamic` declaration compression](advanced-and-obscure/dynamic-declaration-compression.md) | mixed-type declarations and runtime binding | Expert | `compiled` |
+| [`dynamic` declarations and phase-typed state](advanced-and-obscure/dynamic-declaration-compression.md) | mixed declarations, phase reuse, and runtime binding | Expert | `compiled` |
 | [Exception-terminated iteration](advanced-and-obscure/exception-terminated-iteration.md) | exception sentinel | Expert | `compiled` |
 | [Inverse string lookups](advanced-and-obscure/inverse-string-lookups.md) | inverse map and finite state | Advanced | `compiled` |
+| [LINQ terminal operators as loop shells](advanced-and-obscure/linq-terminal-operators-as-loop-shells.md) | terminal enumeration and writable lambda state | Expert | `tested` |
 | [Modern language shortcuts](advanced-and-obscure/modern-language-shortcuts.md) | recent compiler features | Expert | `compiled` |
 | [Modern LINQ operators](advanced-and-obscure/modern-linq-operators.md) | selector and grouping removal | Advanced | `compiled` |
 | [Numeric-domain abuse](advanced-and-obscure/numeric-domain-abuse.md) | floating sentinels and overflow | Expert | `compiled` |
 | [Packed bitset lookups](advanced-and-obscure/packed-bitset-lookups.md) | integer truth tables | Expert | `compiled` |
 | [Pattern captures as temporaries](advanced-and-obscure/pattern-captures-as-temporaries.md) | expression-local binding | Expert | `tested` |
 | [Primitive generic math](advanced-and-obscure/primitive-generic-math.md) | static abstract numeric APIs | Expert | `compiled` |
+| [Regex transducers](advanced-and-obscure/regex-transducers.md) | matching, traversal, and rebuilding in one library operation | Expert | `tested` |
 | [Runtime metadata as data](advanced-and-obscure/runtime-metadata-as-data.md) | framework-resident dictionary | Expert | `compiled` |
 | [Search-synthesized hashes](advanced-and-obscure/search-synthesized-hash-lookups.md) | finite-domain synthesis | Expert | `compiled` |
 | [Side-effect expression weaving](advanced-and-obscure/side-effect-expression-weaving.md) | evaluation order and state | Expert | `compiled` |
@@ -76,6 +78,7 @@ use [Exceptional leverage](exceptional-leverage.md).
 | [Symmetry and periodicity](../problem-solving/patterns/symmetry-and-periodicity.md) | repeated lookup to canonical formula | `tested` |
 | [Equivalent-output search](../problem-solving/patterns/equivalent-output-search.md) | canonical output to cheapest accepted representative | `tested` |
 | [Conservation-law counting](../problem-solving/patterns/conservation-law-counting.md) | event simulation to fixed potential difference | `tested` |
+| [State-role fusion](../problem-solving/patterns/state-role-fusion.md) | several live obligations to one recoverable representation | `tested` |
 
 For selection by visible challenge properties, begin with the
 [problem-signature index](../problem-solving/problem-signatures.md).
@@ -86,10 +89,17 @@ For selection by visible challenge properties, begin with the
   [inverse maps](advanced-and-obscure/inverse-string-lookups.md), and
   [synthesized hashes](advanced-and-obscure/search-synthesized-hash-lookups.md).
 - **Repeated long calls:** use [break-even aliasing](advanced-and-obscure/break-even-aliasing.md).
-- **Mixed runtime types or long return types:** test [`dynamic` compression](advanced-and-obscure/dynamic-declaration-compression.md).
+- **Mixed runtime types, phase-local representations, or long return types:**
+  test [`dynamic` declarations and phase-typed state](advanced-and-obscure/dynamic-declaration-compression.md).
 - **A computed value repeats inside one expression:** compare [pattern captures](advanced-and-obscure/pattern-captures-as-temporaries.md).
 - **Several effects must fit into one expression:** compare [tuple sequencing](advanced-and-obscure/tuple-expression-sequencing.md)
   with [side-effect weaving](advanced-and-obscure/side-effect-expression-weaving.md).
+- **A loop needs a writable element or useful terminal result:** compare
+  [LINQ terminal loop shells](advanced-and-obscure/linq-terminal-operators-as-loop-shells.md)
+  with an explicit loop at complete scope.
+- **Scanning and rebuilding dominate a text transformation:** test a
+  [regex transducer](advanced-and-obscure/regex-transducers.md) against the
+  direct scanner, including pattern, evaluator, and qualification cost.
 - **ASCII-only text:** compare [character arithmetic](characters-and-unicode/README.md)
   with [low-bit projections](advanced-and-obscure/ascii-low-bit-projections.md); for long embedded data on a
   character-counted leaderboard, measure [Unicode packing](advanced-and-obscure/unicode-character-packing.md).

@@ -37,6 +37,9 @@ This audit tracks conceptual coverage of the starting corpus without storing or 
 - rectangular nested loops linearized through quotient and remainder;
 - periodic symmetric lookup data replaced with a canonical formula;
 - a tested Look-and-Say autopsy from explicit scanner to regex transducer;
+- regex matching, traversal, and rebuilding documented as a reusable transducer;
+- terminal LINQ operators used as loop shells with writable lambda state;
+- state-role fusion across input, working representation, visited state, and output;
 - equivalent-output search that removes unnecessary canonicalization;
 - conservation-law counting that replaces event simulation with a potential difference.
 
@@ -91,7 +94,8 @@ The following familiar APIs may appear in comparisons, but do not deserve standa
 - build a finite-domain expression enumerator with a UTF-8-aware C# cost model;
 - co-synthesize hash functions and their lookup-table layouts;
 - reconstruct public elite solutions from revision histories without inferring hidden leaderboard source.
-- find complete-program break-even points for `BigInteger` digit vectors and regex state machines;
+- find additional complete-program break-even points for `BigInteger` digit
+  vectors and regex state machines beyond the tested anchors;
 - compare transferable mechanisms from array, functional, dynamic, and golfing languages without assuming their syntax or truthiness model;
 - search for more operator substitutions where a higher-precedence operator encodes a
   lower-precedence operation on a proven finite domain.

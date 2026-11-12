@@ -127,6 +127,13 @@ and C# 14. Each produced exactly 20 lines. Their output files had the same
 SHA-256 digest, and their first six terms matched the A005150 prefix. Counts
 refer to the exact one-line snippets without a trailing newline.
 
+The exact 153-character Baseline and 134-character Golfed variant are also in
+the central [verification registry](../../verification/cases.json). The shared
+harness compiles both as complete programs, executes them without arguments,
+and compares exit code, stdout, and stderr exactly. This reproduces the full
+20-line output equivalence; it does not prove that either implementation is
+correct beyond this fixed challenge or that 134 is optimal.
+
 ## Reusable lessons
 
 - A library call becomes compelling when it replaces several algorithmic phases,
@@ -139,6 +146,7 @@ refer to the exact one-line snippets without a trailing newline.
 
 ## Related techniques
 
+- [Regex transducers as whole algorithms](../techniques/advanced-and-obscure/regex-transducers.md)
 - [Fuse passes and stream results](../problem-solving/patterns/pass-fusion-and-streaming.md)
 - [Bounded recurrence state](../problem-solving/patterns/bounded-state-recurrences.md)
 - [Tuple expression sequencing](../techniques/advanced-and-obscure/tuple-expression-sequencing.md)
@@ -150,7 +158,8 @@ refer to the exact one-line snippets without a trailing newline.
 - **Challenge reference:** [OEIS A005150](https://oeis.org/A005150)
 - **Solution provenance:** Independently constructed for C# Caddie
 - **Measurement profile:** Complete top-level program, ASCII source, no trailing newline
-- **Last verified:** 2026-11-29
+- **Status:** `tested` ([status model](../reference/status-model.md))
+- **Last verified:** 2026-12-09
 - **Sources:**
   - <https://oeis.org/A005150>
   - <https://learn.microsoft.com/dotnet/api/system.text.regularexpressions.regex.replace>

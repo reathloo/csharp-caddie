@@ -67,21 +67,35 @@ counts below are complete ASCII top-level programs unless a row says otherwise.
   period; a run whose measured time exceeds the base timeout is marked timed
   out. (S: `hole/play.go:27-34,241-245,333-335`.)
 
-## Correct baseline
+## Correct readable baseline
+
+```csharp
+foreach(var input in args){var edges=input.Split('\n').Select(line=>line.Split(' ')).ToList();var nodes=edges.SelectMany(edge=>edge).Distinct().ToList();var order=new List<string>();while(nodes.Count>0){var sink=nodes.Single(node=>edges.All(edge=>edge[0]!=node));order.Insert(0,sink);nodes.Remove(sink);edges.RemoveAll(edge=>edge[1]==sink);}Console.Write(string.Join(" ",order)+" \n");}
+```
+
+This reference keeps named collections for edges, nodes, and the reconstructed
+order. In each iteration it selects the unique node with no outgoing edge,
+prepends that sink, removes it, and deletes its incoming edges. It uses the same
+challenge guarantees as the golfed program without encoding the graph state
+inside the output string.
+
+Complete measured size: **386 characters / 386 UTF-8 bytes**. The baseline was
+compiled and differentially compared with the golfed program through the
+central verification registry.
+
+## Golfed reference point
 
 ```csharp
 args.Max(a=>{var o="\n";try{for(;;a=a.Replace(" "+o[0],"")+o)o=a.Last(x=>x>32&!a.Contains(x+" "))+" "+o;}catch{}Console.Write(o);return 0;});
 ```
 
-This is the shortest tested program in this autopsy, not a readable Kahn
-implementation; no separate readable reference program was measured for this
-page. Correctness was established by copying `Program.cs` into `proj/`, building
-with `dotnet build -c Release`, and running **one process with all 194
-arguments per run**. stdout was normalised with `trimPerLine` and compared line
-by line against the expected answers under the 5 s limit (M, two independent
-harnesses; `fails: 0`, 0.047–0.052 s locally). The oracle is the platform's own
-`tsort`, which performs standard in-degree peeling and joins the result with
-spaces. (S: `hole/topological-sort.go:12-42`.)
+Correctness was established by copying `Program.cs` into `proj/`, building with
+`dotnet build -c Release`, and running **one process with all 194 arguments per
+run**. stdout was normalised with `trimPerLine` and compared line by line
+against the expected answers under the 5 s limit (M, two independent harnesses;
+`fails: 0`, 0.047–0.052 s locally). The oracle is the platform's own `tsort`,
+which performs standard in-degree peeling and joins the result with spaces. (S:
+`hole/topological-sort.go:12-42`.)
 
 Complete measured size: **141 characters / 141 UTF-8 bytes** (M; source length
 recounted here). The reported leaderboard best of 135 bytes (R, live C# bytes
@@ -104,20 +118,20 @@ cost. Optimising the shell cannot recover a wrong algorithm choice.
 
 ## Transformation log
 
-Only the final program was preserved as an independently measured complete
-source. The stages below are a reconstruction of the structural decisions, not
-a claim that every intermediate snippet was compiled; sizes refer to complete
-measured programs where such a program exists.
+The readable baseline, the 145-byte sibling, and the final program are preserved
+as complete measured sources. Other stages reconstruct the structural decisions
+and do not imply that every intermediate spelling was independently compiled.
 
 | Stage | Structural change | Characters | UTF-8 bytes | New constraint |
 |---:|---|---:|---:|---|
-| 0 | Measured sibling variant: same peeling with the marker written inline through `o[..2]` | 145 | 145 | marker is maintained separately from output |
-| 1 | Frame: `args.Max(a=>{…return 0;})` invokes one assignable lambda parameter per argument | 145 | 145 | lambda parameter must be writable; `foreach` cannot be used |
-| 2 | Accumulator: prepend each pick to `o`, seeded with `"\n"` | 141 | 141 | newline migrates to the end and separates the two runs |
-| 3 | Marker: fuse the visited marker into the appended `+o` instead of `o[..2]` | 141 | 141 | `o[0]` must be the most recently picked digit |
-| 4 | Output: a single `Console.Write(o)` after the loop terminates | 141 | 141 | leading whitespace would survive `trimPerLine` |
+| 0 | Readable sink-peeling baseline with explicit edge, node, and order collections | 386 | 386 | unique sink and single-character labels |
+| 1 | Raw input string becomes the mutable graph representation | 145 | 145 | edge records must have the guaranteed two-character shape |
+| 2 | Frame: `args.Max(a=>{…return 0;})` invokes one assignable lambda parameter per argument | 145 | 145 | lambda parameter must be writable; `foreach` cannot be used |
+| 3 | Accumulator: prepend each pick to `o`, seeded with `"\n"` | 141 | 141 | newline migrates to the end and separates the two runs |
+| 4 | Marker: fuse the visited marker into the appended `+o` instead of `o[..2]` | 141 | 141 | `o[0]` must be the most recently picked digit |
+| 5 | Output: a single `Console.Write(o)` after the loop terminates | 141 | 141 | leading whitespace would survive `trimPerLine` |
 
-### Stage 1 — frame choice
+### Stage 2 — frame choice
 
 Exact frame of the measured program:
 
@@ -131,7 +145,7 @@ bytes shorter but cannot be used: the body executes `a=a.Replace(...)`, and a
 `foreach` iteration variable is read-only. Adding `var b=a;` costs more than the
 2 bytes saved (D, rejected before measurement as non-competitive).
 
-### Stage 2 — accumulator form
+### Stage 3 — accumulator form
 
 Exact expressions:
 
@@ -147,7 +161,7 @@ still separates the answers of consecutive arguments. This is structural: it
 merges case separation into the output accumulator instead of adding a write
 or a delimiter variable (M: 141 versus 142/143/144 output variants).
 
-### Stage 3 — marker fusion
+### Stage 4 — marker fusion
 
 Exact expression:
 
@@ -168,7 +182,7 @@ saves 4 bytes (M). Dropping the marker entirely is not a 139-byte win but a
 timeout: the last picked node has no incoming edge left to remove and nothing
 marks it (M).
 
-### Stage 4 — termination and output
+### Stage 5 — termination and output
 
 Exact tail:
 
@@ -283,6 +297,9 @@ Syntax-level dead ends, all measured or reasoned against the same program:
   2–10 nodes and randomized forward chords. This is broader than two examples
   but is not a reproduction of the platform's complete randomized suite (M,
   2026-12-01).
+- **Central registry:** the 386-byte readable baseline and 141-byte golfed
+  program compile as complete programs and receive the same four deterministic
+  graph arguments in [`verification/cases.json`](../../verification/cases.json).
 - **Differential test oracle:** platform `tsort` expectations, normalised with
   `trimPerLine`, compared line by line; one process with all 194 arguments per
   run; 5 s limit per run (M; S for the oracle and trimming at
@@ -308,7 +325,8 @@ Syntax-level dead ends, all measured or reasoned against the same program:
   invariant before ranking anything ([representation strategies](../problem-solving/representation-strategies.md)).
 - A value that must be removed and a value that must be remembered can share
   one string operation when the accumulator already supplies the marker
-  ([strings and text](../techniques/strings-and-text/README.md)).
+  ([state-role fusion](../problem-solving/patterns/state-role-fusion.md),
+  [strings and text](../techniques/strings-and-text/README.md)).
 - Exception termination is cheapest when the sentinel is already produced by
   the required lookup; `catch{}` then widens to every exception, so the input
   domain must rule out other throws
@@ -349,8 +367,10 @@ Syntax-level dead ends, all measured or reasoned against the same program:
   `Nullable=disable`; program profile conventions in
   [measurement profiles](../reference/measurement-profiles.md).
 - **Status:** `tested` ([status model](../reference/status-model.md)).
-- **Last verified:** 2026-12-01.
+- **Last verified:** 2026-12-09.
 - **Related techniques:** [exception-terminated iteration](../techniques/advanced-and-obscure/exception-terminated-iteration.md),
+  [LINQ terminal loop shells](../techniques/advanced-and-obscure/linq-terminal-operators-as-loop-shells.md),
+  [state-role fusion](../problem-solving/patterns/state-role-fusion.md),
   [strings and text](../techniques/strings-and-text/README.md),
   [unicode character packing](../techniques/advanced-and-obscure/unicode-character-packing.md),
   [data packing and lookups](../techniques/data-packing-and-lookups/README.md),

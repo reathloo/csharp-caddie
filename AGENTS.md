@@ -50,6 +50,7 @@ then open only the entries needed for the current dominant cost.
 |---|---|
 | algorithm or representation is still unclear | [Problem-solving map](docs/problem-solving/README.md) |
 | recognize the challenge shape | [Problem signatures](docs/problem-solving/problem-signatures.md) |
+| several state values repeat the same information | [State-role fusion](docs/problem-solving/patterns/state-role-fusion.md) |
 | inspect unusual structure-removing mechanisms | [Exceptional leverage](docs/techniques/exceptional-leverage.md) |
 | shorten a known part of the C# program | [Technique map](docs/techniques/README.md) |
 | filter by mechanism, level, or status | [Technique catalog](docs/techniques/catalog.md) |

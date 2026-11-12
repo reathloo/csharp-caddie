@@ -87,7 +87,7 @@ under an explicit C# and .NET profile.
 - [x] isolated compilation and behavioral differential tests under declared
   language and runtime versions;
 - [ ] exhaustive finite-domain comparison where the domain is tractable;
-- [ ] generated verification reports that can be checked against Markdown claims;
+- [x] generated verification reports that can be checked against the registry;
 - [ ] CI checks for links, source counts, compilation, tests, and status accuracy;
 - [ ] a documented route from `syntax-reviewed` to `verified`.
 
@@ -95,6 +95,10 @@ The compact implementation lives in [`tools/Caddie.Verify/`](tools/Caddie.Verify
 with all registered comparisons in one
 [`verification/cases.json`](verification/cases.json) file. Usage and evidence
 boundaries are documented in [`verification/README.md`](verification/README.md).
+The generated [`verification/report.md`](verification/report.md) summarizes
+registered metrics; CI now rejects stale reports, missing local link targets,
+and drift between registered source and technique pages. The broader CI item
+stays open until prose claims and status transitions are checked more deeply.
 
 ### Exit criteria
 

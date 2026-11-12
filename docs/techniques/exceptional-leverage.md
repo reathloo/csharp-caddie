@@ -21,6 +21,8 @@ literal when its constraints match the challenge.
 | [Base conversion as decompression](advanced-and-obscure/base-conversion-decompression.md) | raw structured digit payload | 81 → 54 bytes, program | `compiled` |
 | [Conservation-law counting](../problem-solving/patterns/conservation-law-counting.md) | event-by-event simulation | 86 → 74 bytes, function | `tested` |
 | [Equivalent-output search](../problem-solving/patterns/equivalent-output-search.md) | unnecessary canonicalization | 64 → 56 bytes, function | `tested` |
+| [Regex transducers](advanced-and-obscure/regex-transducers.md) | manual run scanning and next-state construction | 153 → 146 bytes, program stage | `compiled` |
+| [LINQ terminal loop shells](advanced-and-obscure/linq-terminal-operators-as-loop-shells.md) | read-only iteration variable and explicit copy | 80 → 73 bytes, program | `tested` |
 
 ### Why these mechanisms matter
 
@@ -36,6 +38,10 @@ literal when its constraints match the challenge.
 - **Conservation laws** count events from a fixed change in potential instead
   of simulating them.
 - **Equivalent-output search** removes work the validator never required.
+- **Regex transducers** let one engine operation recognize, traverse, and
+  rebuild structured text.
+- **Terminal loop shells** use an operator's enumeration and writable lambda
+  parameter even when its nominal aggregate is irrelevant.
 
 These are reusable ways of changing the computation, not isolated spellings of
 one solution.
@@ -80,6 +86,9 @@ than their local byte saving.
 | a long binary/octal/hex payload | base-conversion decompression |
 | long data on a character leaderboard | Unicode character packing |
 | several effects forced into one expression | pattern capture or tuple sequencing |
+| a scanner and builder follow the same text boundaries | regex transducer |
+| several variables repeat recoverable state | state-role fusion |
+| a loop needs a writable element or already computes a terminal scalar | LINQ terminal loop shell |
 
 If none applies, use the [problem-solving map](../problem-solving/README.md)
 before spending time on local syntax.
