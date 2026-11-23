@@ -23,6 +23,7 @@ reusable. These pages preserve the intermediate reasoning and the full scope.
 |---|---|---|
 | [Look-and-Say](look-and-say-regex-autopsy.md) | explicit run scanner → regex transducer → loop-state packing → qualification break-even | `tested` |
 | [Topological Sort](topological-sort-peeling-autopsy.md) | sink peeling → raw string as graph state → marker/output fusion → exception termination | `tested` |
+| [Nim](nim-telescoping-autopsy.md) | ASCII projection → telescoping XOR difference → signed maximum → decimal output payload | `tested` |
 
 The first table contains compact studies of one useful interaction. A
 **solution autopsy** is deeper: it records the complete route from a correct

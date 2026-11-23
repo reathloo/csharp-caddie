@@ -12,3 +12,6 @@ This report records exact registered source metrics. A row is behavioral evidenc
 | [look-and-say-regex-autopsy](../docs/combinations/look-and-say-regex-autopsy.md) | program | 14.0 / net10.0 | 153 B / 153 ch | 134 B / 134 ch | 19 B / 19 ch | embedded |
 | [topological-sort-peeling-autopsy](../docs/combinations/topological-sort-peeling-autopsy.md) | program | 14.0 / net10.0 | 386 B / 386 ch | 141 B / 141 ch | 245 B / 245 ch | 4 arguments |
 | [linq-terminal-loop-shell](../docs/techniques/advanced-and-obscure/linq-terminal-operators-as-loop-shells.md) | program | 14.0 / net10.0 | 80 B / 80 ch | 73 B / 73 ch | 7 B / 7 ch | 3 arguments |
+| [telescoping-state-differences](../docs/techniques/advanced-and-obscure/telescoping-state-differences.md) | function | 14.0 / net10.0 | 79 B / 79 ch | 40 B / 40 ch | 39 B / 39 ch | embedded |
+| [compound-assignment-char-chain](../docs/techniques/advanced-and-obscure/compound-assignment-conversions.md) | function | 14.0 / net10.0 | 38 B / 38 ch | 33 B / 33 ch | 5 B / 5 ch | embedded |
+| [nim-telescoping-autopsy](../docs/combinations/nim-telescoping-autopsy.md) | program | 14.0 / net10.0 | 187 B / 187 ch | 100 B / 100 ch | 87 B / 87 ch | 13 arguments |

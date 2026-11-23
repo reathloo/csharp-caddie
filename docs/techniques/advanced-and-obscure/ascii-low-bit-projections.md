@@ -134,6 +134,7 @@ These expressions project bit patterns; they do not validate the input class. Th
 - Replace a parenthesized bounded subtraction with `%` when a following
   multiplication or division exposes the precedence saving.
 - Search masks and offsets together with a finite-domain hash instead of assuming the conventional conversion is shortest.
+- When a surrounding expression needs a `char`, compare an ordinary integer mask with a narrow compound assignment. The measured [`b&='G'` chain](compound-assignment-conversions.md#preserve-a-narrow-type-through-a-chained-mask) masks space and digits `'1'..'5'` while returning a `char` value.
 
 ## Related techniques
 
@@ -141,6 +142,7 @@ These expressions project bit patterns; they do not validate the input class. Th
 - [Bitwise operations](../bitwise-operations/README.md)
 - [Packed integer lookups](packed-bitset-lookups.md)
 - [Packed alphabet combination](../../combinations/packed-alphabet-lookup.md)
+- [Compound-assignment conversions](compound-assignment-conversions.md)
 
 ## Verification
 

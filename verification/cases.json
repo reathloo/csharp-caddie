@@ -149,6 +149,90 @@
           "de"
         ]
       }
+    },
+    {
+      "id": "telescoping-state-differences",
+      "entry": "docs/techniques/advanced-and-obscure/telescoping-state-differences.md",
+      "scope": "function",
+      "profile": {
+        "targetFramework": "net10.0",
+        "languageVersion": "14.0",
+        "implicitUsings": true
+      },
+      "baseline": {
+        "source": "int f(int c,int[]a){var s=0;foreach(var b in a){var o=c;c^=b;s+=o-c;}return s;}",
+        "characters": 79,
+        "utf8Bytes": 79
+      },
+      "golfed": {
+        "source": "int f(int c,int[]a)=>a.Sum(b=>c-(c^=b));",
+        "characters": 40,
+        "utf8Bytes": 40
+      },
+      "verification": {
+        "program": "{{SOURCE}}for(int c=0;c<16;c++)for(int n=0;n<4096;n++){var a=Enumerable.Range(0,4).Select(i=>n>>i*3&7).ToArray();Console.Write(f(c,a)+\",\");}"
+      }
+    },
+    {
+      "id": "compound-assignment-char-chain",
+      "entry": "docs/techniques/advanced-and-obscure/compound-assignment-conversions.md",
+      "scope": "function",
+      "profile": {
+        "targetFramework": "net10.0",
+        "languageVersion": "14.0",
+        "implicitUsings": true
+      },
+      "baseline": {
+        "source": "char f(char c,char b)=>c^=(char)(b&7);",
+        "characters": 38,
+        "utf8Bytes": 38
+      },
+      "golfed": {
+        "source": "char f(char c,char b)=>c^=b&='G';",
+        "characters": 33,
+        "utf8Bytes": 33
+      },
+      "verification": {
+        "program": "{{SOURCE}}var a=\" 12345\";foreach(var c in a)foreach(var b in a)Console.Write((int)f(c,b)+\",\");"
+      }
+    },
+    {
+      "id": "nim-telescoping-autopsy",
+      "entry": "docs/combinations/nim-telescoping-autopsy.md",
+      "scope": "program",
+      "profile": {
+        "targetFramework": "net10.0",
+        "languageVersion": "14.0",
+        "implicitUsings": true
+      },
+      "baseline": {
+        "source": "foreach(var s in args){var p=s.Split(' ').Select(int.Parse).ToArray();var x=p.Aggregate((a,b)=>a^b);for(int i=0;i<p.Length;i++){var n=p[i]^x;if(n<p[i])Console.WriteLine(i+\" \"+(p[i]-n));}}",
+        "characters": 187,
+        "utf8Bytes": 187
+      },
+      "golfed": {
+        "source": "args.Any(s=>Console.WriteLine($\"{s.Select((c,i)=>i+=s.Sum(b=>c-(c^=b&='G'))^i*4).Max():0 0}\")is GC);",
+        "characters": 100,
+        "utf8Bytes": 100
+      },
+      "verification": {
+        "program": "{{SOURCE}}",
+        "arguments": [
+          "1",
+          "5",
+          "1 2",
+          "2 1",
+          "1 3",
+          "5 4",
+          "2 4 1",
+          "1 1 5",
+          "5 4 3",
+          "1 1 1 5",
+          "5 5 3 1",
+          "1 1 1 1 5",
+          "5 5 5 5 3"
+        ]
+      }
     }
   ]
 }

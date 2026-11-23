@@ -36,7 +36,7 @@ use [Exceptional leverage](exceptional-leverage.md).
 | [Base conversion as decompression](advanced-and-obscure/base-conversion-decompression.md) | numeric carrier and library decoder | Expert | `compiled` |
 | [BigInteger digit-vector DP](advanced-and-obscure/big-integer-digit-vectorization.md) | packed parallel state update | Expert | `tested` |
 | [Break-even aliasing](advanced-and-obscure/break-even-aliasing.md) | fixed versus repeated cost | Expert | `compiled` |
-| [Compound-assignment conversions](advanced-and-obscure/compound-assignment-conversions.md) | implicit cast and single evaluation | Advanced | `compiled` |
+| [Compound-assignment conversions](advanced-and-obscure/compound-assignment-conversions.md) | conditional narrowing and single evaluation | Advanced | `tested` |
 | [`dynamic` declarations and phase-typed state](advanced-and-obscure/dynamic-declaration-compression.md) | mixed declarations, phase reuse, and runtime binding | Expert | `compiled` |
 | [Exception-terminated iteration](advanced-and-obscure/exception-terminated-iteration.md) | exception sentinel | Expert | `compiled` |
 | [Inverse string lookups](advanced-and-obscure/inverse-string-lookups.md) | inverse map and finite state | Advanced | `compiled` |
@@ -51,6 +51,7 @@ use [Exceptional leverage](exceptional-leverage.md).
 | [Runtime metadata as data](advanced-and-obscure/runtime-metadata-as-data.md) | framework-resident dictionary | Expert | `compiled` |
 | [Search-synthesized hashes](advanced-and-obscure/search-synthesized-hash-lookups.md) | finite-domain synthesis | Expert | `compiled` |
 | [Side-effect expression weaving](advanced-and-obscure/side-effect-expression-weaving.md) | evaluation order and state | Expert | `compiled` |
+| [Telescoping state differences](advanced-and-obscure/telescoping-state-differences.md) | old/new state cancellation inside an aggregate | Expert | `tested` |
 | [Tuple expression sequencing](advanced-and-obscure/tuple-expression-sequencing.md) | left-to-right evaluation and result selection | Expert | `tested` |
 | [Unicode character packing](advanced-and-obscure/unicode-character-packing.md) | multi-value Unicode carrier | Expert | `compiled` |
 | [Unsafe pointer sentinels](advanced-and-obscure/unsafe-pointer-sentinels.md) | pointers and terminators | Expert | `compiled` |
@@ -66,6 +67,14 @@ use [Exceptional leverage](exceptional-leverage.md).
 | [Inverse-map packed lookup](../combinations/inverse-map-packed-lookup.md) | `IndexOf` and packed output | `syntax-reviewed` |
 | [Flatten a grid while writing](../combinations/flatten-grid-while-writing.md) | flattened loops, string data, postfix state | `syntax-reviewed` |
 | [Fold ASCII digits with LINQ](../combinations/ascii-digit-fold.md) | character arithmetic, `Sum`, expression body | `syntax-reviewed` |
+
+## Solution autopsies
+
+| Challenge | Transformation route | Status |
+|---|---|---|
+| [Look-and-Say](../combinations/look-and-say-regex-autopsy.md) | explicit run scanner → regex transducer → loop-state packing | `tested` |
+| [Topological Sort](../combinations/topological-sort-peeling-autopsy.md) | sink peeling → raw string state → marker/output fusion | `tested` |
+| [Nim](../combinations/nim-telescoping-autopsy.md) | ASCII projection → telescoping difference → signed maximum → decimal payload | `tested` |
 
 ## Algorithmic patterns
 
@@ -94,6 +103,8 @@ For selection by visible challenge properties, begin with the
 - **A computed value repeats inside one expression:** compare [pattern captures](advanced-and-obscure/pattern-captures-as-temporaries.md).
 - **Several effects must fit into one expression:** compare [tuple sequencing](advanced-and-obscure/tuple-expression-sequencing.md)
   with [side-effect weaving](advanced-and-obscure/side-effect-expression-weaving.md).
+- **A scan sums old-to-new state differences:** test [telescoping state differences](advanced-and-obscure/telescoping-state-differences.md)
+  before retaining an explicit previous-state local and accumulator.
 - **A loop needs a writable element or useful terminal result:** compare
   [LINQ terminal loop shells](advanced-and-obscure/linq-terminal-operators-as-loop-shells.md)
   with an explicit loop at complete scope.

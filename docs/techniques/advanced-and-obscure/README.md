@@ -32,6 +32,7 @@ structural impact, begin with [Exceptional leverage](../exceptional-leverage.md)
 | When the program needs... | Investigate... |
 |---|---|
 | a value and mutation in one expression | [Side-effect expression weaving](side-effect-expression-weaving.md) |
+| repeated state transitions whose adjacent differences cancel | [Telescoping state differences](telescoping-state-differences.md) |
 | a temporary inside an expression | [Pattern captures](pattern-captures-as-temporaries.md) |
 | several ordered expressions but one result | [Tuple expression sequencing](tuple-expression-sequencing.md) |
 | a `void` side effect inside a LINQ predicate | [Always-false `void` predicates](void-calls-as-false-predicates.md) |

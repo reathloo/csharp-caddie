@@ -23,6 +23,7 @@ literal when its constraints match the challenge.
 | [Equivalent-output search](../problem-solving/patterns/equivalent-output-search.md) | unnecessary canonicalization | 64 → 56 bytes, function | `tested` |
 | [Regex transducers](advanced-and-obscure/regex-transducers.md) | manual run scanning and next-state construction | 153 → 146 bytes, program stage | `compiled` |
 | [LINQ terminal loop shells](advanced-and-obscure/linq-terminal-operators-as-loop-shells.md) | read-only iteration variable and explicit copy | 80 → 73 bytes, program | `tested` |
+| [Telescoping state differences](advanced-and-obscure/telescoping-state-differences.md) | previous-state local and explicit accumulator | 79 → 40 bytes, function | `tested` |
 
 ### Why these mechanisms matter
 
@@ -42,6 +43,8 @@ literal when its constraints match the challenge.
   rebuild structured text.
 - **Terminal loop shells** use an operator's enumeration and writable lambda
   parameter even when its nominal aggregate is irrelevant.
+- **Telescoping state differences** make each mutation return `old-new`, so
+  adjacent states cancel inside one aggregate.
 
 These are reusable ways of changing the computation, not isolated spellings of
 one solution.
@@ -89,6 +92,7 @@ than their local byte saving.
 | a scanner and builder follow the same text boundaries | regex transducer |
 | several variables repeat recoverable state | state-role fusion |
 | a loop needs a writable element or already computes a terminal scalar | LINQ terminal loop shell |
+| a transition scan adds adjacent old/new differences | telescoping state differences |
 
 If none applies, use the [problem-solving map](../problem-solving/README.md)
 before spending time on local syntax.

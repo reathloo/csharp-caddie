@@ -78,6 +78,14 @@ Possible jobs include initialization, output, multiple state transitions, input 
 
 C# evaluates ordinary operator operands left to right. Golf code can therefore deliberately arrange assignments and increments so later operands consume the new state.
 
+If the left operand reads a scalar and the right operand mutates it, subtraction can expose one old-to-new transition directly:
+
+```csharp
+c-(c^=b)
+```
+
+Summing a chain of such differences cancels every intermediate state. The reusable form, overflow boundary, and measured comparison are documented in [telescoping state differences](telescoping-state-differences.md).
+
 This is valid only when the chosen operator does not short-circuit the required operand. `&&`, `||`, `??`, `?.`, and `?:` evaluate some operands conditionally.
 
 ## Combination pattern
@@ -97,6 +105,7 @@ Document the timeline explicitly. Two expressions with the same final values can
 - [Operators and Boolean logic](../operators-and-booleans/README.md)
 - [Control flow and loops](../control-flow-and-loops/README.md)
 - [Compound-assignment conversions](compound-assignment-conversions.md)
+- [Telescoping state differences](telescoping-state-differences.md)
 - [Flatten-grid combination](../../combinations/flatten-grid-while-writing.md)
 
 ## Provenance
