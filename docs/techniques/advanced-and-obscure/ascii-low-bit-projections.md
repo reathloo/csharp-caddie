@@ -1,0 +1,128 @@
+---
+title: ASCII low-bit projections as parsers and case folders
+status: compiled
+categories: [advanced-and-obscure, characters-and-unicode, bitwise-operations]
+mechanisms: [encoding, bitwise, parsing]
+language-min: "1.0"
+runtime-min: null
+reference-language: "14"
+reference-runtime: ".NET 10"
+measurement-scopes: [expression, function]
+level: expert
+applicability: narrow-special-case
+risk: assumption-sensitive
+obscurity: obscure
+impact: data-dependent
+sources:
+  - "https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/char"
+  - "https://learn.microsoft.com/dotnet/csharp/language-reference/operators/bitwise-and-shift-operators"
+---
+
+# ASCII low-bit projections as parsers and case folders
+
+ASCII was arranged so several useful classifications and conversions appear directly in its low bits. When the challenge guarantees ASCII, masks can replace parsing or case normalization.
+
+## Decimal digit value
+
+For characters `'0'` through `'9'`, compare subtraction with projection to the low nibble.
+
+### Baseline
+
+```csharp
+c-'0'
+```
+
+### Golfed variant
+
+```csharp
+c-48
+```
+
+returns zero through nine. The subtraction is one character shorter than `c-'0'`.
+
+### Alternative candidate (same local length)
+
+```csharp
+c&15
+```
+
+This also returns zero through nine for the guaranteed ASCII digits and can combine more naturally with other masks. It has the same local length as `c-48`, so use it when the surrounding expression benefits from the low-nibble form.
+
+It is not a general digit parser. Many nondigit characters have the same low nibble.
+
+## Case-insensitive alphabet position
+
+For ASCII `A`–`Z` and `a`–`z`, compare a conditional case normalization with a low-bit projection.
+
+### Baseline
+
+```csharp
+c>='a'?c-96:c-64
+```
+
+### Golfed variant
+
+```csharp
+c&31
+```
+
+returns `1` through `26` for both cases. The simpler baseline `c-64` only works for uppercase input.
+
+Zero-based indexing can use:
+
+```csharp
+(c&31)-1
+```
+
+or keep the one-based value and place a dummy element at lookup position zero when that produces a shorter complete expression.
+
+## Fold ASCII case through bit 5
+
+### Baseline
+
+```csharp
+c>='A'?(char)(c+32):c
+```
+
+### Golfed variant
+
+```csharp
+(char)(c|32)
+```
+
+maps ASCII uppercase letters to lowercase and leaves lowercase letters unchanged.
+
+### Baseline
+
+```csharp
+c>='a'?(char)(c-32):c
+```
+
+### Golfed variant
+
+```csharp
+(char)(c&95)
+```
+
+maps lowercase letters to uppercase and leaves uppercase letters unchanged.
+
+The casts are required when a `char` result is needed because binary arithmetic on `char` produces `int`. If the next operation already accepts an integer code or uses it as an index, omit the cast.
+
+## Projection instead of validation
+
+These expressions project bit patterns; they do not validate the input class. That distinction is often beneficial in code golf:
+
+- if the input contract already guarantees ASCII letters, validation is wasted source;
+- if several invalid characters are permitted to share a result, projection collisions may be harmless;
+- if invalid characters require rejection, a mask alone is insufficient.
+
+## Combination opportunities
+
+- Feed `c&31` directly into a string or packed-integer lookup.
+- Hash words case-insensitively by accumulating projected letter values.
+- Combine `c&15` with a multiply-add parser.
+- Search masks and offsets together with a finite-domain hash instead of assuming the conventional conversion is shortest.
+
+## Verification
+
+Digit projection, case-insensitive alphabet positions, and upper/lower ASCII folding were compiled and executed over representative boundary characters with .NET SDK 10.0.400 and C# 14.

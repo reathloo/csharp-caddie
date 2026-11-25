@@ -1,0 +1,134 @@
+# Extreme-technique research program
+
+The advanced research target is not ordinary minification. It is the discovery of conditionally correct programs whose structure would be unacceptable in production but whose UTF-8 source is shorter for a precisely declared challenge domain.
+
+## Evidence boundary
+
+As of 2026-11-25, code.golf states that other golfers' solution source is not visible. Its leaderboards establish achievable scores, but they cannot establish which technique produced a score. Do not reverse-engineer or claim access to hidden submissions.
+
+Usable evidence sources are:
+
+- public Code Golf Stack Exchange answers and their revision histories;
+- solutions and explanations voluntarily published by their authors;
+- author repositories with compatible access and clear provenance;
+- interviews or contributed examples with explicit attribution preferences;
+- the C# specification and official .NET API documentation;
+- independently synthesized expressions verified against a declared domain.
+
+The current code.golf environment reports C# 15 on .NET 11, while this repository's checked reference environment is C# 14 on .NET 10. Treat those as separate measurement profiles.
+
+## What research literature contributes
+
+### Conditional superoptimization
+
+Traditional equivalence over every possible input is unnecessarily strong for many golf challenges. Conditionally correct superoptimization searches for a replacement that is equivalent only under explicit input preconditions.
+
+This formalizes common golf moves such as:
+
+- ASCII-only character arithmetic;
+- a collision-free hash only over the listed words;
+- overflow-dependent arithmetic over a bounded range;
+- omitting error handling because invalid inputs are excluded.
+
+### Enumerative and stochastic synthesis
+
+Build a typed grammar of allowed C# expressions, enumerate or mutate candidates, reject those that fail compilation, and compare them over the complete finite domain or a growing counterexample set.
+
+The cost function should be UTF-8 source length, including required casts, imports, declarations, and tables. Runtime cost should have weight zero except for a judge's hard timeout.
+
+### Equality saturation
+
+An e-graph can retain many equivalent expressions simultaneously instead of choosing one rewrite order too early. Extract the expression with the lowest C# source cost after applying identities valid for the declared type, overflow context, and input range.
+
+The C# cost model must understand that semantically similar nodes have different textual costs:
+
+- precedence can remove or require parentheses;
+- keyword types such as `int` are cheaper than framework names;
+- an alias pays once and saves per use;
+- overload resolution can remove casts or create ambiguity;
+- ASCII and UTF-8 literal costs differ;
+- a helper only wins after its complete break-even point.
+
+## Planned search engines
+
+### Finite-domain expression enumerator
+
+Target numeric, Boolean, and character functions over small domains. Grammar:
+
+```text
+variables, short literals
++ - * / % & | ^ ~ << >> >>>
+comparisons, ?:, casts
+selected short framework calls
+```
+
+Deduplicate candidates by their output vector over the domain. For each vector, retain the shortest source expression. This converts millions of syntax trees into a much smaller table of observable behaviors.
+
+### Hash and table co-synthesizer
+
+Search the decoder and packed table together. Permit collisions when all colliding inputs share an output. Optimize:
+
+```text
+decoder bytes + table bytes + adaptation bytes
+```
+
+Candidate hash components include length, selected characters, sums, XORs, polynomial recurrences, shifts, masks, and chained moduli.
+
+### State-machine synthesizer
+
+Represent a loop as transitions over a small tuple of integers and search for:
+
+- destructive counters;
+- postfix values that serve both output and transition;
+- overflow-driven cycles;
+- packed transition tables;
+- output embedded in iterator expressions;
+- exception or sentinel termination.
+
+### Literal and representation search
+
+Given a finite table, compare representations:
+
+- string and `IndexOf`;
+- UTF-16 character packing;
+- integer bit fields;
+- base-N digits;
+- polynomial values;
+- sparse hashes;
+- floating-point or decimal bit containers;
+- generated sequences plus corrections.
+
+## Candidate hypotheses requiring experiments
+
+These belong in research before promotion to verified technique pages:
+
+- storing 64 bits in a short `double` literal and decoding them through `BitConverter` after decoder break-even;
+- storing 96 useful bits in a `decimal` literal and amortizing `decimal.GetBits`;
+- exception filters as simultaneous tests, assignments, and control-flow routing;
+- array covariance failures as a deliberately generated exception sentinel;
+- `dynamic` as a way to defer or shorten repeated overload adaptation;
+- user-defined implicit conversions that turn required wrapper types into free computation;
+- regex replacement callbacks as stateful scanners when the regex also performs tokenization;
+- `Span<T>`, `MemoryMarshal`, or unsafe reinterpretation when a supplied wrapper removes their qualification cost;
+- constructor, property, or operator side effects when a challenge already requires the containing type;
+- culture-specific parsing or formatting only in a judge profile that fixes the culture.
+
+## Verification ladder
+
+1. `draft`: plausible mechanism or search target captured.
+2. `syntax-reviewed`: grammar and type reasoning inspected.
+3. `compiled`: exact snippet accepted by the declared compiler.
+4. `tested`: differential tests passed over the declared domain and relevant boundaries.
+5. `verified`: semantics, measurements, constraints, primary sources, and provenance reviewed.
+
+Finite domains should be exhausted. Larger domains need property-based tests, boundary partitions, and counterexample-guided refinement. A few example inputs are not proof of equivalence.
+
+## Editorial output
+
+Research should produce three different artifacts:
+
+- atomic mechanisms, such as shift-count masking;
+- combination patterns, such as a searched hash feeding a packed lookup;
+- solution autopsies that reconstruct how a public solution moved from a normal algorithm to its final representation.
+
+The last category should credit the golfer and distinguish their original contribution from independently derived explanation or follow-up experiments.

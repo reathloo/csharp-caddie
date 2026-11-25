@@ -1,0 +1,129 @@
+---
+title: Modern LINQ operators that erase lambdas and groupings
+status: compiled
+categories: [advanced-and-obscure, collections-and-linq]
+mechanisms: [library, algorithm, type-system]
+language-min: "10.0"
+runtime-min: ".NET 7"
+reference-language: "14"
+reference-runtime: ".NET 10"
+measurement-scopes: [expression, function]
+level: advanced
+applicability: common-constraint
+risk: assumption-sensitive
+obscurity: obscure
+impact: structural
+sources:
+  - "https://learn.microsoft.com/dotnet/api/system.linq.enumerable.order"
+  - "https://learn.microsoft.com/dotnet/api/system.linq.enumerable.index"
+  - "https://learn.microsoft.com/dotnet/api/system.linq.enumerable.countby"
+  - "https://learn.microsoft.com/dotnet/api/system.linq.enumerable.aggregateby"
+  - "https://learn.microsoft.com/dotnet/core/whats-new/dotnet-9/libraries#linq"
+---
+
+# Modern LINQ operators that erase lambdas and groupings
+
+Recent .NET releases added operators whose names are shorter than the selector/grouping pipelines they replace. They matter most when LINQ is already available in the measurement profile.
+
+## Sort by the element itself with `Order`
+
+### Baseline
+
+```csharp
+a.OrderBy(x=>x)
+```
+
+### Golfed variant
+
+```csharp
+a.Order()
+```
+
+
+`Order` requires .NET 7 or later and the default comparer. It does not replace a selector that transforms the key.
+
+## Carry indices with `Index`
+
+### Baseline
+
+```csharp
+a.Select((x,i)=>(i,x))
+```
+
+### Golfed variant
+
+```csharp
+a.Index()
+```
+
+The shown expressions contain 22 and 9 ASCII bytes. `Index`, added in .NET 9, returns `(Index, Item)` tuples and removes the index-aware lambda completely.
+
+Tuple element names are `Index` and `Item`; a later deconstruction can rename them without changing the sequence.
+
+## Frequency tables with `CountBy`
+
+### Baseline
+
+```csharp
+a.GroupBy(x=>x).Select(g=>(g.Key,g.Count()))
+```
+
+### Golfed variant
+
+```csharp
+a.CountBy(x=>x)
+```
+
+
+The result elements are `KeyValuePair<TKey,int>`, not value tuples. Code accessing `.Item1` or using tuple-specific patterns must change accordingly.
+
+## Per-key accumulation with `AggregateBy`
+
+Assume `x.K` and `x.V` are `int` properties and the consumer needs key/total pairs as `KeyValuePair<int,int>`.
+
+### Baseline
+
+```csharp
+a.GroupBy(x=>x.K).Select(g=>new KeyValuePair<int,int>(g.Key,g.Sum(x=>x.V)))
+```
+
+### Golfed variant
+
+```csharp
+a.AggregateBy(x=>x.K,0,(n,x)=>n+x.V)
+```
+
+`AggregateBy` can replace `GroupBy` followed by a per-group `Aggregate`, `Sum`, or custom loop. It becomes shorter only when the removed grouping pipeline and repeated selector outweigh the longer method name and accumulator lambda.
+
+Unlike `GroupBy`, it does not allocate intermediate group sequences. That runtime distinction is secondary to code golf, but the different result and evaluation shape can affect equivalence.
+
+## Other modern structural operators
+
+- `MinBy` and `MaxBy` replace sorting or manual best-item tracking when the item, not just its key, is needed.
+- `DistinctBy` removes the `GroupBy(...).Select(g=>g.First())` shape.
+- `Chunk` replaces manual fixed-size batching.
+- `Append` and `Prepend` can beat a collection expression when the target remains an enumerable and no materialization is required.
+
+These operators are candidates, not guaranteed wins. Count the lambda, required materialization, and any later access adaptation.
+
+## Verification
+
+`Order`, `Index`, and `CountBy` examples were compiled and executed with .NET SDK 10.0.400. Their ordering, index tuples, and frequency results were observed directly.
+
+## Measurement summary
+
+### Sort by the element itself with `Order`
+
+| Form | Scope | Characters | UTF-8 bytes |
+|---|---|---:|---:|
+| Baseline | expression | 15 | 15 |
+| Golfed variant | expression | 9 | 9 |
+| Saving | | 6 | 6 |
+
+### Frequency tables with `CountBy`
+
+| Form | Scope | Characters | UTF-8 bytes |
+|---|---|---:|---:|
+| Baseline | expression | 44 | 44 |
+| Golfed variant | expression | 15 | 15 |
+| Saving | | 29 | 29 |

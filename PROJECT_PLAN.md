@@ -2,7 +2,7 @@
 
 ## Status
 
-Approved on 2026-11-25. This file is the durable implementation plan for the project.
+Approved on 2026-11-25. Phase 2 deep research began on 2026-11-25. This file is the durable implementation plan for the project.
 
 ## Identity
 
@@ -32,13 +32,16 @@ The encyclopedia is also intended to become a reproducible knowledge base for la
 8. Treat code golf as a constrained activity, not as production-code guidance.
 9. Do not publish private contact information, outreach drafts, or unapproved interview material.
 10. Do not copy third-party prose or distinctive solutions into MIT-licensed content. Reproduce ideas independently and preserve provenance.
+11. Keep foundational material as an entry path, but prioritize new entries that expose non-obvious C# semantics, modern runtime APIs, packed representations, or structural algorithm changes.
+12. Do not promote an ordinary API catalogue item as a technique without a concrete shortening mechanism or an unusually important semantic interaction.
+13. Label compared code blocks consistently as **Baseline** and **Golfed variant**. Move each page's measurement table to the very end so that the explanation, assumptions, and failure cases appear first.
 
 ## Phase 1: Markdown encyclopedia
 
 Phase 1 is documentation-first:
 
 - Create the repository structure and editorial foundation.
-- Transform the useful ideas from the private source draft into original English documentation.
+- Transform useful supplied concepts into original English documentation.
 - Build category guides, technique pages, combinations, pitfalls, references, and research candidates.
 - Review examples for plausibility and C# syntax rules.
 - Store machine-readable metadata in YAML front matter.
@@ -149,7 +152,7 @@ Create categories only when they contain useful material.
 
 ## Source-material boundary
 
-The private original draft is an input, not a repository artifact. Do not copy, sanitize, archive, mention, or commit it. Extract useful ideas only, rewrite them independently in English, merge duplication, omit private data and outreach text, and preserve source provenance separately where it is known.
+Supplied planning material is input, not a repository artifact. Do not copy, sanitize, archive, or commit it. Extract useful ideas only, rewrite them independently in English, merge duplication, omit private data and outreach text, and preserve source provenance separately where it is known.
 
 ## Community model
 
@@ -188,4 +191,9 @@ Not authorized without a separate explicit request: commit, push, create a remot
 - [x] Add pitfalls and failed-idea documentation
 - [x] Add research scope and candidates
 - [x] Check Markdown structure, links, terminology, privacy, and Git state
+- [x] Define the extreme-technique research program
+- [x] Add the first compiler-checked esoteric technique set
+- [ ] Build the finite-domain expression and hash synthesizers
+- [ ] Mine public C# solution revisions into credited solution autopsies
+- [ ] Incorporate consented expert interviews after the interview protocol exists
 

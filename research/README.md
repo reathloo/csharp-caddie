@@ -28,5 +28,6 @@ Before interviews begin, define consent, quotation, attribution, anonymization, 
 
 - [Advanced research candidates](candidates/advanced-research-fields.md)
 - [Working source index](source-index.md)
-
+- [Initial concept coverage audit](coverage-audit.md)
+- [Extreme-technique research program](extreme-technique-program.md)
 
