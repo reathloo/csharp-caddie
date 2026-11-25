@@ -1,0 +1,130 @@
+---
+title: Declarations and type inference
+status: syntax-reviewed
+categories: [declarations-and-types]
+mechanisms: [syntax, type-system]
+language-min: "3.0"
+runtime-min: null
+reference-language: "14"
+reference-runtime: ".NET 10"
+measurement-scopes: [statement, function, program]
+level: foundational
+applicability: general
+risk: safe
+obscurity: familiar
+impact: local
+sources: []
+---
+
+# Declarations and type inference
+
+Declaration costs depend on how often a type name, initializer, or constructor must appear across the measured scope.
+
+## Combine declarations of the same type
+
+### Baseline
+
+```csharp
+int a=1;int b=2;
+```
+
+### Golfed variant
+
+```csharp
+int a=1,b=2;
+```
+
+| Variant | Scope | Characters | UTF-8 bytes |
+|---|---|---:|---:|
+| Baseline | statements | 16 | 16 |
+| Golfed | statements | 12 | 12 |
+| Saving | | 4 | 4 |
+
+The declarators must use the same explicit type. An implicitly typed local declaration cannot contain multiple declarators, so `var a=1,b=2;` is invalid.
+
+## Compare `var` with the actual type
+
+`var` saves source only when it is shorter than the inferred type and the initializer already provides enough information.
+
+```csharp
+Dictionary<int,string>a=new();
+```
+
+may benefit from target-typed `new`, while replacing `int` with `var` produces no local saving because both tokens have three characters.
+
+## Target-typed construction
+
+When the destination supplies the type, C# 9 and later can omit it from construction:
+
+```csharp
+List<int>a=new List<int>();
+```
+
+```csharp
+List<int>a=new();
+```
+
+The target type must be known. A standalone `var a=new();` has no type to infer.
+
+## Infer array element types
+
+```csharp
+new int[]{1,2}
+```
+
+can become:
+
+```csharp
+new[]{1,2}
+```
+
+when all elements have a compatible best common type. C# 12 collection expressions can be shorter in target-typed contexts:
+
+```csharp
+int[]a=[1,2];
+```
+
+but `var a=[1,2];` has no target type and is invalid.
+
+## Reuse an initialized value
+
+```csharp
+int a=s.Length,b=s.Length;
+```
+
+can become:
+
+```csharp
+int a=s.Length,b=a;
+```
+
+only when the second value is meant to equal the first evaluation. Reusing a result is not equivalent to calling a stateful or nondeterministic function twice.
+
+## Contextual literals and declarations
+
+The `default` literal can omit a repeated type when the destination supplies it:
+
+```csharp
+int a=default;
+```
+
+Inline declarations such as `out var x` can combine a declaration with a call. Discards remove a result only when that value is genuinely unused.
+
+Tuple assignment can update several existing variables:
+
+```csharp
+(a,b)=(b,a);
+```
+
+This may replace a temporary when swapping values, but tuple syntax is not automatically shorter for arbitrary multiple assignments.
+
+## `dynamic` is a semantic change
+
+`dynamic` can place different runtime types in one explicit declaration, but it moves member and operator binding to runtime. Treat it as a separate technique candidate rather than a harmless replacement for static types.
+
+## Combinations
+
+- Target typing combines well with collection expressions.
+- Same-type declarations can expose opportunities for reused initializers.
+- Type changes can remove one declaration cost while introducing casts elsewhere; measure the complete scope.
+
