@@ -1,0 +1,64 @@
+---
+title: Common false optimizations
+status: syntax-reviewed
+categories: [pitfalls]
+mechanisms: [syntax, arithmetic, encoding, environment]
+language-min: null
+runtime-min: null
+reference-language: "14"
+reference-runtime: ".NET 10"
+measurement-scopes: [expression, statement, function, program]
+level: foundational
+applicability: general
+risk: safe
+obscurity: familiar
+impact: local
+sources: []
+---
+
+# Common false optimizations
+
+## `var` is always shorter
+
+`var` and `int` both contain three characters. Type inference helps only when the omitted type is longer or enables another transformation.
+
+## Positive means non-zero
+
+`x>0` replaces `x!=0` only when the equivalence domain excludes negative values.
+
+## Bit masks always replace remainder
+
+`x&7` matches `x%8` for non-negative integral `x`, not for every signed value. It also has the same local ASCII length, so it is not automatically a source saving.
+
+## Right shift always replaces division by two
+
+Signed integer division rounds toward zero. Arithmetic right shift rounds negative odd values differently.
+
+## `&` and `|` are shorter versions of `&&` and `||`
+
+They return the same Boolean truth tables but always evaluate both operands. Exceptions and side effects can change behavior.
+
+## A comma is a general C# operator
+
+C# permits comma-separated statement-expression lists in specific `for` sections and comma-separated elements in other syntax. It does not provide C’s general comma expression.
+
+## Unicode is one byte
+
+A source character can occupy multiple UTF-8 bytes. Visual width, Unicode scalar count, UTF-16 `char` count, and UTF-8 byte count are different units.
+
+## `\x` consumes exactly two digits
+
+C# hexadecimal escapes can consume one to four hexadecimal digits. A following `A` through `F` may become part of the escape.
+
+## LINQ is always shorter than loops
+
+Method names, lambdas, imports, conversion, and materialization can exceed a small `for` loop. LINQ becomes competitive when it replaces substantial structure or chains several transformations.
+
+## A shorter fragment means a shorter program
+
+An alias, decoder, helper, import, cast, or project setting can make the complete measured scope larger. Recount the whole declared scope.
+
+## A compilable transformation is equivalent
+
+Compilation proves syntax and typing, not behavior over the declared domain. Evaluation order, mutation, exceptions, culture, overflow, and empty inputs can still differ.
+
