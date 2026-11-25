@@ -22,25 +22,61 @@ Project configuration can remove source from one file by moving it elsewhere. Th
 
 ## Top-level statements
 
-C# 9 top-level statements remove an explicit `Program` type and `Main` method in a normal executable project. The generated entry point and permitted ordering are compiler features, not an interactive-script assumption.
+### Baseline
+
+```csharp
+class P{static void Main(){F();}}
+```
+
+### Golfed variant
+
+```csharp
+F();
+```
+
+C# 9 top-level statements remove an explicit `Program` type and `Main` method in a normal executable project. The generated entry point and permitted ordering are compiler features, not an interactive-script assumption. This comparison is valid only for a whole-program profile that permits top-level statements.
 
 ## Implicit and global usings
 
-An SDK project may provide namespaces automatically or declare a global using outside the measured file. A program score must state whether these facilities are supplied and whether the project file is counted.
+### Baseline
+
+```csharp
+using System;Console.WriteLine(1);
+```
+
+### Golfed variant
+
+```csharp
+Console.WriteLine(1);
+```
+
+The shorter source is valid only when the build supplies the `System` global using. An SDK project may provide namespaces automatically or declare a global using outside the measured file. A program score must state whether these facilities are supplied and whether the project file is counted.
 
 ## Static imports and aliases
 
+For repeated output calls, compare full qualification with a static import.
+
+### Baseline
+
 ```csharp
-using static System.Console;
+System.Console.WriteLine(x);System.Console.WriteLine(y);
 ```
 
-allows repeated `Write` calls, while:
+### Golfed variant
+
+```csharp
+using static System.Console;WriteLine(x);WriteLine(y);
+```
+
+A type alias is another alternative:
 
 ```csharp
 using M=System.Math;
 ```
 
 can shorten repeated type qualification. Both pay an up-front cost and have a break-even point that must be measured across the complete program.
+
+The advanced [break-even analysis](../advanced-and-obscure/break-even-aliasing.md) compares static imports, type aliases, and cached delegates with their complete declaration costs.
 
 ## Interactive environments and wrappers
 

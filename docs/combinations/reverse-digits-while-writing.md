@@ -20,13 +20,15 @@ sources: []
 
 Suppose `a` is a positive base-10 integer and the goal is to write its digits in reverse order.
 
-## Direct loop
+## Stream digits through loop state
+
+### Baseline
 
 ```csharp
 while(a>0){Console.Write(a%10);a/=10;}
 ```
 
-## Move work into the `for` iterator
+### Golfed variant
 
 ```csharp
 for(;a>0;Console.Write(a%10),a/=10);

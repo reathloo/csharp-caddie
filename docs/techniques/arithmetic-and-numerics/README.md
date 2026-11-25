@@ -18,23 +18,24 @@ sources: []
 
 # Arithmetic identities and range-dependent comparisons
 
+Advanced continuation: [floating sentinels, masked shifts, and overflow state machines](../advanced-and-obscure/numeric-domain-abuse.md).
+
 ## Integer-boundary rewrites
 
 Adjacent integer bounds can remove one character:
+
+### Baseline
 
 ```csharp
 x<=0
 ```
 
+### Golfed variant
+
 ```csharp
 x<1
 ```
 
-| Variant | Scope | Characters | UTF-8 bytes |
-|---|---|---:|---:|
-| Baseline | expression | 4 | 4 |
-| Golfed | expression | 3 | 3 |
-| Saving | | 1 | 1 |
 
 For integer `x`, these expressions are equivalent. Similar rewrites include `x>=1` to `x>0`.
 
@@ -42,13 +43,13 @@ By contrast, replacing `x!=0` with `x>0` requires `x` to be non-negative.
 
 ## Complement as negation minus one
 
-For two’s-complement integral values, C# defines bitwise complement so that:
+### Baseline
 
 ```csharp
 -a-1
 ```
 
-can be written:
+### Golfed variant
 
 ```csharp
 ~a
@@ -58,27 +59,46 @@ The types and overflow context still matter inside a larger expression. Forms su
 
 ## Division and rounding
 
-For non-negative integer `n` and positive `d`:
+For non-negative integer `n` and positive `d`, compare the general floating-point route with integer ceiling division.
+
+### Baseline
+
+```csharp
+(int)Math.Ceiling((double)n/d)
+```
+
+### Golfed variant
 
 ```csharp
 (n+d-1)/d
 ```
 
 computes ceiling division. Signed integer division rounds toward zero, so the formula is not a general mathematical ceiling for negative operands.
+For `int`, also require that `n+d-1` does not overflow in the active checked or unchecked context.
 
 ## Scientific notation and literal types
 
-`1e3` is a `double`, not an `int`. A visually short literal can introduce conversions, overload changes, or floating-point behavior. Compare the complete expression and required result type.
+`1e3` is a `double`, not an `int`. For a `double` value of one thousand, compare these equivalent representations:
+
+### Baseline
+
+```csharp
+1000d
+```
+
+### Golfed variant
+
+```csharp
+1e3
+```
+
+A visually short literal can still introduce conversions, overload changes, or floating-point behavior. Compare the complete expression and required result type.
 
 ## Literal representations
 
 C# supports decimal, hexadecimal, and binary integer literals plus type suffixes. Compare the exact value rather than assuming another base is shorter:
 
-```csharp
-255
-0xFF
-0b11111111
-```
+Candidate representations of the same integer are `255`, `0xFF`, and `0b11111111`.
 
 Here decimal is shortest. Character literals can represent suitable integer constants, but their UTF-8 source cost matters for non-ASCII characters.
 
@@ -92,9 +112,26 @@ Calculated constants such as `1<<n` may beat a long power-of-two literal when `n
 
 For a value `b` guaranteed to be between 48 and 95 inclusive:
 
+### Baseline
+
+```csharp
+b-48
+```
+
+### Golfed variant
+
 ```csharp
 b%48
 ```
 
 equals `b-48`. The form can remove parentheses when used next to multiplication or division, but it is a narrow range identity rather than a general subtraction replacement.
 
+## Measurement summary
+
+### Integer-boundary rewrites
+
+| Form | Scope | Characters | UTF-8 bytes |
+|---|---|---:|---:|
+| Baseline | expression | 4 | 4 |
+| Golfed variant | expression | 3 | 3 |
+| Saving | | 1 | 1 |

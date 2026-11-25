@@ -20,37 +20,35 @@ sources: []
 
 ## Compound assignment
 
+### Baseline
+
 ```csharp
 a=a+b;
 ```
+
+### Golfed variant
 
 ```csharp
 a+=b;
 ```
 
-| Variant | Scope | Characters | UTF-8 bytes |
-|---|---|---:|---:|
-| Baseline | statement | 6 | 6 |
-| Golfed | statement | 5 | 5 |
-| Saving | | 1 | 1 |
 
 Compound assignment can also differ subtly from an expanded assignment because C# performs an implicit conversion back to the left operand’s type. Do not assume `x+=y` and `x=x+y` are interchangeable for every pair of operand types.
 
 ## Increment and decrement
 
+### Baseline
+
 ```csharp
 a=a+1;
 ```
+
+### Golfed variant
 
 ```csharp
 a++;
 ```
 
-| Variant | Scope | Characters | UTF-8 bytes |
-|---|---|---:|---:|
-| Baseline | statement | 6 | 6 |
-| Golfed | statement | 4 | 4 |
-| Saving | | 2 | 2 |
 
 Prefix and postfix forms produce different expression values:
 
@@ -63,9 +61,13 @@ They are equivalent as standalone statements, but not necessarily inside a large
 
 Assignments associate from right to left and yield the assigned value:
 
+### Baseline
+
 ```csharp
 a=0;b=0;
 ```
+
+### Golfed variant
 
 ```csharp
 a=b=0;
@@ -77,19 +79,18 @@ Both variables must accept the assigned value, and the change in assignment orde
 
 For two `bool` operands:
 
+### Baseline
+
 ```csharp
 A!=B
 ```
+
+### Golfed variant
 
 ```csharp
 A^B
 ```
 
-| Variant | Scope | Characters | UTF-8 bytes |
-|---|---|---:|---:|
-| Baseline | expression | 4 | 4 |
-| Golfed | expression | 3 | 3 |
-| Saving | | 1 | 1 |
 
 For numeric operands, `^` is bitwise XOR and is not an inequality test.
 
@@ -97,9 +98,13 @@ For numeric operands, `^` is bitwise XOR and is not an inequality test.
 
 For Boolean operands, `&` and `|` return the same truth tables as `&&` and `||`, but they always evaluate both sides.
 
+### Baseline
+
 ```csharp
 A&&B
 ```
+
+### Golfed variant
 
 ```csharp
 A&B
@@ -111,9 +116,13 @@ The one-byte saving is valid only when evaluating `B` unconditionally cannot cha
 
 A value-producing branch can often become a conditional expression:
 
+### Baseline
+
 ```csharp
 if(A)b=c;else b=d;
 ```
+
+### Golfed variant
 
 ```csharp
 b=A?c:d;
@@ -125,7 +134,15 @@ For nullable values, `x??y` and `x??=y` can replace longer null checks. They are
 
 ## Tuple equality
 
-Modern C# can compare compatible value tuples element by element:
+For two integer values, compare separate equality tests with tuple equality.
+
+### Baseline
+
+```csharp
+x==5&&y==6
+```
+
+### Golfed variant
 
 ```csharp
 (x,y)==(5,6)
@@ -139,3 +156,28 @@ This can replace two comparisons, but all tuple elements are evaluated and the f
 - Non-short-circuit operators can combine several pure comparisons.
 - Assignment expressions can combine calculation and condition checks.
 
+## Measurement summary
+
+### Compound assignment
+
+| Form | Scope | Characters | UTF-8 bytes |
+|---|---|---:|---:|
+| Baseline | statement | 6 | 6 |
+| Golfed variant | statement | 5 | 5 |
+| Saving | | 1 | 1 |
+
+### Increment and decrement
+
+| Form | Scope | Characters | UTF-8 bytes |
+|---|---|---:|---:|
+| Baseline | statement | 6 | 6 |
+| Golfed variant | statement | 4 | 4 |
+| Saving | | 2 | 2 |
+
+### Boolean XOR for inequality
+
+| Form | Scope | Characters | UTF-8 bytes |
+|---|---|---:|---:|
+| Baseline | expression | 4 | 4 |
+| Golfed variant | expression | 3 | 3 |
+| Saving | | 1 | 1 |
