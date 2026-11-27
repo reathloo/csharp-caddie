@@ -1,24 +1,6 @@
----
-title: Break-even aliasing for repeated long calls
-status: compiled
-categories: [advanced-and-obscure, input-and-output, runtime-and-project-configuration]
-mechanisms: [aliasing, environment, measurement]
-language-min: "6.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [program]
-level: expert
-applicability: common-constraint
-risk: assumption-sensitive
-obscurity: uncommon
-impact: structural
-sources:
-  - "https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/using-directive"
-  - "https://learn.microsoft.com/dotnet/csharp/programming-guide/delegates/"
----
-
 # Break-even aliasing for repeated long calls
+
+> **Level:** Expert · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 An alias or cached delegate makes each use shorter but adds a fixed declaration. The relevant comparison is therefore the complete program, not the attractive call site.
 
@@ -129,3 +111,18 @@ The delegate forms were compiled with .NET SDK 10.0.400 and C# 14. The byte tota
 | 3 | 51 | 56 | loses by 5 |
 | 4 | 68 | 65 | wins by 3 |
 | 5 | 85 | 74 | wins by 11 |
+
+## Entry metadata
+
+- **Entry title:** Break-even aliasing for repeated long calls
+- **Status:** `compiled`
+- **Categories:** `advanced-and-obscure`, `input-and-output`, `runtime-and-project-configuration`
+- **Mechanisms:** `aliasing`, `environment`, `measurement`
+- **Minimum C#:** 6.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `program`
+- **Typical impact:** Structural
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/using-directive>
+  - <https://learn.microsoft.com/dotnet/csharp/programming-guide/delegates/>

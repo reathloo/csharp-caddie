@@ -1,24 +1,6 @@
----
-title: Unsafe pointer walking with terminator sentinels
-status: compiled
-categories: [advanced-and-obscure, strings-and-text, control-flow-and-loops]
-mechanisms: [unsafe, pointers, recursion, sentinels]
-language-min: "1.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [function]
-level: expert
-applicability: narrow-special-case
-risk: exploit-like
-obscurity: esoteric
-impact: structural
-sources:
-  - "https://codegolf.stackexchange.com/a/93042"
-  - "https://learn.microsoft.com/dotnet/csharp/language-reference/unsafe-code"
----
-
 # Unsafe pointer walking with terminator sentinels
+
+> **Level:** Expert · **Applicability:** Narrow Special Case · **Risk:** Exploit Like · **Obscurity:** Esoteric
 
 When a challenge profile already permits unsafe code and supplies a pointer to terminated character data, pointer movement can replace an index, a length parameter, and repeated indexed access.
 
@@ -97,3 +79,18 @@ The moving-pointer summation function was compiled with unsafe blocks enabled an
 | Baseline | function | 53 | 53 |
 | Golfed variant | function | 39 | 39 |
 | Saving | | 14 | 14 |
+
+## Entry metadata
+
+- **Entry title:** Unsafe pointer walking with terminator sentinels
+- **Status:** `compiled`
+- **Categories:** `advanced-and-obscure`, `strings-and-text`, `control-flow-and-loops`
+- **Mechanisms:** `unsafe`, `pointers`, `recursion`, `sentinels`
+- **Minimum C#:** 1.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `function`
+- **Typical impact:** Structural
+- **Sources:**
+  - <https://codegolf.stackexchange.com/a/93042>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/unsafe-code>

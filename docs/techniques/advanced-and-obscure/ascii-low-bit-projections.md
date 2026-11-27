@@ -1,24 +1,6 @@
----
-title: ASCII low-bit projections as parsers and case folders
-status: compiled
-categories: [advanced-and-obscure, characters-and-unicode, bitwise-operations]
-mechanisms: [encoding, bitwise, parsing]
-language-min: "1.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [expression, function]
-level: expert
-applicability: narrow-special-case
-risk: assumption-sensitive
-obscurity: obscure
-impact: data-dependent
-sources:
-  - "https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/char"
-  - "https://learn.microsoft.com/dotnet/csharp/language-reference/operators/bitwise-and-shift-operators"
----
-
 # ASCII low-bit projections as parsers and case folders
+
+> **Level:** Expert · **Applicability:** Narrow Special Case · **Risk:** Assumption Sensitive · **Obscurity:** Obscure
 
 ASCII was arranged so several useful classifications and conversions appear directly in its low bits. When the challenge guarantees ASCII, masks can replace parsing or case normalization.
 
@@ -126,3 +108,18 @@ These expressions project bit patterns; they do not validate the input class. Th
 ## Verification
 
 Digit projection, case-insensitive alphabet positions, and upper/lower ASCII folding were compiled and executed over representative boundary characters with .NET SDK 10.0.400 and C# 14.
+
+## Entry metadata
+
+- **Entry title:** ASCII low-bit projections as parsers and case folders
+- **Status:** `compiled`
+- **Categories:** `advanced-and-obscure`, `characters-and-unicode`, `bitwise-operations`
+- **Mechanisms:** `encoding`, `bitwise`, `parsing`
+- **Minimum C#:** 1.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `expression`, `function`
+- **Typical impact:** Data Dependent
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/char>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/bitwise-and-shift-operators>

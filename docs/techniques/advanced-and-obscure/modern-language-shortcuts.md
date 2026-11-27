@@ -1,26 +1,6 @@
----
-title: Modern C# syntax with structural savings
-status: compiled
-categories: [advanced-and-obscure, compiler-and-language-rules, runtime-and-project-configuration]
-mechanisms: [compiler, syntax, type-system]
-language-min: "14.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [statement, function, program]
-level: expert
-applicability: common-constraint
-risk: implementation-dependent
-obscurity: obscure
-impact: structural
-sources:
-  - "https://learn.microsoft.com/dotnet/csharp/language-reference/proposals/csharp-14.0/null-conditional-assignment"
-  - "https://learn.microsoft.com/dotnet/csharp/language-reference/operators/lambda-expressions"
-  - "https://learn.microsoft.com/dotnet/csharp/whats-new/tutorials/primary-constructors"
-  - "https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-14"
----
-
 # Modern C# syntax with structural savings
+
+> **Level:** Expert · **Applicability:** Common Constraint · **Risk:** Implementation Dependent · **Obscurity:** Obscure
 
 Several recent C# features remove entire declarations or branches rather than abbreviating one operator.
 
@@ -157,3 +137,20 @@ The null-conditional assignment, natural lambda, tuple alias, primary-constructo
 | Baseline | statement | 22 | 22 |
 | Golfed variant | statement | 19 | 19 |
 | Saving | | 3 | 3 |
+
+## Entry metadata
+
+- **Entry title:** Modern C# syntax with structural savings
+- **Status:** `compiled`
+- **Categories:** `advanced-and-obscure`, `compiler-and-language-rules`, `runtime-and-project-configuration`
+- **Mechanisms:** `compiler`, `syntax`, `type-system`
+- **Minimum C#:** 14.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `statement`, `function`, `program`
+- **Typical impact:** Structural
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/proposals/csharp-14.0/null-conditional-assignment>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/lambda-expressions>
+  - <https://learn.microsoft.com/dotnet/csharp/whats-new/tutorials/primary-constructors>
+  - <https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-14>

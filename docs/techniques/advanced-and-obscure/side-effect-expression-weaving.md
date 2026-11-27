@@ -1,25 +1,6 @@
----
-title: Weaving state changes through value expressions
-status: compiled
-categories: [advanced-and-obscure, operators-and-booleans, control-flow-and-loops]
-mechanisms: [side-effects, evaluation-order, control-flow, arithmetic]
-language-min: "1.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [expression, statement, function]
-level: expert
-applicability: common-constraint
-risk: assumption-sensitive
-obscurity: esoteric
-impact: structural
-sources:
-  - "https://learn.microsoft.com/dotnet/csharp/language-reference/operators/"
-  - "https://learn.microsoft.com/dotnet/csharp/language-reference/operators/boolean-logical-operators"
-  - "https://codegolf.stackexchange.com/questions/49135/leibniz-golf-in-c/49139"
----
-
 # Weaving state changes through value expressions
+
+> **Level:** Expert · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Esoteric
 
 The shortest golf expression often makes one operation perform three jobs: produce a value, mutate state, and decide control flow.
 
@@ -113,3 +94,19 @@ Document the timeline explicitly. Two expressions with the same final values can
 ## Verification
 
 Post-decrement termination, forced Boolean evaluation, and zero-valued side-effect embedding were compiled and executed with .NET SDK 10.0.400 and C# 14.
+
+## Entry metadata
+
+- **Entry title:** Weaving state changes through value expressions
+- **Status:** `compiled`
+- **Categories:** `advanced-and-obscure`, `operators-and-booleans`, `control-flow-and-loops`
+- **Mechanisms:** `side-effects`, `evaluation-order`, `control-flow`, `arithmetic`
+- **Minimum C#:** 1.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `expression`, `statement`, `function`
+- **Typical impact:** Structural
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/boolean-logical-operators>
+  - <https://codegolf.stackexchange.com/questions/49135/leibniz-golf-in-c/49139>
