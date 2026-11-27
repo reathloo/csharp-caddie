@@ -34,7 +34,8 @@ The encyclopedia is also intended to become a reproducible knowledge base for la
 10. Do not copy third-party prose or distinctive solutions into MIT-licensed content. Reproduce ideas independently and preserve provenance.
 11. Keep foundational material as an entry path, but prioritize new entries that expose non-obvious C# semantics, modern runtime APIs, packed representations, or structural algorithm changes.
 12. Do not promote an ordinary API catalogue item as a technique without a concrete shortening mechanism or an unusually important semantic interaction.
-13. Label compared code blocks consistently as **Baseline** and **Golfed variant**. Move each page's measurement table to the very end so that the explanation, assumptions, and failure cases appear first.
+13. Label compared code blocks consistently as **Baseline** and **Golfed variant**. Place measurement tables after the explanation, assumptions, and failure cases, immediately before the final entry-metadata block.
+14. Keep the page header compact: show only level, applicability, risk, and obscurity in one horizontal summary line. Put the complete metadata and sources at the end of the page.
 
 ## Phase 1: Markdown encyclopedia
 
@@ -44,7 +45,7 @@ Phase 1 is documentation-first:
 - Transform useful supplied concepts into original English documentation.
 - Build category guides, technique pages, combinations, pitfalls, references, and research candidates.
 - Review examples for plausibility and C# syntax rules.
-- Store machine-readable metadata in YAML front matter.
+- Store reader-facing metadata in a consistently labelled footer that can also be parsed by later tooling.
 - Use only `draft` or `syntax-reviewed` unless stronger verification actually occurred.
 - Do not add permanent `.cs` fixtures, a test project, or an automated verifier yet.
 
@@ -96,6 +97,7 @@ Each mature page should contain:
 10. Useful combinations
 11. Related techniques
 12. Sources and attribution where applicable
+13. Complete entry metadata as the final section
 
 ## Classification axes
 

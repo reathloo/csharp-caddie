@@ -21,7 +21,9 @@ Start from [`templates/technique-template.md`](templates/technique-template.md).
 
 Use the canonical terms from [`GLOSSARY.md`](GLOSSARY.md): **baseline**, **golfed variant**, **constraint**, **measurement scope**, and **equivalence domain**.
 
-Label each compared code block locally as **Baseline** or **Golfed variant** so readers never have to infer which is which from the prose. Keep the measurement table at the very end of the page, after the explanation, constraints, counterexamples, combinations, and sources.
+Label each compared code block locally as **Baseline** or **Golfed variant** so readers never have to infer which is which from the prose. Put the explanation, constraints, counterexamples, and combinations before the measurement summary. Keep the complete `Entry metadata` section, including sources, at the very end of the page.
+
+Directly below the H1 heading, use the compact summary line from the template. It contains only level, applicability, risk, and obscurity and should remain on one Markdown line so GitHub renders it horizontally when space permits.
 
 ## Evidence and status
 
@@ -45,7 +47,7 @@ By contributing original content, you agree to provide it under the repositoryâ€
 
 ## Pull-request checklist
 
-- [ ] The page uses the template and valid metadata fields.
+- [ ] The page uses the compact header and final metadata block from the template.
 - [ ] The measurement scope is explicit.
 - [ ] Counts refer to the exact snippets shown.
 - [ ] Constraints and at least one failure mode are documented.
