@@ -1,22 +1,6 @@
----
-title: Reverse positive integer digits while writing
-status: syntax-reviewed
-categories: [control-flow-and-loops, input-and-output, algorithmic-transformations]
-mechanisms: [control-flow, arithmetic, environment]
-language-min: "1.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [statement, program]
-level: intermediate
-applicability: narrow-special-case
-risk: assumption-sensitive
-obscurity: uncommon
-impact: structural
-sources: []
----
-
 # Reverse positive integer digits while writing
+
+> **Level:** Intermediate · **Applicability:** Narrow Special Case · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 Suppose `a` is a positive base-10 integer and the goal is to write its digits in reverse order.
 
@@ -52,3 +36,15 @@ This combines three ideas:
 
 No single token substitution explains the saving. The result comes from representing reversal as streamed output and reorganizing loop structure around destructive numeric state.
 
+## Entry metadata
+
+- **Entry title:** Reverse positive integer digits while writing
+- **Status:** `syntax-reviewed`
+- **Categories:** `control-flow-and-loops`, `input-and-output`, `algorithmic-transformations`
+- **Mechanisms:** `control-flow`, `arithmetic`, `environment`
+- **Minimum C#:** 1.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `statement`, `program`
+- **Typical impact:** Structural
+- **Sources:** None recorded.

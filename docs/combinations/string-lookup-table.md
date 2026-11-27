@@ -1,22 +1,6 @@
----
-title: Replace an array-shaped table with a string lookup
-status: syntax-reviewed
-categories: [data-packing-and-lookups, characters-and-unicode]
-mechanisms: [encoding, type-system]
-language-min: "1.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [expression, function]
-level: advanced
-applicability: narrow-special-case
-risk: assumption-sensitive
-obscurity: obscure
-impact: data-dependent
-sources: []
----
-
 # Replace an array-shaped table with a string lookup
+
+> **Level:** Advanced · **Applicability:** Narrow Special Case · **Risk:** Assumption Sensitive · **Obscurity:** Obscure
 
 ## Replace the array representation
 
@@ -52,3 +36,15 @@ The string removes element separators, repeated quotes, and array construction s
 
 When values are strings rather than characters, a delimiter plus `Split` can beat an array initializer only after the repeated array syntax exceeds the call and delimiter costs.
 
+## Entry metadata
+
+- **Entry title:** Replace an array-shaped table with a string lookup
+- **Status:** `syntax-reviewed`
+- **Categories:** `data-packing-and-lookups`, `characters-and-unicode`
+- **Mechanisms:** `encoding`, `type-system`
+- **Minimum C#:** 1.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `expression`, `function`
+- **Typical impact:** Data Dependent
+- **Sources:** None recorded.
