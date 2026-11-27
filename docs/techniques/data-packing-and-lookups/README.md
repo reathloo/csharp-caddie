@@ -99,6 +99,26 @@ These are research directions until a concrete table and complete shorter decode
 
 `"ABC"u8` yields a `ReadOnlySpan<byte>` and can provide byte-oriented data without UTF-16 decoding. The examples return different static types (`char` versus `byte`); for ASCII content they carry the same numeric values when consumed as integers, but they are not interchangeable for general Unicode text. The `u8` suffix and target APIs are part of the source cost, so this is not automatically shorter than indexing a normal string.
 
+## Boundaries and related techniques
+
+- A string lookup is suitable only when `char` values match the required outputs.
+- Packed fields require proven widths, index bounds, and signedness.
+- Delimited text pays a decoder cost and may allocate through `Split`.
+- A formula must reproduce every table entry in the declared domain.
+
+See [inverse string lookups](../advanced-and-obscure/inverse-string-lookups.md),
+[packed integer tables](../advanced-and-obscure/packed-bitset-lookups.md), and
+[synthesized finite-domain hashes](../advanced-and-obscure/search-synthesized-hash-lookups.md).
+
+## Measurement summary
+
+| Comparison | Scope | Baseline | Golfed variant | Saving |
+|---|---|---:|---:|---:|
+| Numeric array to string lookup | expression | 18 | 8 | 10 |
+| Delimited table | expression | 30 | 30 | 0 |
+| Formula instead of progression table | expression | 18 | 7 | 11 |
+| UTF-8 literal for ASCII values | expression | 8 | 10 | -2 |
+
 ## Entry metadata
 
 - **Entry title:** Strings as lookup tables and packed data
@@ -110,4 +130,7 @@ These are research directions until a concrete table and complete shorter decode
 - **Reference environment:** C# 14 · .NET 10
 - **Measurement scopes:** `expression`, `function`, `program`
 - **Typical impact:** Data Dependent
-- **Sources:** None recorded.
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/csharp/fundamentals/strings/>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/reference-types#the-string-type>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/reference-types#the-span-type>

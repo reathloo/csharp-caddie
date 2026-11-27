@@ -112,6 +112,28 @@ can be shorter than `string.Join("",a)`. The applicable overload depends on the 
 
 Compare regular, verbatim, and raw string literals based on the actual content. Raw strings reduce escaping only when the saved backslashes or quotes outweigh their longer delimiters.
 
+## Boundaries and related techniques
+
+- Index and range forms still throw when their required bounds are invalid.
+- Concatenation can select custom operators and treats `null` differently.
+- Direct reverse output cannot replace a reversed value needed later.
+- String APIs may use ordinal, culture-sensitive, or configurable comparison.
+
+See [characters and Unicode](../characters-and-unicode/README.md),
+[inverse string lookups](../advanced-and-obscure/inverse-string-lookups.md), and
+[string-based packed data](../data-packing-and-lookups/README.md).
+
+## Measurement summary
+
+| Comparison | Scope | Baseline | Golfed variant | Saving |
+|---|---|---:|---:|---:|
+| Slice from index one | expression | 14 | 6 | 8 |
+| Last character | expression | 13 | 5 | 8 |
+| Stream reversed output | statements | 69 | 66 | 3 |
+| Repeat one character | statement | 36 | 24 | 12 |
+| Convert to string | expression | 12 | 4 | 8 |
+| Concatenate without separator | expression | 17 | 16 | 1 |
+
 ## Entry metadata
 
 - **Entry title:** String slicing, construction, and transformation
@@ -123,4 +145,7 @@ Compare regular, verbatim, and raw string literals based on the actual content. 
 - **Reference environment:** C# 14 · .NET 10
 - **Measurement scopes:** `expression`, `statement`, `function`
 - **Typical impact:** Structural
-- **Sources:** None recorded.
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/csharp/fundamentals/strings/>
+  - <https://learn.microsoft.com/dotnet/csharp/tutorials/ranges-indexes>
+  - <https://learn.microsoft.com/dotnet/api/system.string.concat>

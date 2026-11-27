@@ -82,6 +82,26 @@ For a spread, `int[]b=[0,..a,9]` creates a new array containing the prefix, all 
 
 For newer operators that remove selectors and grouping pipelines, see [Modern LINQ operators](../advanced-and-obscure/modern-linq-operators.md).
 
+## Boundaries and related techniques
+
+- Deferred pipelines may enumerate a source later or more than once.
+- `Any()` and `Count()>0` differ on infinite or side-effecting sequences.
+- Method groups depend on overload resolution and the expected delegate type.
+- Collection expressions require a target type and may allocate a new collection.
+
+Related entries cover [functions and method groups](../functions-lambdas-and-recursion/README.md),
+[modern LINQ operators](../advanced-and-obscure/modern-linq-operators.md),
+and an [ASCII digit fold](../../combinations/ascii-digit-fold.md).
+
+## Measurement summary
+
+| Comparison | Scope | Baseline | Golfed variant | Saving |
+|---|---|---:|---:|---:|
+| Forwarding lambda to method group | expression | 25 | 19 | 6 |
+| Existence through `Any` | expression | 16 | 12 | 4 |
+| Adjacent pairs | expression | 53 | 16 | 37 |
+| Target-typed collection expression | statement | 20 | 15 | 5 |
+
 ## Entry metadata
 
 - **Entry title:** Collections, LINQ, and method groups
@@ -93,4 +113,8 @@ For newer operators that remove selectors and grouping pipelines, see [Modern LI
 - **Reference environment:** C# 14 · .NET 10
 - **Measurement scopes:** `expression`, `statement`, `function`, `program`
 - **Typical impact:** Structural
-- **Sources:** None recorded.
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/csharp/linq/>
+  - <https://learn.microsoft.com/dotnet/api/system.linq.enumerable.any>
+  - <https://learn.microsoft.com/dotnet/api/system.linq.enumerable.zip>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/collection-expressions>

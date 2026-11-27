@@ -115,6 +115,17 @@ Constraints include multiplication overflow, division by zero, stable dimensions
 
 `goto`, recursive local functions, throw expressions, and exception handling can technically replace ordinary flow. They belong in a final solution only when their complete declarations and changed exception behavior produce a concrete saving. Exception flow is not equivalent to normal branching merely because it reaches the same output on successful examples.
 
+## Boundaries and related techniques
+
+- Postfix conditions use the old value before applying the state change.
+- Moving work into a `for` iterator changes when it runs after `continue`.
+- Removing braces is valid only for one embedded statement.
+- Flattening loops must preserve order, dimensions, and coordinate arithmetic.
+
+See [side-effect expression weaving](../advanced-and-obscure/side-effect-expression-weaving.md),
+[exception sentinels](../advanced-and-obscure/exception-terminated-iteration.md), and
+[flattening a fixed grid](../../combinations/flatten-grid-while-writing.md).
+
 ## Measurement summary
 
 ### Infinite loops
@@ -136,4 +147,6 @@ Constraints include multiplication overflow, division by zero, stable dimensions
 - **Reference environment:** C# 14 · .NET 10
 - **Measurement scopes:** `statement`, `function`, `program`
 - **Typical impact:** Structural
-- **Sources:** None recorded.
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/statements/iteration-statements>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/statements/jump-statements>

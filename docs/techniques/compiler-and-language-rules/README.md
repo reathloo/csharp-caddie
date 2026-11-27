@@ -84,6 +84,26 @@ This is valid only when the numeric mapping is part of the declared contract. Th
 
 Modern features with unusually large structural savings—natural lambda types, primary constructors, `field`, and null-conditional assignment—are collected in [Modern C# syntax with structural savings](../advanced-and-obscure/modern-language-shortcuts.md).
 
+## Boundaries and related techniques
+
+- Removing whitespace is safe only when the resulting token stream is unchanged.
+- Parentheses may encode evaluation order, associativity, or overload selection.
+- Target typing disappears when an expression is moved to an untyped context.
+- Shorter literals and casts can silently select another overload.
+
+Continue with [declarations and target typing](../declarations-and-types/README.md),
+[modern language shortcuts](../advanced-and-obscure/modern-language-shortcuts.md),
+and [common false optimizations](../../pitfalls/common-false-optimizations.md).
+
+## Measurement summary
+
+| Comparison | Scope | Baseline | Golfed variant | Saving |
+|---|---|---:|---:|---:|
+| Remove optional whitespace | function | 22 | 18 | 4 |
+| Rely on multiplication precedence | expression | 7 | 5 | 2 |
+| Target-typed construction | statement | 27 | 17 | 10 |
+| Construct a fixed enum value | expression | 16 | 12 | 4 |
+
 ## Entry metadata
 
 - **Entry title:** Tokenization, precedence, and compiler inference
@@ -95,4 +115,7 @@ Modern features with unusually large structural savings—natural lambda types, 
 - **Reference environment:** C# 14 · .NET 10
 - **Measurement scopes:** `expression`, `statement`, `function`, `program`
 - **Typical impact:** Local
-- **Sources:** None recorded.
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/lexical-structure>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/expressions>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/member-access-operators>

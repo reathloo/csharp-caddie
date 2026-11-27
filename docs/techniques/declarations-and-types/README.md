@@ -123,6 +123,17 @@ This may replace a temporary when swapping values, but tuple syntax is not autom
 - Same-type declarations can expose opportunities for reused initializers.
 - Type changes can remove one declaration cost while introducing casts elsewhere; measure the complete scope.
 
+## Boundaries and related techniques
+
+- `var` preserves the inferred static type; `dynamic` defers binding to runtime.
+- Target-typed `new` requires an unambiguous type from the surrounding context.
+- Combining declarations can extend scope or change definite-assignment behavior.
+- Reused variables may prevent recursion, reentrancy, or another type-specific saving.
+
+See [compiler inference](../compiler-and-language-rules/README.md),
+[compound-assignment conversions](../advanced-and-obscure/compound-assignment-conversions.md),
+and [modern language shortcuts](../advanced-and-obscure/modern-language-shortcuts.md).
+
 ## Measurement summary
 
 ### Combine declarations of the same type
@@ -144,4 +155,7 @@ This may replace a temporary when swapping values, but tuple syntax is not autom
 - **Reference environment:** C# 14 · .NET 10
 - **Measurement scopes:** `statement`, `function`, `program`
 - **Typical impact:** Local
-- **Sources:** None recorded.
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/statements/declarations>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/new-operator>
+  - <https://learn.microsoft.com/dotnet/csharp/advanced-topics/interop/using-type-dynamic>

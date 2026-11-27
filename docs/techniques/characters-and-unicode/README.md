@@ -85,6 +85,17 @@ Keep three different units separate:
 
 A scalar value outside the Basic Multilingual Plane occupies two `char` positions in a .NET string and four bytes in UTF-8 source.
 
+## Boundaries and related techniques
+
+- ASCII arithmetic does not validate that a character belongs to the expected range.
+- `char` represents one UTF-16 code unit, not a complete grapheme or scalar value.
+- Escape spellings can change token boundaries and source byte counts.
+- Non-ASCII identifiers or literals may be fewer characters but more bytes.
+
+See [ASCII low-bit projections](../advanced-and-obscure/ascii-low-bit-projections.md),
+[strings and text](../strings-and-text/README.md), and the
+[ASCII digit-fold combination](../../combinations/ascii-digit-fold.md).
+
 ## Measurement summary
 
 ### ASCII digit conversion
@@ -106,4 +117,7 @@ A scalar value outside the Basic Multilingual Plane occupies two `char` position
 - **Reference environment:** C# 14 · .NET 10
 - **Measurement scopes:** `expression`, `statement`, `function`
 - **Typical impact:** Data Dependent
-- **Sources:** None recorded.
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/char>
+  - <https://learn.microsoft.com/dotnet/csharp/programming-guide/strings/>
+  - <https://learn.microsoft.com/dotnet/standard/base-types/character-encoding-introduction>

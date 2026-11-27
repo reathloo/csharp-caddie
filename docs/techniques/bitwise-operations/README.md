@@ -124,6 +124,28 @@ On .NET 7 and later, primitive types expose many of the same generic-math operat
 
 For small fixed domains, a literal can encode an entire bitset or multi-valued table. See [Packed bitsets and multi-bit lookup literals](../advanced-and-obscure/packed-bitset-lookups.md).
 
+## Boundaries and related techniques
+
+- Signed right shift, unsigned right shift, and division differ for negatives.
+- Shift counts are masked by the operand width rather than range-checked.
+- Small integral operands are commonly promoted to `int` before the operation.
+- Mask-based remainder substitutions require an explicitly bounded domain.
+
+See [numeric-domain abuse](../advanced-and-obscure/numeric-domain-abuse.md),
+[primitive generic math](../advanced-and-obscure/primitive-generic-math.md),
+and [packed lookups](../advanced-and-obscure/packed-bitset-lookups.md).
+
+## Measurement summary
+
+| Comparison | Scope | Baseline | Golfed variant | Saving |
+|---|---|---:|---:|---:|
+| Isolate lowest set bit | expression | 8 | 4 | 4 |
+| Clear lowest set bit | expression | 8 | 7 | 1 |
+| Produce a sign mask | expression | 8 | 5 | 3 |
+| Remainder by eight | expression | 3 | 3 | 0 |
+| Test range `0..7` | expression | 10 | 9 | 1 |
+| Extract packed bytes | statements | 11 | 10 | 1 |
+
 ## Entry metadata
 
 - **Entry title:** Bit masks, shifts, and bit identities
@@ -135,4 +157,6 @@ For small fixed domains, a literal can encode an entire bitset or multi-valued t
 - **Reference environment:** C# 14 · .NET 10
 - **Measurement scopes:** `expression`, `statement`, `function`
 - **Typical impact:** Local
-- **Sources:** None recorded.
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/bitwise-and-shift-operators>
+  - <https://learn.microsoft.com/dotnet/api/system.numerics.bitoperations>

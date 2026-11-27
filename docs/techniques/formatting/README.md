@@ -64,6 +64,24 @@ can replace a loop that writes separators. For exactly two values, concatenation
 
 Decimal separators, signs, group separators, and some parsing/formatting results depend on the current culture. A golf solution may rely on a platform-guaranteed culture, but the constraint must be stated.
 
+## Boundaries and related techniques
+
+- Format strings operate on formatting semantics, not arbitrary conditions.
+- Quotes, backslashes, braces, and separators contribute to the source score.
+- Custom sections can alter the displayed number as well as surrounding text.
+- `Join` behavior for empty input and null elements must match the baseline.
+
+See [input and output](../input-and-output/README.md), [strings](../strings-and-text/README.md),
+and [streamed-output combinations](../../combinations/reverse-digits-while-writing.md).
+
+## Measurement summary
+
+| Comparison | Scope | Baseline | Golfed variant | Saving |
+|---|---|---:|---:|---:|
+| Pad a non-negative integer to five digits | expression | 39 | 9 | 30 |
+| Positive, negative, and zero text | expression | 36 | 35 | 1 |
+| Join a string array with spaces | function | 90 | 40 | 50 |
+
 ## Entry metadata
 
 - **Entry title:** Output formatting as a shortening tool
@@ -75,4 +93,7 @@ Decimal separators, signs, group separators, and some parsing/formatting results
 - **Reference environment:** C# 14 · .NET 10
 - **Measurement scopes:** `expression`, `statement`, `function`, `program`
 - **Typical impact:** Structural
-- **Sources:** None recorded.
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/standard/base-types/standard-numeric-format-strings>
+  - <https://learn.microsoft.com/dotnet/standard/base-types/custom-numeric-format-strings>
+  - <https://learn.microsoft.com/dotnet/api/system.string.join>

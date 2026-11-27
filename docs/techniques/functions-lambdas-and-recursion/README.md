@@ -86,6 +86,26 @@ int n;int S(int c)=>(n=c-48)*n;
 
 This changes scope and introduces shared mutable state. It may break recursion, reentrancy, concurrency, or multiple evaluations even when it saves source locally.
 
+## Boundaries and related techniques
+
+- Expression bodies require a single compatible expression.
+- A method group must resolve to the same delegate signature and overload.
+- Recursion changes stack behavior and can duplicate expensive work.
+- Shared temporaries change reentrancy, recursion, and evaluation ordering.
+
+Related entries cover [compiler inference](../compiler-and-language-rules/README.md),
+[break-even delegate aliases](../advanced-and-obscure/break-even-aliasing.md),
+and [LINQ method groups](../collections-and-linq/README.md).
+
+## Measurement summary
+
+| Comparison | Scope | Baseline | Golfed variant | Saving |
+|---|---|---:|---:|---:|
+| Expression-bodied function | function | 25 | 18 | 7 |
+| Local function to delegate | function | 18 | 22 | -4 |
+| Forwarding lambda to method group | expression | 25 | 19 | 6 |
+| Iterative to recursive factorial | function | 48 | 29 | 19 |
+
 ## Entry metadata
 
 - **Entry title:** Functions, lambdas, method groups, and recursion
@@ -97,4 +117,7 @@ This changes scope and introduces shared mutable state. It may break recursion, 
 - **Reference environment:** C# 14 · .NET 10
 - **Measurement scopes:** `function`, `program`
 - **Typical impact:** Structural
-- **Sources:** None recorded.
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/local-functions>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/lambda-expressions>
+  - <https://learn.microsoft.com/dotnet/csharp/programming-guide/delegates/>

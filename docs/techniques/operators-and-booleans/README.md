@@ -140,6 +140,17 @@ This can replace two comparisons, but all tuple elements are evaluated and the f
 - Non-short-circuit operators can combine several pure comparisons.
 - Assignment expressions can combine calculation and condition checks.
 
+## Boundaries and related techniques
+
+- Prefix and postfix operators produce different expression values.
+- Compound assignment evaluates a receiver once and can include a narrowing conversion.
+- `&` and `|` always evaluate both Boolean operands.
+- Tuple equality evaluates every element and can invoke overloaded equality.
+
+See [compound-assignment conversions](../advanced-and-obscure/compound-assignment-conversions.md),
+[side-effect expression weaving](../advanced-and-obscure/side-effect-expression-weaving.md),
+and [control-flow placement](../control-flow-and-loops/README.md).
+
 ## Measurement summary
 
 ### Compound assignment
@@ -177,4 +188,7 @@ This can replace two comparisons, but all tuple elements are evaluated and the f
 - **Reference environment:** C# 14 · .NET 10
 - **Measurement scopes:** `expression`, `statement`
 - **Typical impact:** Local
-- **Sources:** None recorded.
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/assignment-operator>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/arithmetic-operators>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/boolean-logical-operators>

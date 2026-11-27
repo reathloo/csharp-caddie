@@ -86,6 +86,27 @@ x switch{1=>a,2=>b,_=>c}
 
 This can replace value-producing `switch` statements or nested conditionals. Exhaustiveness, pattern order, and exception behavior are part of equivalence.
 
+## Boundaries and related techniques
+
+- Pattern keywords and required spaces often make small comparisons longer.
+- List patterns require compatible length/count and indexer support.
+- A switch expression must remain exhaustive or preserve the intended exception.
+- A bound pattern variable can hide an always-true branch rather than save source.
+
+See [operators and conditionals](../operators-and-booleans/README.md),
+[compiler inference](../compiler-and-language-rules/README.md), and
+[common false optimizations](../../pitfalls/common-false-optimizations.md).
+
+## Measurement summary
+
+| Comparison | Scope | Baseline | Golfed variant | Saving |
+|---|---|---:|---:|---:|
+| Three integer constants | expression | 16 | 16 | 0 |
+| Relational range | expression | 9 | 15 | -6 |
+| Non-empty string | expression | 10 | 11 | -1 |
+| Bind a computed temporary | function | 37 | 32 | 5 |
+| Statement switch to expression | expression | 60 | 24 | 36 |
+
 ## Entry metadata
 
 - **Entry title:** Pattern matching and switch expressions
@@ -97,4 +118,7 @@ This can replace value-producing `switch` statements or nested conditionals. Exh
 - **Reference environment:** C# 14 · .NET 10
 - **Measurement scopes:** `expression`, `function`
 - **Typical impact:** Structural
-- **Sources:** None recorded.
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/csharp/fundamentals/functional/pattern-matching>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/switch-expression>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/patterns>
