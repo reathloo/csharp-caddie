@@ -1,66 +1,75 @@
 # C# Caddie
 
-**The open encyclopedia of C# code golf techniques.**
+**The open encyclopedia of C# code-golf techniques.**
 
-C# Caddie is a practical, C#-only reference for making source code shorter under explicit code-golf rules. It collects both familiar shortcuts and unusual language, library, arithmetic, encoding, and algorithmic techniques—with the constraints that decide whether each transformation is actually valid.
+C# Caddie explains how short C# programs are built: which language rule makes
+a transformation work, what it saves, and where it stops being correct.
 
-The editorial focus is deliberately advanced: foundational entries establish vocabulary, while new research prioritizes obscure compiler behavior, modern runtime APIs, packed representations, and transformations that are unlikely to be obvious to an ordinary C# developer.
+```csharp
+a=a+1;  // 6 bytes
+a++;    // 4 bytes
+```
+
+The easy saving is two bytes. The useful knowledge is why the two statements
+are equivalent here, and why they are not interchangeable in every expression.
 
 > [!IMPORTANT]
-> This project is in its documentation-first foundation phase. Examples marked `syntax-reviewed` have not necessarily been compiled or exhaustively tested yet. Treat every constraint as part of the technique.
+> This is an advanced, documentation-first reference. `syntax-reviewed` means
+> the example was checked against C# rules but may not have been compiled in the
+> repository. Every assumption is part of the technique.
 
-## What you can find here
+## Choose your route
 
-- [Start learning code golf](docs/getting-started/README.md)
-- [Browse techniques by category](docs/techniques/README.md)
-- [Go directly to advanced and obscure techniques](docs/techniques/advanced-and-obscure/README.md)
-- [Combine techniques in larger transformations](docs/combinations/README.md)
-- [Avoid common false optimizations](docs/pitfalls/README.md)
-- [Understand measurement and terminology](docs/reference/README.md)
-- [See future research directions](research/README.md)
+| If you want to… | Start here |
+|---|---|
+| learn the scoring and correctness model | [Getting started](docs/getting-started/README.md) |
+| find a technique for a specific problem | [Technique catalog](docs/techniques/catalog.md) |
+| browse by language mechanism | [Technique map](docs/techniques/README.md) |
+| study unusual compiler and runtime tricks | [Advanced techniques](docs/techniques/advanced-and-obscure/README.md) |
+| see several techniques working together | [Combinations](docs/combinations/README.md) |
+| avoid attractive but invalid rewrites | [Pitfalls](docs/pitfalls/README.md) |
 
-Each technique aims to answer five questions:
+## How to read an entry
 
-1. What shorter form can replace the baseline?
-2. How many characters and UTF-8 bytes does the shown transformation save?
-3. Why does it work in C#?
-4. Under which constraints is it equivalent?
-5. Which other techniques combine with it?
+Each entry follows the same route:
 
-## Quick example
+1. compare an exact **Baseline** with a **Golfed variant**;
+2. identify the C# or .NET rule that permits the rewrite;
+3. restrict it to an explicit equivalence domain;
+4. compare characters and UTF-8 bytes at the same scope;
+5. follow related techniques and combinations.
 
-```csharp
-a=a+1;
-```
+The short classification line below each page title tells you how difficult,
+general, risky, and obscure the technique is. Detailed environment and source
+metadata stays at the bottom so it does not interrupt the explanation.
 
-can become:
+## What this project optimizes
 
-```csharp
-a++;
-```
+| Measured scope | What must be counted |
+|---|---|
+| Expression | the exact expression |
+| Statement | the statement and required punctuation |
+| Function | the complete submitted function or lambda |
+| Program | the complete source under a declared build profile |
 
-For this ASCII statement comparison, the source shrinks from 6 to 4 UTF-8 bytes. The transformation is valid when the value produced by the assignment expression is not used and the surrounding code does not depend on a different checked-overflow context.
+Characters and UTF-8 bytes are recorded separately. Scores from different
+scopes cannot be compared directly. Start with
+[challenge contracts and measurement](docs/getting-started/concepts-and-measurement.md)
+before trusting a local saving.
 
-The saving is simple; the project’s real subject is learning to identify the exact conditions that make such transformations correct.
+## Reference profile
 
-## Measurement model
+- **Language:** C# 14
+- **Runtime:** .NET 10
+- **Source:** UTF-8 without BOM, LF line endings
+- **Stable corpus:** no preview features
 
-C# Caddie distinguishes four scopes:
+A page may support older versions. Its minimum requirements appear in the final
+`Entry metadata` section.
 
-- **Expression** — only the expression shown
-- **Statement** — the complete statement, including required punctuation
-- **Function** — the submitted function or lambda under a stated signature
-- **Program** — the complete source file under a stated build profile
+## Current state
 
-Character counts and UTF-8 byte counts are recorded separately. Scores from different scopes are not directly comparable. See [Challenge contracts, correctness, and measurement](docs/getting-started/concepts-and-measurement.md).
-
-## Reference environment
-
-Stable examples target .NET 10 and C# 14, with UTF-8 source files without a byte-order mark and LF line endings. A technique may support earlier language versions; its minimum requirements belong in the entry metadata.
-
-## Project state
-
-The first phase builds the English Markdown encyclopedia. Compilation fixtures, automated equivalence tests, and generated byte reports are planned for the research and verification phase after the initial corpus has been captured.
-
-See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the approved scope and implementation sequence.
-
+The repository contains foundational guides, compiler-checked advanced entries,
+multi-technique case studies, and an active research queue. The next evidence
+layer is reproducible snippet compilation, behavioral comparison, and generated
+byte measurements.
