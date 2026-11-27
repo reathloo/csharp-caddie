@@ -81,6 +81,13 @@ The same pattern applies to several primitive types, including `uint`, `long`, `
 - `Log2`, rotations, and zero-count operations have precisely defined binary semantics; do not substitute a floating-point logarithm.
 - Compare return types when replacing `BitOperations`, especially signed versus unsigned overloads.
 
+## Related techniques
+
+- [Bitwise operations](../bitwise-operations/README.md)
+- [Arithmetic and numerics](../arithmetic-and-numerics/README.md)
+- [Numeric-domain abuse](numeric-domain-abuse.md)
+- [Packed integer lookups](packed-bitset-lookups.md)
+
 ## Verification
 
 The listed `int` calls were compiled and executed with .NET SDK 10.0.400. Representative results for population count, power-of-two detection, logarithm, rotation, absolute value, min/max, clamp, division/remainder, and zero counts matched their documented semantics.

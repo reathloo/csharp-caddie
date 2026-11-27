@@ -65,6 +65,13 @@ An apparent expansion that writes `i++` twice is not equivalent. Preserving sing
 - Can combine with indexed mutation and postfix increments, but evaluation order must be documented.
 - Can combine with C# 14 null-conditional assignment, such as `c?.X+=n`, when the receiver may be null.
 
+## Related techniques
+
+- [Operators and Boolean logic](../operators-and-booleans/README.md)
+- [Declarations and types](../declarations-and-types/README.md)
+- [Numeric-domain abuse](numeric-domain-abuse.md)
+- [Side-effect expression weaving](side-effect-expression-weaving.md)
+
 ## Verification
 
 The `byte` example was compiled with .NET SDK 10.0.400 and C# 14.

@@ -82,6 +82,13 @@ This is conditionally correct superoptimization: equivalence is required only ov
 - The table must be measured together with the decoder.
 - Culture-dependent normalization and randomized framework hashes require an explicit environment guarantee.
 
+## Related techniques
+
+- [Packed integer lookups](packed-bitset-lookups.md)
+- [Inverse string lookups](inverse-string-lookups.md)
+- [Data packing and lookups](../data-packing-and-lookups/README.md)
+- [Inverse-map packed combination](../../combinations/inverse-map-packed-lookup.md)
+
 ## Verification
 
 The eight-domain example was compiled and executed with .NET SDK 10.0.400 and C# 14. All eight inputs produced `ABCDEFGH` in the declared order.

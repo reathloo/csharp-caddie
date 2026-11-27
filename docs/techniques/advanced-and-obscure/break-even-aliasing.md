@@ -98,6 +98,12 @@ The nullable annotation, explicit namespace qualification, or absence of implici
 - An alias in an uncounted project or wrapper is an environment facility, not a source-code saving in the submitted program.
 - Newlines, semicolons, and required imports belong in the count whenever the challenge measures a complete program.
 
+## Related techniques
+
+- [Runtime and project configuration](../runtime-and-project-configuration/README.md)
+- [Functions, delegates, and method groups](../functions-lambdas-and-recursion/README.md)
+- [Input and output](../input-and-output/README.md)
+
 ## Verification
 
 The delegate forms were compiled with .NET SDK 10.0.400 and C# 14. The byte totals and thresholds were calculated from the complete snippets shown above; console input itself was not invoked during verification.

@@ -65,6 +65,13 @@ This can replace nested switch expressions when the transition table is small an
 - Non-ASCII literal characters can cost multiple UTF-8 bytes.
 - This maps UTF-16 code units, not arbitrary grapheme clusters.
 
+## Related techniques
+
+- [Strings and text](../strings-and-text/README.md)
+- [Data packing and lookups](../data-packing-and-lookups/README.md)
+- [Packed integer lookups](packed-bitset-lookups.md)
+- [Inverse-map packed combination](../../combinations/inverse-map-packed-lookup.md)
+
 ## Verification
 
 The inverse lookup, membership, and packed-follow-up expressions were compiled and executed with .NET SDK 10.0.400.

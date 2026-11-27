@@ -52,6 +52,13 @@ The technique is valid only when:
 
 This is one reason challenge-domain assumptions are part of the program, not an informal footnote.
 
+## Related techniques
+
+- [Control flow and loops](../control-flow-and-loops/README.md)
+- [Side-effect expression weaving](side-effect-expression-weaving.md)
+- [Unsafe pointer sentinels](unsafe-pointer-sentinels.md)
+- [Common false optimizations](../../pitfalls/common-false-optimizations.md)
+
 ## Verification
 
 An array variant was compiled and executed with .NET SDK 10.0.400 and C# 14. It summed `[1,2,3]`, terminated on the first invalid access, and left the post-incremented index at four.

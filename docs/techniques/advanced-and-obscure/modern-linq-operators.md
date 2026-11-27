@@ -85,6 +85,13 @@ Unlike `GroupBy`, it does not allocate intermediate group sequences. That runtim
 
 These operators are candidates, not guaranteed wins. Count the lambda, required materialization, and any later access adaptation.
 
+## Related techniques
+
+- [Collections and LINQ](../collections-and-linq/README.md)
+- [Functions, lambdas, and method groups](../functions-lambdas-and-recursion/README.md)
+- [Algorithmic transformations](../algorithmic-transformations/README.md)
+- [ASCII digit fold](../../combinations/ascii-digit-fold.md)
+
 ## Verification
 
 `Order`, `Index`, and `CountBy` examples were compiled and executed with .NET SDK 10.0.400. Their ordering, index tuples, and frequency results were observed directly.
