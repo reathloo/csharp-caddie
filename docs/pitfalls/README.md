@@ -1,8 +1,23 @@
 # Pitfalls and failed ideas
 
-Negative results prevent the same plausible but invalid transformations from being rediscovered without context.
+Invalid shortcuts are reusable knowledge. This section records why an attractive
+rewrite fails, becomes longer at complete scope, or works only under a narrower
+domain than it first appears.
 
-- [Common false optimizations](common-false-optimizations.md)
+## Start here
 
-A failed idea may also appear beside the technique it resembles. Use this area for cross-cutting misconceptions and comparisons that repeatedly cause errors.
+- [Common false optimizations](common-false-optimizations.md) covers source
+  counting, numeric domains, evaluation order, Unicode, LINQ, and equivalence.
 
+## A quick rejection checklist
+
+Before keeping a candidate, ask:
+
+- Did its type or selected overload change?
+- Does it evaluate an expression more often or in a different order?
+- Does it preserve empty, negative, overflow, Unicode, and culture cases?
+- Did it add an import, declaration, decoder, or project requirement?
+- Are both variants measured at the same scope?
+
+When a failed candidate exposes a general rule, document it beside the related
+technique and link back here.
