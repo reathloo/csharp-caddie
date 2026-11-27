@@ -1,22 +1,6 @@
----
-title: Character arithmetic and Unicode source costs
-status: syntax-reviewed
-categories: [characters-and-unicode]
-mechanisms: [type-system, encoding]
-language-min: "1.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [expression, statement, function]
-level: intermediate
-applicability: common-constraint
-risk: assumption-sensitive
-obscurity: uncommon
-impact: data-dependent
-sources: []
----
-
 # Character arithmetic and Unicode source costs
+
+> **Level:** Intermediate · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 Advanced continuation: [ASCII low-bit projections as parsers and case folders](../advanced-and-obscure/ascii-low-bit-projections.md).
 
@@ -110,3 +94,16 @@ A scalar value outside the Basic Multilingual Plane occupies two `char` position
 | Baseline | expression | 5 | 5 |
 | Golfed variant | expression | 4 | 4 |
 | Saving | | 1 | 1 |
+
+## Entry metadata
+
+- **Entry title:** Character arithmetic and Unicode source costs
+- **Status:** `syntax-reviewed`
+- **Categories:** `characters-and-unicode`
+- **Mechanisms:** `type-system`, `encoding`
+- **Minimum C#:** 1.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `expression`, `statement`, `function`
+- **Typical impact:** Data Dependent
+- **Sources:** None recorded.

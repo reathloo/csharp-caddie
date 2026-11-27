@@ -1,22 +1,6 @@
----
-title: Tokenization, precedence, and compiler inference
-status: syntax-reviewed
-categories: [compiler-and-language-rules]
-mechanisms: [compiler, syntax, type-system]
-language-min: "1.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [expression, statement, function, program]
-level: advanced
-applicability: general
-risk: assumption-sensitive
-obscurity: uncommon
-impact: local
-sources: []
----
-
 # Tokenization, precedence, and compiler inference
+
+> **Level:** Advanced · **Applicability:** General · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 ## Remove whitespace only at valid token boundaries
 
@@ -100,3 +84,15 @@ This is valid only when the numeric mapping is part of the declared contract. Th
 
 Modern features with unusually large structural savings—natural lambda types, primary constructors, `field`, and null-conditional assignment—are collected in [Modern C# syntax with structural savings](../advanced-and-obscure/modern-language-shortcuts.md).
 
+## Entry metadata
+
+- **Entry title:** Tokenization, precedence, and compiler inference
+- **Status:** `syntax-reviewed`
+- **Categories:** `compiler-and-language-rules`
+- **Mechanisms:** `compiler`, `syntax`, `type-system`
+- **Minimum C#:** 1.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `expression`, `statement`, `function`, `program`
+- **Typical impact:** Local
+- **Sources:** None recorded.

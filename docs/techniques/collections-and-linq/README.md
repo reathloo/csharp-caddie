@@ -1,22 +1,6 @@
----
-title: Collections, LINQ, and method groups
-status: syntax-reviewed
-categories: [collections-and-linq]
-mechanisms: [library, type-system, algorithm]
-language-min: "3.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [expression, statement, function, program]
-level: intermediate
-applicability: common-constraint
-risk: assumption-sensitive
-obscurity: familiar
-impact: structural
-sources: []
----
-
 # Collections, LINQ, and method groups
+
+> **Level:** Intermediate · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Familiar
 
 LINQ can replace whole loops, but method names, lambdas, imports, deferred execution, and materialization are part of the comparison.
 
@@ -98,3 +82,15 @@ For a spread, `int[]b=[0,..a,9]` creates a new array containing the prefix, all 
 
 For newer operators that remove selectors and grouping pipelines, see [Modern LINQ operators](../advanced-and-obscure/modern-linq-operators.md).
 
+## Entry metadata
+
+- **Entry title:** Collections, LINQ, and method groups
+- **Status:** `syntax-reviewed`
+- **Categories:** `collections-and-linq`
+- **Mechanisms:** `library`, `type-system`, `algorithm`
+- **Minimum C#:** 3.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `expression`, `statement`, `function`, `program`
+- **Typical impact:** Structural
+- **Sources:** None recorded.

@@ -1,22 +1,6 @@
----
-title: Declarations and type inference
-status: syntax-reviewed
-categories: [declarations-and-types]
-mechanisms: [syntax, type-system]
-language-min: "3.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [statement, function, program]
-level: foundational
-applicability: general
-risk: safe
-obscurity: familiar
-impact: local
-sources: []
----
-
 # Declarations and type inference
+
+> **Level:** Foundational · **Applicability:** General · **Risk:** Safe · **Obscurity:** Familiar
 
 Declaration costs depend on how often a type name, initializer, or constructor must appear across the measured scope.
 
@@ -148,3 +132,16 @@ This may replace a temporary when swapping values, but tuple syntax is not autom
 | Baseline | statements | 16 | 16 |
 | Golfed variant | statements | 12 | 12 |
 | Saving | | 4 | 4 |
+
+## Entry metadata
+
+- **Entry title:** Declarations and type inference
+- **Status:** `syntax-reviewed`
+- **Categories:** `declarations-and-types`
+- **Mechanisms:** `syntax`, `type-system`
+- **Minimum C#:** 3.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `statement`, `function`, `program`
+- **Typical impact:** Local
+- **Sources:** None recorded.

@@ -1,22 +1,6 @@
----
-title: Bit masks, shifts, and bit identities
-status: syntax-reviewed
-categories: [bitwise-operations]
-mechanisms: [arithmetic, encoding]
-language-min: "1.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [expression, statement, function]
-level: advanced
-applicability: narrow-special-case
-risk: assumption-sensitive
-obscurity: uncommon
-impact: local
-sources: []
----
-
 # Bit masks, shifts, and bit identities
+
+> **Level:** Advanced · **Applicability:** Narrow Special Case · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 Bit operations are valuable when the problem already has binary structure. They are not automatically shorter or equivalent to arithmetic for signed values.
 
@@ -140,3 +124,15 @@ On .NET 7 and later, primitive types expose many of the same generic-math operat
 
 For small fixed domains, a literal can encode an entire bitset or multi-valued table. See [Packed bitsets and multi-bit lookup literals](../advanced-and-obscure/packed-bitset-lookups.md).
 
+## Entry metadata
+
+- **Entry title:** Bit masks, shifts, and bit identities
+- **Status:** `syntax-reviewed`
+- **Categories:** `bitwise-operations`
+- **Mechanisms:** `arithmetic`, `encoding`
+- **Minimum C#:** 1.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `expression`, `statement`, `function`
+- **Typical impact:** Local
+- **Sources:** None recorded.

@@ -1,22 +1,6 @@
----
-title: Console input and output
-status: syntax-reviewed
-categories: [input-and-output]
-mechanisms: [library, environment]
-language-min: "1.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [statement, function, program]
-level: foundational
-applicability: common-constraint
-risk: assumption-sensitive
-obscurity: familiar
-impact: structural
-sources: []
----
-
 # Console input and output
+
+> **Level:** Foundational · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Familiar
 
 Input/output often dominates a small C# program, so environment rules matter as much as local syntax.
 
@@ -90,3 +74,15 @@ See [Break-even aliasing for repeated long calls](../advanced-and-obscure/break-
 
 Unlike value-returning input or parsing methods, `Console.Write` and `WriteLine` cannot participate in a value-producing assignment expression. They can appear in a `for` iterator because statement expressions may return `void`.
 
+## Entry metadata
+
+- **Entry title:** Console input and output
+- **Status:** `syntax-reviewed`
+- **Categories:** `input-and-output`
+- **Mechanisms:** `library`, `environment`
+- **Minimum C#:** 1.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `statement`, `function`, `program`
+- **Typical impact:** Structural
+- **Sources:** None recorded.

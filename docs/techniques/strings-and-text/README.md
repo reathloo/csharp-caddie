@@ -1,22 +1,6 @@
----
-title: String slicing, construction, and transformation
-status: syntax-reviewed
-categories: [strings-and-text]
-mechanisms: [syntax, library]
-language-min: "8.0"
-runtime-min: null
-reference-language: "14"
-reference-runtime: ".NET 10"
-measurement-scopes: [expression, statement, function]
-level: intermediate
-applicability: general
-risk: assumption-sensitive
-obscurity: familiar
-impact: structural
-sources: []
----
-
 # String slicing, construction, and transformation
+
+> **Level:** Intermediate · **Applicability:** General · **Risk:** Assumption Sensitive · **Obscurity:** Familiar
 
 Advanced continuations: [inverse string lookups](../advanced-and-obscure/inverse-string-lookups.md) and [unsafe pointer walking with terminator sentinels](../advanced-and-obscure/unsafe-pointer-sentinels.md).
 
@@ -128,3 +112,15 @@ can be shorter than `string.Join("",a)`. The applicable overload depends on the 
 
 Compare regular, verbatim, and raw string literals based on the actual content. Raw strings reduce escaping only when the saved backslashes or quotes outweigh their longer delimiters.
 
+## Entry metadata
+
+- **Entry title:** String slicing, construction, and transformation
+- **Status:** `syntax-reviewed`
+- **Categories:** `strings-and-text`
+- **Mechanisms:** `syntax`, `library`
+- **Minimum C#:** 8.0
+- **Minimum runtime:** Not specified
+- **Reference environment:** C# 14 · .NET 10
+- **Measurement scopes:** `expression`, `statement`, `function`
+- **Typical impact:** Structural
+- **Sources:** None recorded.
