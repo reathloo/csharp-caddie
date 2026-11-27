@@ -1,9 +1,42 @@
 # Getting started
 
-This section is a compact learning path for solving C# code-golf challenges. It is grouped into three substantial guides so that related ideas stay together and each page can be used as a reference instead of a short teaser.
+Code golf rewards short source, but the shortest-looking fragment is often not
+the shortest valid submission. This path teaches the decisions that matter
+before individual tricks.
 
-1. [Challenge contracts, correctness, and measurement](concepts-and-measurement.md) explains what is being optimized, how the rules define a valid answer, and how to compare source lengths fairly.
-2. [A systematic solving workflow](solving-workflow.md) turns a challenge into a repeatable search through algorithms, representations, C# semantics, and combinations.
-3. [Reading golfed C#](reading-golfed-csharp.md) gives a method for unpacking dense syntax and reconstructing its actual behavior.
+## Pick a starting point
 
-Once the contract and measurement scope are clear, continue to the [technique index](../techniques/README.md). Use the [pitfalls index](../pitfalls/README.md) to check tempting transformations that can change behavior or fail to save bytes across the complete submission.
+| Your question | Read |
+|---|---|
+| What exactly am I allowed to shorten? | [Contracts, correctness, and measurement](concepts-and-measurement.md) |
+| How do I improve a working solution? | [Systematic solving workflow](solving-workflow.md) |
+| How do I understand dense golfed C#? | [Reading golfed C#](reading-golfed-csharp.md) |
+| Which technique fits my current bottleneck? | [Technique catalog](../techniques/catalog.md) |
+
+## Recommended route
+
+```text
+challenge contract
+      ↓
+correct baseline
+      ↓
+measurement scope
+      ↓
+representation or algorithm change
+      ↓
+local syntax savings
+      ↓
+boundary check and recount
+```
+
+> [!TIP]
+> Keep the challenge guarantees beside the code. Input range, encoding,
+> wrapper, imports, and accepted output are optimization resources.
+
+## After the foundation
+
+- Browse [techniques by mechanism](../techniques/README.md).
+- Jump to [advanced and obscure techniques](../techniques/advanced-and-obscure/README.md).
+- Study [complete combinations](../combinations/README.md).
+- Check [common false optimizations](../pitfalls/common-false-optimizations.md)
+  before accepting a clever rewrite.

@@ -1,6 +1,24 @@
 # Challenge contracts, correctness, and measurement
 
-Code golf is a constrained optimization problem. A submission must satisfy a challenge's observable contract and rules while minimizing a specified source measure. The language, compiler, runtime, libraries, wrapper, input guarantees, output format, and scoring method all affect which solutions are valid and how short they are.
+Code golf is constrained optimization. A submission must satisfy the observable
+contract while minimizing the score chosen by the challenge.
+
+Language, compiler, runtime, wrapper, input guarantees, output format, and score
+all change which programs are valid.
+
+## At a glance
+
+| Decide | Record |
+|---|---|
+| Contract | allowed inputs and observable output |
+| Environment | C#, .NET, imports, wrapper, and project settings |
+| Scope | expression, statement, function, or program |
+| Score | exact characters and UTF-8 bytes |
+| Equivalence | assumptions and smallest counterexample |
+
+> [!WARNING]
+> A locally shorter expression is not a win until both variants use the same
+> scope and satisfy the same declared contract.
 
 ## Model the challenge before shortening it
 
