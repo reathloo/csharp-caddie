@@ -36,6 +36,20 @@ The string removes element separators, repeated quotes, and array construction s
 
 When values are strings rather than characters, a delimiter plus `Split` can beat an array initializer only after the repeated array syntax exceeds the call and delimiter costs.
 
+## Related techniques
+
+- [Data packing and lookups](../techniques/data-packing-and-lookups/README.md)
+- [Characters and Unicode](../techniques/characters-and-unicode/README.md)
+- [Inverse string lookups](../techniques/advanced-and-obscure/inverse-string-lookups.md)
+
+## Measurement summary
+
+| Form | Scope | Characters | UTF-8 bytes |
+|---|---|---:|---:|
+| Baseline | expression | 29 | 29 |
+| Golfed variant | expression | 10 | 10 |
+| Saving | expression | 19 | 19 |
+
 ## Entry metadata
 
 - **Entry title:** Replace an array-shaped table with a string lookup
@@ -47,4 +61,6 @@ When values are strings rather than characters, a delimiter plus `Split` can bea
 - **Reference environment:** C# 14 · .NET 10
 - **Measurement scopes:** `expression`, `function`
 - **Typical impact:** Data Dependent
-- **Sources:** None recorded.
+- **Sources:**
+  - <https://learn.microsoft.com/dotnet/csharp/fundamentals/strings/>
+  - <https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/arrays>
