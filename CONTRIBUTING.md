@@ -25,6 +25,13 @@ Label each compared code block locally as **Baseline** or **Golfed variant** so 
 
 Directly below the H1 heading, use the compact summary line from the template. It contains only level, applicability, risk, and obscurity and should remain on one Markdown line so GitHub renders it horizontally when space permits.
 
+Algorithmic transformation patterns use
+[`templates/algorithmic-pattern-template.md`](templates/algorithmic-pattern-template.md).
+Complete challenge walkthroughs use
+[`templates/solution-autopsy-template.md`](templates/solution-autopsy-template.md).
+Do not turn a local syntax replacement into an autopsy or present a research
+hypothesis as an established transformation.
+
 ## Evidence and status
 
 Do not overstate validation:
