@@ -10,6 +10,9 @@ before individual tricks.
 |---|---|
 | What exactly am I allowed to shorten? | [Contracts, correctness, and measurement](concepts-and-measurement.md) |
 | How do I improve a working solution? | [Systematic solving workflow](solving-workflow.md) |
+| Which structural idea fits this problem? | [Problem-solving map](../problem-solving/README.md) |
+| How do I train beyond memorized tricks? | [Expert practice](expert-practice.md) |
+| How do I import ideas from other languages? | [Cross-language transfer](cross-language-transfer.md) |
 | How do I understand dense golfed C#? | [Reading golfed C#](reading-golfed-csharp.md) |
 | Which technique fits my current bottleneck? | [Technique catalog](../techniques/catalog.md) |
 
@@ -36,6 +39,9 @@ boundary check and recount
 ## After the foundation
 
 - Browse [techniques by mechanism](../techniques/README.md).
+- Route difficult problems by their [observable signatures](../problem-solving/problem-signatures.md).
+- Use the [expert practice protocol](expert-practice.md) to build search skill.
+- Translate mechanisms with the [cross-language guide](cross-language-transfer.md).
 - Jump to [advanced and obscure techniques](../techniques/advanced-and-obscure/README.md).
 - Study [complete combinations](../combinations/README.md).
 - Check [common false optimizations](../pitfalls/common-false-optimizations.md)
