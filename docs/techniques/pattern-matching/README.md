@@ -68,7 +68,7 @@ int F(char c){var n=c-48;return n*n;}
 int F(char c)=>c-48 is{}n?n*n:0;
 ```
 
-The empty property pattern always matches the non-nullable integer result and binds it to `n`; the fallback is unreachable. This is a syntax experiment, not an automatic saving. It hides an always-matching condition and must be measured in the exact surrounding function context.
+The empty property pattern always matches the non-nullable integer result and binds it to `n`; the fallback is unreachable. It hides an always-matching condition and must be measured in the exact surrounding function context. See [pattern captures as temporaries](../advanced-and-obscure/pattern-captures-as-temporaries.md) for compiled comparisons, null behavior, scope, and the rejected `void` variant.
 
 ## Switch expressions
 
@@ -94,8 +94,10 @@ This can replace value-producing `switch` statements or nested conditionals. Exh
 - A bound pattern variable can hide an always-true branch rather than save source.
 
 See [operators and conditionals](../operators-and-booleans/README.md),
-[compiler inference](../compiler-and-language-rules/README.md), and
-[common false optimizations](../../pitfalls/common-false-optimizations.md).
+[compiler inference](../compiler-and-language-rules/README.md),
+[pattern captures as temporaries](../advanced-and-obscure/pattern-captures-as-temporaries.md),
+[tuple sequencing with a pattern capture](../advanced-and-obscure/tuple-expression-sequencing.md#combine-sequencing-with-a-pattern-temporary),
+and [common false optimizations](../../pitfalls/common-false-optimizations.md).
 
 ## Measurement summary
 

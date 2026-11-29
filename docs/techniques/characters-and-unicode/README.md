@@ -2,7 +2,7 @@
 
 > **Level:** Intermediate · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
-Advanced continuation: [ASCII low-bit projections as parsers and case folders](../advanced-and-obscure/ascii-low-bit-projections.md).
+Advanced continuations: [ASCII low-bit projections as parsers and case folders](../advanced-and-obscure/ascii-low-bit-projections.md) and [Unicode character packing](../advanced-and-obscure/unicode-character-packing.md).
 
 C# `char` values are 16-bit UTF-16 code units and implicitly convert to several numeric types.
 
@@ -93,6 +93,7 @@ A scalar value outside the Basic Multilingual Plane occupies two `char` position
 - Non-ASCII identifiers or literals may be fewer characters but more bytes.
 
 See [ASCII low-bit projections](../advanced-and-obscure/ascii-low-bit-projections.md),
+[Unicode character packing](../advanced-and-obscure/unicode-character-packing.md),
 [strings and text](../strings-and-text/README.md), and the
 [ASCII digit-fold combination](../../combinations/ascii-digit-fold.md).
 
