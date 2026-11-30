@@ -1,0 +1,74 @@
+{
+  "formatVersion": 1,
+  "cases": [
+    {
+      "id": "conservation-law-counting",
+      "entry": "docs/problem-solving/patterns/conservation-law-counting.md",
+      "scope": "function",
+      "profile": {
+        "targetFramework": "net10.0",
+        "languageVersion": "14.0",
+        "implicitUsings": true
+      },
+      "baseline": {
+        "source": "int f(int a,int b,int c=0)=>a+b>0?(a%10+b%10+c>9?1:0)+f(a/10,b/10,(a%10+b%10+c)/10):0;",
+        "characters": 86,
+        "utf8Bytes": 86
+      },
+      "golfed": {
+        "source": "int s(int n)=>n>0?n%10+s(n/10):0;int f(int a,int b)=>(s(a)+s(b)-s(a+b))/9;",
+        "characters": 74,
+        "utf8Bytes": 74
+      },
+      "verification": {
+        "program": "{{SOURCE}}for(int a=0;a<100;a++)for(int b=0;b<100;b++)Console.Write(f(a,b));"
+      }
+    },
+    {
+      "id": "algebraic-state-encodings",
+      "entry": "docs/techniques/advanced-and-obscure/algebraic-state-encodings.md",
+      "scope": "function",
+      "profile": {
+        "targetFramework": "net10.0",
+        "languageVersion": "14.0",
+        "implicitUsings": true
+      },
+      "baseline": {
+        "source": "string f(string a){int n=4;foreach(var c in a)n=\"03211274254334164765563061077052\"[4*n+\"1ijk\".IndexOf(c)]-48;return(n<4?\"-\":\"\")+\"1kji\"[n&3];}",
+        "characters": 141,
+        "utf8Bytes": 141
+      },
+      "golfed": {
+        "source": "string f(string a){int n=4;foreach(var c in a)n=n-c%25*(n%2*2+1)&7;return(n<4?\"-\":\"\")+\"1kji\"[n&3];}",
+        "characters": 99,
+        "utf8Bytes": 99
+      },
+      "verification": {
+        "program": "{{SOURCE}}for(int n=0;n<65536;n++){var s=\"\";for(int x=n;x>0;x/=4)s+=\"1ijk\"[x&3];Console.Write(f(s));}"
+      }
+    },
+    {
+      "id": "big-integer-digit-vectorization",
+      "entry": "docs/techniques/advanced-and-obscure/big-integer-digit-vectorization.md",
+      "scope": "function",
+      "profile": {
+        "targetFramework": "net10.0",
+        "languageVersion": "14.0",
+        "implicitUsings": true
+      },
+      "baseline": {
+        "source": "int f(string s){var d=new int[31];d[0]=1;foreach(var c in s)if(c<')')for(int i=29;i>=0;i--)d[i+1]+=d[i];else for(int i=0;i<30;i++)d[i]+=d[i+1];return d[0]-1;}",
+        "characters": 158,
+        "utf8Bytes": 158
+      },
+      "golfed": {
+        "source": "int f(string s){System.Numerics.BigInteger d=1,B=1L<<31;foreach(var c in s)d+=c<')'?d*B:d/B;return(int)(d%B)-1;}",
+        "characters": 112,
+        "utf8Bytes": 112
+      },
+      "verification": {
+        "program": "{{SOURCE}}for(int n=0;n<65536;n++){var s=\"\";for(int i=0;i<16;i++)s+=\"()\"[n>>i&1];Console.Write(f(s)+\",\");}"
+      }
+    }
+  ]
+}
