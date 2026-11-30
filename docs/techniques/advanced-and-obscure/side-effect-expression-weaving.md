@@ -99,6 +99,12 @@ Document the timeline explicitly. Two expressions with the same final values can
 - [Compound-assignment conversions](compound-assignment-conversions.md)
 - [Flatten-grid combination](../../combinations/flatten-grid-while-writing.md)
 
+## Provenance
+
+The public Leibniz-golf solution was a discovery source for dense loop-state
+placement. The isolated C# comparisons, measurements, constraints, and
+explanations on this page were independently reconstructed for this reference.
+
 ## Verification
 
 Post-decrement termination, forced Boolean evaluation, and zero-valued side-effect embedding were compiled and executed with .NET SDK 10.0.400 and C# 14.

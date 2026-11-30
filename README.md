@@ -2,6 +2,12 @@
 
 **The open encyclopedia of C# code-golf techniques.**
 
+> [!WARNING]
+> **Project status: pre-1.0 research preview.** The structure and advanced
+> corpus are usable, but not every documented technique has reproducible
+> behavioral verification yet. Evidence labels describe the current confidence
+> of each entry.
+
 C# Caddie explains how short C# programs are built: which language rule makes
 a transformation work, what it saves, and where it stops being correct.
 
