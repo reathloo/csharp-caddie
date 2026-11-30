@@ -1,9 +1,27 @@
 # Arithmetic identities and range-dependent comparisons
 
+[C# Caddie](../../../README.md) · [Technique map](../README.md) · [Catalog](../catalog.md)
+
 > **Level:** Intermediate · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 Advanced continuation: [floating sentinels, masked shifts, and overflow state machines](../advanced-and-obscure/numeric-domain-abuse.md).
 
+
+<details>
+<summary>On this page</summary>
+
+- [Integer-boundary rewrites](#integer-boundary-rewrites)
+- [Complement as negation minus one](#complement-as-negation-minus-one)
+- [Division and rounding](#division-and-rounding)
+- [Scientific notation and literal types](#scientific-notation-and-literal-types)
+- [Literal representations](#literal-representations)
+- [Library mathematics](#library-mathematics)
+- [Remainder-based range identities](#remainder-based-range-identities)
+- [Boundaries and related techniques](#boundaries-and-related-techniques)
+- [Measurement summary](#measurement-summary)
+- [Entry metadata](#entry-metadata)
+
+</details>
 ## Integer-boundary rewrites
 
 Adjacent integer bounds can remove one character:

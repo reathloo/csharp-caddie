@@ -1,11 +1,27 @@
 # Strings as lookup tables and packed data
 
+[C# Caddie](../../../README.md) · [Technique map](../README.md) · [Catalog](../catalog.md)
+
 > **Level:** Advanced · **Applicability:** Narrow Special Case · **Risk:** Assumption Sensitive · **Obscurity:** Obscure
 
 Advanced continuations: [packed bitsets and multi-bit lookup literals](../advanced-and-obscure/packed-bitset-lookups.md), [inverse string lookups](../advanced-and-obscure/inverse-string-lookups.md), [Unicode character packing](../advanced-and-obscure/unicode-character-packing.md), and [search-synthesized finite-domain hashes](../advanced-and-obscure/search-synthesized-hash-lookups.md).
 
 String literals remove array punctuation and can carry integer data through their UTF-16 code units.
 
+
+<details>
+<summary>On this page</summary>
+
+- [Direct lookup](#direct-lookup)
+- [Delimited string tables](#delimited-string-tables)
+- [Nibble and byte packing](#nibble-and-byte-packing)
+- [Difference and formula encoding](#difference-and-formula-encoding)
+- [UTF-8 literals](#utf-8-literals)
+- [Boundaries and related techniques](#boundaries-and-related-techniques)
+- [Measurement summary](#measurement-summary)
+- [Entry metadata](#entry-metadata)
+
+</details>
 ## Direct lookup
 
 ### Baseline

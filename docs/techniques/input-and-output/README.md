@@ -1,9 +1,25 @@
 # Console input and output
 
+[C# Caddie](../../../README.md) · [Technique map](../README.md) · [Catalog](../catalog.md)
+
 > **Level:** Foundational · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Familiar
 
 Input/output often dominates a small C# program, so environment rules matter as much as local syntax.
 
+
+<details>
+<summary>On this page</summary>
+
+- [One ASCII digit](#one-ascii-digit)
+- [One line as an integer](#one-line-as-an-integer)
+- [Read all whitespace-separated tokens](#read-all-whitespace-separated-tokens)
+- [Alias repeated calls only after break-even](#alias-repeated-calls-only-after-break-even)
+- [`Write` returns `void`](#write-returns-void)
+- [Boundaries and related techniques](#boundaries-and-related-techniques)
+- [Measurement summary](#measurement-summary)
+- [Entry metadata](#entry-metadata)
+
+</details>
 ## One ASCII digit
 
 ### Baseline

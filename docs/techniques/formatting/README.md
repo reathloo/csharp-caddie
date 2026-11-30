@@ -1,9 +1,24 @@
 # Output formatting as a shortening tool
 
+[C# Caddie](../../../README.md) · [Technique map](../README.md) · [Catalog](../catalog.md)
+
 > **Level:** Intermediate · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 .NET formatting can replace manual padding, base conversion, and sign-dependent branches.
 
+
+<details>
+<summary>On this page</summary>
+
+- [Standard numeric formats](#standard-numeric-formats)
+- [Custom positive, negative, and zero sections](#custom-positive-negative-and-zero-sections)
+- [Join existing sequences](#join-existing-sequences)
+- [Culture is observable](#culture-is-observable)
+- [Boundaries and related techniques](#boundaries-and-related-techniques)
+- [Measurement summary](#measurement-summary)
+- [Entry metadata](#entry-metadata)
+
+</details>
 ## Standard numeric formats
 
 For a non-negative integer `x` with at most five digits, compare a manual zero prefix with the standard numeric format.

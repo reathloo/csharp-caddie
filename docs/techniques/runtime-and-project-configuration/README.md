@@ -1,9 +1,25 @@
 # Runtime and project configuration
 
+[C# Caddie](../../../README.md) · [Technique map](../README.md) · [Catalog](../catalog.md)
+
 > **Level:** Advanced · **Applicability:** Narrow Special Case · **Risk:** Implementation Dependent · **Obscurity:** Uncommon
 
 Project configuration can remove source from one file by moving it elsewhere. That is valid only when the competition explicitly provides or excludes the configuration.
 
+
+<details>
+<summary>On this page</summary>
+
+- [Top-level statements](#top-level-statements)
+- [Implicit and global usings](#implicit-and-global-usings)
+- [Static imports and aliases](#static-imports-and-aliases)
+- [Interactive environments and wrappers](#interactive-environments-and-wrappers)
+- [Unsafe and low-level features](#unsafe-and-low-level-features)
+- [Boundaries and related techniques](#boundaries-and-related-techniques)
+- [Measurement summary](#measurement-summary)
+- [Entry metadata](#entry-metadata)
+
+</details>
 ## Top-level statements
 
 ### Baseline
