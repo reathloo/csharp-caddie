@@ -1,5 +1,7 @@
 # Getting started
 
+[C# Caddie](../../README.md) · [Reference desk](../reference/README.md)
+
 Code golf rewards short source, but the shortest-looking fragment is often not
 the shortest valid submission. This path teaches the decisions that matter
 before individual tricks.

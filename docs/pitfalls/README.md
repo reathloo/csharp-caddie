@@ -1,5 +1,7 @@
 # Pitfalls and failed ideas
 
+[C# Caddie](../../README.md) · [Reference desk](../reference/README.md)
+
 Invalid shortcuts are reusable knowledge. This section records why an attractive
 rewrite fails, becomes longer at complete scope, or works only under a narrower
 domain than it first appears.

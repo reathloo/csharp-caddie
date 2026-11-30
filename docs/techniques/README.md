@@ -1,5 +1,7 @@
 # Technique map
 
+[C# Caddie](../../README.md) · [Reference desk](../reference/README.md)
+
 Use this page when you know which part of the solution is expensive. Use the
 [catalog](catalog.md) when you want to filter by level, status, or mechanism.
 

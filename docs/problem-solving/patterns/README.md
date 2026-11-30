@@ -1,5 +1,7 @@
 # Algorithmic patterns
 
+[C# Caddie](../../../README.md) · [Problem-solving map](../README.md)
+
 Patterns are reusable structural moves. They remove data, state, passes, or
 branches before local C# syntax is optimized.
 
