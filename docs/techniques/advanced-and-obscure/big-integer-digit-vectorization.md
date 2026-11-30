@@ -110,6 +110,9 @@ bound, array baseline, and test harness were constructed independently.
 Both functions were compiled with .NET SDK 10.0.400 and C# 14. They were
 compared exhaustively on all 131,071 parenthesis strings of lengths zero
 through sixteen, then on 10,000 deterministic random strings of length 30.
+The exact measured snippets are also registered in the central
+[verification registry](../../../verification/cases.json) for repeatable
+compilation, measurement, and differential execution.
 
 ## Measurement summary
 
