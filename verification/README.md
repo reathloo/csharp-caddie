@@ -1,8 +1,24 @@
 # Reproducing technique evidence
 
+[C# Caddie](../README.md)
+
 The verification registry keeps measured snippets and their behavioral harnesses
 in one file. The CLI hides temporary project creation, compilation, execution,
 output comparison, and cleanup behind two commands.
+
+## Before running
+
+Use the .NET 10 SDK and run the commands from the repository root. The
+registered snippets target C# 14; their individual compilation settings live
+beside the examples in the registry.
+
+The registry contains executable C# code. Review changes from unfamiliar
+contributors before running them; see the [security policy](../SECURITY.md).
+
+| Goal | Command |
+|---|---|
+| reproduce all registered comparisons | `dotnet run --project tools/Caddie.Verify -- verify` |
+| measure one source file | `dotnet run --project tools/Caddie.Verify -- measure path/to/source.cs` |
 
 ## Measure an exact source file
 
@@ -35,3 +51,11 @@ the measured snippet is inserted into its unmeasured verification harness.
 
 Passing differential tests establish equivalence on the registered harness, not
 global optimality or correctness outside the documented equivalence domain.
+
+## Interpret the evidence
+
+A passing registry entry confirms the declared source counts and equal observed
+behavior for its harness. The documentation's broader mathematical constraints,
+source attribution, and any earlier experiments still require separate review.
+See the [status model](../docs/reference/status-model.md) before changing an
+entry's evidence label.
