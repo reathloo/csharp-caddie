@@ -16,6 +16,10 @@ leaderboard counts Unicode code points. A supplementary character therefore
 counts as one character but four UTF-8 bytes. At runtime, .NET stores that same
 scalar as two UTF-16 `char` values.
 
+For ordinary C# golf, character and byte counts are usually equal because most
+source is ASCII. ASCII occupies exactly one UTF-8 byte per code point. Packing
+is one of the important cases where that convenient equality stops holding.
+
 | Layer | Unit relevant to packing |
 |---|---|
 | character score | Unicode scalar values in the submitted source |
@@ -24,6 +28,61 @@ scalar as two UTF-16 `char` values.
 
 Never use `string.Length`, `char` iteration, or visual width as a substitute
 for either source score.
+
+The same single visible source symbol can therefore have very different costs:
+
+| Source symbol | Code point | Character score | UTF-8 bytes | C# `string.Length` |
+|---|---:|---:|---:|---:|
+| `A` | `U+0041` | 1 | 1 | 1 |
+| `é` | `U+00E9` | 1 | 2 | 1 |
+| `漢` | `U+6F22` | 1 | 3 | 1 |
+| `😀` | `U+1F600` | 1 | 4 | 2 |
+
+This is why a string full of CJK-looking carriers can be excellent for a chars
+submission and poor for a bytes submission. The chars scorer sees one code
+point per carrier. UTF-8 still pays three bytes for each BMP carrier, and .NET
+sees one UTF-16 code unit. A supplementary carrier pays four UTF-8 bytes and
+becomes two `char` values at runtime.
+
+### Literal-only example
+
+Packing pairs of ASCII bytes changes the payload as follows:
+
+| Payload | Character score | UTF-8 bytes | Runtime `Length` |
+|---|---:|---:|---:|
+| `ABCDEF` | 6 | 6 | 6 |
+| `䉁䑃䙅` | 3 | 9 | 3 |
+
+The packed payload halves the character count but increases the UTF-8 byte
+count by 50 percent. Including the two quotation marks gives the same result in
+source terms: `"ABCDEF"` costs 8 chars / 8 bytes, while `"䉁䑃䙅"` costs 5 chars /
+11 bytes. This comparison deliberately excludes the decoder; a complete
+submission wins later than its literal does.
+
+The carrier must appear as the raw scalar. Writing the first carrier as the
+escape `\u4241` costs six ASCII characters and six bytes instead of one
+character and three bytes, so it destroys the character-count advantage.
+
+### Three values in one supplementary scalar
+
+A supplementary scalar can carry enough information for three values from a
+restricted alphabet. At the literal level, three ASCII payload characters can
+become one source code point:
+
+```text
+ABC  →  one packed supplementary scalar
+```
+
+That is a 3-to-1 character reduction, but the UTF-8 payload changes from three
+bytes to four. At runtime, the packed scalar is a surrogate pair, so ordinary
+`foreach(char c in s)` observes two values rather than one. A scalar-aware
+decoder such as `EnumerateRunes()` is required, and its source cost is why this
+stronger packing needs a longer payload before it wins.
+
+> [!IMPORTANT]
+> Always measure three stages separately: the unpacked payload, the packed
+> payload, and the complete source including its decoder. Only the last stage
+> determines whether the submission is actually shorter.
 
 ## Pack two bytes into one UTF-16 code unit
 
