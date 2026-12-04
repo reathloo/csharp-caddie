@@ -164,3 +164,26 @@ Before treating a result as final, make sure another reader can recover:
 5. the boundary where the transformation stops being valid.
 
 That record turns a one-off trick into a reusable technique rather than an unexplained string of tokens.
+
+### Keep evidence classes separate
+
+During a deep solution search, label important claims by how they are known.
+This prevents a leaderboard observation or plausible derivation from being
+reported as a reproduced result.
+
+| Marker | Evidence class | Appropriate claim |
+|---|---|---|
+| **M** | measured locally | exact source count, compiler result, test output, or local timing |
+| **S** | backed by an identified source | platform rule, generator guarantee, runtime configuration, or API semantics |
+| **R** | reported but not reproduced | leaderboard score, another golfer's result, or an external experiment |
+| **D** | derived from stated premises | invariant, proof step, bound, or constructed counterexample |
+
+Record the source version and line or section for **S**, the environment and
+method for **M**, and the missing reproduction explicitly for **R**. A derived
+claim becomes stronger only when its premises are sourced and its conclusion
+has been checked against boundary cases. The markers are working notation; a
+finished entry may express the same distinctions in prose.
+
+The [Topological Sort autopsy](../combinations/topological-sort-peeling-autopsy.md)
+uses all four classes while keeping the reproduced 141-byte program separate
+from an uninspected 135-byte leaderboard result.
