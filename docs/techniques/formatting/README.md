@@ -13,6 +13,7 @@
 - [Standard numeric formats](#standard-numeric-formats)
 - [Custom positive, negative, and zero sections](#custom-positive-negative-and-zero-sections)
 - [Treat formatting as a library sublanguage](#treat-formatting-as-a-library-sublanguage)
+- [Split encoded decimal positions with literals](#split-encoded-decimal-positions-with-literals)
 - [Search the complete call shape](#search-the-complete-call-shape)
 - [Join existing sequences](#join-existing-sequences)
 - [Culture is observable](#culture-is-observable)
@@ -97,6 +98,28 @@ markers are not interchangeable decoration. They change rounding, optional
 digits, scaling, or output. The required proof therefore includes the complete
 numeric domain, not only representative positive values.
 
+## Split encoded decimal positions with literals
+
+If one non-negative integer already stores two one-digit output fields as `10*a+b`, a custom numeric format can insert the separator and supply a mandatory leading zero.
+
+### Baseline
+
+```csharp
+string f(int x)=>x/10+" "+x%10;
+```
+
+### Golfed variant
+
+```csharp
+string f(int x)=>$"{x:0 0}";
+```
+
+For `0<=x<100`, the two `0` placeholders require two decimal positions and the space is emitted literally. Thus `5` becomes `"0 5"` and `42` becomes `"4 2"`. This is useful only when the numeric representation already matches the desired fields; the format does not perform arbitrary tuple unpacking.
+
+The domain bound matters. Additional leading digits are not rejected: `105` formats as `"10 5"`. Signs, rounding, non-integral values, and culture-sensitive symbols also require separate analysis.
+
+The [Nim autopsy](../../combinations/nim-telescoping-autopsy.md) uses this format after arranging candidate scores so that `Max()` returns `10*pile+amount`.
+
 ## Search the complete call shape
 
 Compare at least these carriers when the same rendering is expressible:
@@ -171,6 +194,7 @@ and [streamed-output combinations](../../combinations/reverse-digits-while-writi
 | Pad a non-negative integer to five digits | expression | 39 | 9 | 30 |
 | Positive, negative, and zero text | expression | 36 | 35 | 1 |
 | Join a string array with spaces | function | 90 | 40 | 50 |
+| Split two encoded decimal positions | function | 31 | 28 | 3 |
 
 ## Entry metadata
 
