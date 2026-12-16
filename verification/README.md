@@ -48,9 +48,10 @@ For every entry in [`cases.json`](cases.json), the verifier:
 5. compares exit code, standard output, and standard error exactly;
 6. removes the temporary projects.
 
-The registry covers function-level techniques and complete-program solution
-studies. Add another object to `cases.json` instead of creating a new test
-project. The `{{SOURCE}}` marker identifies where the measured snippet is
+The registry covers independently constructed technique and combination
+examples, including complete programs that are not challenge submissions. Add
+another object to `cases.json` instead of creating a new test project. The
+`{{SOURCE}}` marker identifies where the measured snippet is
 inserted into its unmeasured verification harness. A program case may also set
 an `arguments` array; every string becomes one command-line argument passed
 unchanged to both compiled variants.

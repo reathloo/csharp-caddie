@@ -9,9 +9,6 @@ This report records exact registered source metrics. A row is behavioral evidenc
 | [conservation-law-counting](../docs/problem-solving/patterns/conservation-law-counting.md) | function | 14.0 / net10.0 | 86 B / 86 ch | 74 B / 74 ch | 12 B / 12 ch | embedded |
 | [algebraic-state-encodings](../docs/techniques/advanced-and-obscure/algebraic-state-encodings.md) | function | 14.0 / net10.0 | 141 B / 141 ch | 99 B / 99 ch | 42 B / 42 ch | embedded |
 | [big-integer-digit-vectorization](../docs/techniques/advanced-and-obscure/big-integer-digit-vectorization.md) | function | 14.0 / net10.0 | 158 B / 158 ch | 112 B / 112 ch | 46 B / 46 ch | embedded |
-| [look-and-say-regex-autopsy](../docs/combinations/look-and-say-regex-autopsy.md) | program | 14.0 / net10.0 | 153 B / 153 ch | 134 B / 134 ch | 19 B / 19 ch | embedded |
-| [topological-sort-peeling-autopsy](../docs/combinations/topological-sort-peeling-autopsy.md) | program | 14.0 / net10.0 | 386 B / 386 ch | 141 B / 141 ch | 245 B / 245 ch | 4 arguments |
 | [linq-terminal-loop-shell](../docs/techniques/advanced-and-obscure/linq-terminal-operators-as-loop-shells.md) | program | 14.0 / net10.0 | 80 B / 80 ch | 73 B / 73 ch | 7 B / 7 ch | 3 arguments |
 | [telescoping-state-differences](../docs/techniques/advanced-and-obscure/telescoping-state-differences.md) | function | 14.0 / net10.0 | 79 B / 79 ch | 40 B / 40 ch | 39 B / 39 ch | embedded |
 | [compound-assignment-char-chain](../docs/techniques/advanced-and-obscure/compound-assignment-conversions.md) | function | 14.0 / net10.0 | 38 B / 38 ch | 33 B / 33 ch | 5 B / 5 ch | embedded |
-| [nim-telescoping-autopsy](../docs/combinations/nim-telescoping-autopsy.md) | program | 14.0 / net10.0 | 187 B / 187 ch | 100 B / 100 ch | 87 B / 87 ch | 13 arguments |
