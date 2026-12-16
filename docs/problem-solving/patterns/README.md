@@ -32,4 +32,4 @@ assumption.
 
 Return to the [problem-solving map](../README.md), browse
 [problem signatures](../problem-signatures.md), or study measured
-[combinations and solution studies](../../combinations/README.md).
+[combination studies](../../combinations/README.md).

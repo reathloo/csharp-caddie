@@ -66,7 +66,7 @@ then open only the entries needed for the current dominant cost.
 | inspect unusual structure-removing mechanisms | [Exceptional leverage](docs/techniques/exceptional-leverage.md) |
 | shorten a known part of the C# program | [Technique map](docs/techniques/README.md) |
 | filter by mechanism, level, or status | [Technique catalog](docs/techniques/catalog.md) |
-| combine interacting techniques | [Solution studies](docs/combinations/README.md) |
+| combine interacting techniques | [Combination studies](docs/combinations/README.md) |
 | avoid recurring false wins | [Pitfalls](docs/pitfalls/README.md) |
 | understand the active code.golf environment | [Platform profile](docs/reference/code-golf-platform-profile.md) |
 | measure or reproduce registered evidence | [Verification guide](verification/README.md) |
@@ -197,6 +197,10 @@ golfer can verify and adapt the solution.
 - Use `draft`, `syntax-reviewed`, `compiled`, `tested`, or `verified` according
   to the [status model](docs/reference/status-model.md).
 - Preserve provenance while explaining ideas independently.
+- Do not commit complete challenge submissions or reconstructable challenge
+  payloads. Keep private candidate ledgers outside the repository and publish
+  only approved aggregate evidence, abstract mechanisms, and independently
+  constructed minimal examples.
 - Add a new page only when the material has a distinct reusable mechanism;
   otherwise extend the closest existing entry.
 - Run relevant link, formatting, build, measurement, and differential checks.

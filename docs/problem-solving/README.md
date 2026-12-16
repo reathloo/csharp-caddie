@@ -43,7 +43,7 @@ that direction stalls.
 Current reusable language-level patterns remain in
 [Algorithmic transformations](../techniques/algorithmic-transformations/README.md).
 Measured interactions are collected under
-[Combinations and solution studies](../combinations/README.md).
+[Combination studies](../combinations/README.md).
 
 ## Keep structural and local savings separate
 

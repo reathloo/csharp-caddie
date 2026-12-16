@@ -63,7 +63,7 @@ you need it.
 | shorten an algorithmically difficult solution | [Problem-solving map](docs/problem-solving/README.md) |
 | find the most unusual structure-removing techniques | [Exceptional leverage](docs/techniques/exceptional-leverage.md) |
 | look up a specific C# shortening mechanism | [Technique map](docs/techniques/README.md) |
-| study several techniques working together | [Combinations and solution studies](docs/combinations/README.md) |
+| study several techniques working together | [Combination studies](docs/combinations/README.md) |
 
 <details>
 <summary><strong>More focused routes</strong></summary>
@@ -133,7 +133,7 @@ A page may support older versions. Its minimum requirements appear in the final
 ## Current state
 
 The repository contains foundational guides, compiler-checked advanced entries,
-multi-technique solution studies, and an active research queue. A compact
+multi-technique combination studies, and an active research queue. A compact
 [verification module](verification/README.md) now reproduces the first measured
 Baseline/Golfed comparisons; the next evidence layer expands that registry and
 adds generated reports and broader coverage. The existing CI runs the

@@ -27,10 +27,11 @@ Directly below the H1 heading, use the compact summary line from the template. I
 
 Algorithmic transformation patterns use
 [`templates/algorithmic-pattern-template.md`](templates/algorithmic-pattern-template.md).
-Complete challenge walkthroughs use
-[`templates/solution-autopsy-template.md`](templates/solution-autopsy-template.md).
-Do not turn a local syntax replacement into an autopsy or present a research
-hypothesis as an established transformation.
+Do not publish complete challenge submissions or enough challenge-specific
+constants, payloads, and intermediate steps to reconstruct one. Extract the
+reusable mechanism and demonstrate it with an independently constructed minimal
+example instead. Do not present a research hypothesis as an established
+transformation.
 
 ## Evidence and status
 
@@ -54,6 +55,8 @@ By contributing original content, you agree to provide it under the repositoryâ€
 - Do not copy prose or distinctive solutions from another source.
 - Explain techniques in your own words and use an independently constructed minimal example.
 - Link the source that inspired or documented a non-obvious technique.
+- For private or current leaderboard material, publish only contributor-approved
+  aggregate evidence and non-reconstructable mechanism descriptions.
 - Follow the sourceâ€™s attribution and share-alike requirements where applicable.
 - Never add private contact details or unapproved correspondence.
 
@@ -67,4 +70,5 @@ By contributing original content, you agree to provide it under the repositoryâ€
 - [ ] Related techniques and useful combinations are linked where possible.
 - [ ] Sources and provenance are recorded.
 - [ ] The claimed status matches the evidence.
+- [ ] No complete challenge submission or reconstructable challenge payload is included.
 

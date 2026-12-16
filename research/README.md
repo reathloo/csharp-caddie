@@ -50,7 +50,7 @@ Research is promoted according to the kind of evidence it produces:
 ```text
 candidate → verified mechanism → technique entry
           → reusable structural change → algorithmic pattern
-          → complete transformation chain → solution autopsy
+          → contributor-approved evidence → redacted mechanism study
 ```
 
 The public [problem-solving map](../docs/problem-solving/README.md) contains

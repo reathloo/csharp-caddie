@@ -23,7 +23,7 @@ repository.
 |---:|---|---|
 | 1 | coherent encyclopedia foundation | `completed` |
 | 2 | reproducible compilation, testing, and measurement | `active` |
-| 3 | representative corpus of complete solution autopsies | `planned` |
+| 3 | representative corpus of redacted mechanism studies | `planned` |
 | 4 | visible interactions between techniques | `planned` |
 | 5 | search and synthesis tools that discover candidates | `research` |
 | 6 | safe expert contributions and review | `planned` |
@@ -36,7 +36,7 @@ Work should follow this order when priorities compete:
 
 1. preserve correctness and an explicit challenge contract;
 2. improve reproducibility of existing claims;
-3. document complete structural transformations;
+3. document structural transformations without publishing challenge submissions;
 4. automate repeated search and measurement work;
 5. expand the number of techniques only when they add a distinct mechanism.
 
@@ -50,7 +50,7 @@ important measurements remain unreproducible.
 ### Outcome
 
 A navigable C#-specific reference that separates established techniques,
-algorithmic patterns, complete solution studies, pitfalls, and research
+algorithmic patterns, combination studies, pitfalls, and research
 candidates.
 
 ### Delivered
@@ -108,33 +108,34 @@ stays open until prose claims and status transitions are checked more deeply.
   affected entry;
 - a contributor can reproduce the checks from a clean checkout.
 
-## Phase 3 — Real challenge corpus
+## Phase 3 — Redacted mechanism corpus
 
 **Status:** `planned`
 
 ### Outcome
 
-The repository demonstrates how competitive solutions emerge through chains of
-algorithm, representation, state, language, and environment changes.
+The repository demonstrates reusable chains of algorithm, representation,
+state, language, and environment changes without publishing complete challenge
+submissions or reconstructable challenge payloads.
 
 ### Deliverables
 
-- 10–15 complete solution autopsies;
+- 10–15 redacted mechanism studies backed by public or contributor-approved evidence;
 - coverage of strings, recurrences, grids, finite state, dynamic programming,
   number theory, combinatorial search, and non-unique output;
-- a correct readable baseline for every autopsy;
-- measured intermediate stages rather than only a final golfed program;
+- independently constructed minimal Baseline/Golfed examples where executable evidence is needed;
+- aggregate measurements and non-reconstructable intermediate reasoning;
 - rejected branches with concrete counterexamples or complete-source losses;
-- differential tests or semantic validators for every published final result.
+- differential tests or semantic validators for every constructed example.
 
 ### Exit criteria
 
-- at least ten autopsies pass the Phase 2 harness;
+- at least ten constructed examples pass the Phase 2 harness;
 - no single challenge family accounts for more than one third of the corpus;
-- every autopsy identifies its largest structural saving and its most important
+- every study identifies its largest structural saving and its most important
   assumption;
-- externally sourced solutions have clear provenance and independently written
-  explanations.
+- external sources have clear provenance and independently written explanations;
+- no study contains a complete challenge submission or reconstructable payload.
 
 ## Phase 4 — Technique interaction map
 
@@ -201,7 +202,7 @@ problem-solving accounts with clear consent, attribution, and technical review.
 
 ### Deliverables
 
-- a contribution form for techniques and solution autopsies;
+- a contribution form for techniques and redacted mechanism studies;
 - interview consent, quotation, attribution, anonymization, withdrawal, and
   publication rules;
 - a review checklist for compiler- and environment-dependent claims;
@@ -260,7 +261,7 @@ and a transparent record of evidence.
 - repository history and current files pass secret and personal-data scans;
 - the documentation has no broken internal links or orphaned reader pages;
 - central examples pass the reproducible evidence harness;
-- the challenge corpus covers the agreed representative families;
+- the redacted mechanism corpus covers the agreed representative families;
 - contribution, licensing, attribution, and citation paths are documented;
 - the current platform profile is refreshed or clearly dated;
 - at least one external expert review has been resolved;
