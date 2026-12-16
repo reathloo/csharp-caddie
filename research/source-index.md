@@ -78,6 +78,10 @@ This is a provenance and research queue, not a finished bibliography. Links here
 - [VisualMelon's remainder-as-bounded-subtraction tip](https://codegolf.stackexchange.com/a/119610)
 - [go/codegolf benchmark methodology and highlighted solutions](https://bjin.github.io/go-codegolf-benchmark/)
 - [go/codegolf public model-solution corpus](https://github.com/bjin/go-codegolf-benchmark/tree/master/solutions)
+- [Google Code Golf 2025 first-place writeup](https://www.kaggle.com/competitions/google-code-golf-2025/writeups/cgi)
+- [Google Code Golf 2025 second-place writeup](https://www.kaggle.com/competitions/google-code-golf-2025/writeups/solution)
+- [Luke G's code-golf article index](https://www.luke-g.com/code-golf-articles/)
+- [Magic hashes via modular linear systems](https://lydxn.github.io/posts/fun-with-magic-hashes-in-python/)
 
 ## Cross-language transfer corpus
 

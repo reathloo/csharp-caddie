@@ -163,6 +163,21 @@ equivalent without a proof. Preserve the smallest counterexample for each
 attractive failed family; it records the missing domain assumption and prevents
 the same false optimization from being rediscovered.
 
+## Solve finite mappings algebraically
+
+Brute-force seed search is not the only construction. For a fixed finite input
+set, choose a hash family whose unknown coefficients enter linearly, translate
+the required bucket values into equations over a finite field, and solve the
+system with modular Gaussian elimination. A bucketed construction can solve
+smaller systems and reuse suffix state between buckets.
+
+This changes the search from “try seeds until one happens to work” to “solve
+the selected carrier family, then price the emitted decoder and constants”. It
+does not guarantee a golf win: rank failure can make the system unsatisfiable,
+and a solvable coefficient vector may cost more C# source than a table or
+searched recurrence. Promotion requires a measured C# Baseline/Golfed pair over
+the complete declared finite domain.
+
 ## Counterexample outside the declared domain
 
 The measured expression is intentionally correct only for the eight listed
@@ -271,5 +286,6 @@ globally minimal or that every listed grammar family has been implemented.
 - **Typical impact:** Structural
 - **Sources:**
   - <https://codegolf.stackexchange.com/a/260082>
+  - [Magic hashes via modular linear systems](https://lydxn.github.io/posts/fun-with-magic-hashes-in-python/)
   - <https://theory.stanford.edu/~aiken/publications/papers/oopsla15a.pdf>
   - <https://doi.org/10.1145/3632913>

@@ -36,6 +36,19 @@ Build a typed grammar of allowed C# expressions, enumerate or mutate candidates,
 
 The cost function should be UTF-8 source length, including required casts, imports, declarations, and tables. Runtime cost should have weight zero except for a judge's hard timeout.
 
+Two public competition tools give concrete search operators. `pysearch`
+enumerates short expressions and deduplicates them by behavior. `charbrute`
+deletes, substitutes, and inserts source characters, biases later mutations
+toward positions that previously improved the score, executes each candidate,
+and rejects it on the first stored counterexample. These are source-backed
+workflow designs; neither establishes a C# saving until the C# grammar,
+compiler profile, and complete-source cost are implemented.
+
+A C# port must distinguish checked and unchecked overflow, integer promotions,
+floor versus truncating division for negative operands, overload resolution,
+and source parentheses. Reusing Python semantics would make the behavior table
+unsound.
+
 ### Equality saturation
 
 An e-graph can retain many equivalent expressions simultaneously instead of choosing one rewrite order too early. Extract the expression with the lowest C# source cost after applying identities valid for the declared type, overflow context, and input range.
@@ -151,6 +164,14 @@ Research should produce three different artifacts:
 
 - atomic mechanisms, such as shift-count masking;
 - combination patterns, such as a searched hash feeding a packed lookup;
-- solution autopsies that reconstruct how a public solution moved from a normal algorithm to its final representation.
+- redacted mechanism studies that preserve evidence and failure boundaries
+  without publishing a complete challenge submission.
 
-The last category should credit the golfer and distinguish their original contribution from independently derived explanation or follow-up experiments.
+Public sources should be linked and credited, but their complete submissions
+should not be copied into this repository.
+
+## Additional sources
+
+- [Google Code Golf 2025 first-place writeup](https://www.kaggle.com/competitions/google-code-golf-2025/writeups/cgi)
+- [Google Code Golf 2025 second-place writeup](https://www.kaggle.com/competitions/google-code-golf-2025/writeups/solution)
+- [`charbrute_generic.py`](https://github.com/jailctf-merger-goog-golf/compression/blob/main/options/charbrute_generic.py)

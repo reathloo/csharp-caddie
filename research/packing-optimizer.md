@@ -13,7 +13,7 @@ candidate rather than merely the smallest encoded payload?
 The objective function must include:
 
 ```text
-carrier + decoder + imports + declarations + use-site adaptation
+carrier + decoder + escaping + imports + declarations + use-site adaptation
 ```
 
 Characters and UTF-8 bytes are separate objectives. A candidate can win one
@@ -81,6 +81,36 @@ Without this profile, break-even claims are not reproducible.
 
 Huffman or arithmetic coding should enter only after simpler codecs because
 their model and decoder overhead are usually too large for golf-sized inputs.
+
+## Source-aware compression search
+
+The two Google Code Golf 2025 writeups document a stronger objective than
+compressing the shortest raw program. Their tooling searched transformations
+whose *compressed submission* became shorter, including variable renaming and
+deliberately increasing repetition. The first-place writeup also describes a
+dynamic program that re-encodes a compressed payload against an existing
+Huffman tree while charging source-literal escaping costs.
+
+For a C# optimizer, this yields testable rules:
+
+- minimize the emitted carrier plus decoder, not the uncompressed input;
+- include delimiter, backslash, control-character, and source-encoding costs in
+  each encoded symbol's weight;
+- allow a longer raw candidate to survive when its encoded result is shorter;
+- search identifier assignments against final encoded size when identifiers
+  remain in the compressed payload; and
+- retain the unchanged source because compression has a measurable break-even
+  point and ordinary C# supplies no short general-purpose `eval`.
+
+The writeups report that their Python wrapper became competitive around 200
+bytes in that specific competition environment. That threshold is reported
+Python evidence, not a C# break-even claim.
+
+Luke G's variable-rate Unicode packer supplies a second source-aware model: a
+dynamic program chooses among packing transitions because greedily maximizing
+payload density does not necessarily minimize the resulting source. His UTF-8
+capacity analysis concerns score-unit limits; a C# implementation still needs
+to price UTF-16 literal semantics, scalar validity, escaping, and its decoder.
 
 ## Practical priority by method
 
@@ -175,3 +205,6 @@ inputs make correctness, source accounting, and failure reporting tractable.
 - [.NET character encoding introduction](https://learn.microsoft.com/dotnet/standard/base-types/character-encoding-introduction)
 - [`Encoding.GetByteCount`](https://learn.microsoft.com/dotnet/api/system.text.encoding.getbytecount)
 - [`Rune`](https://learn.microsoft.com/dotnet/api/system.text.rune)
+- [Google Code Golf 2025 first-place writeup](https://www.kaggle.com/competitions/google-code-golf-2025/writeups/cgi)
+- [Google Code Golf 2025 second-place writeup](https://www.kaggle.com/competitions/google-code-golf-2025/writeups/solution)
+- [Luke G: code-golf articles](https://www.luke-g.com/code-golf-articles/)
