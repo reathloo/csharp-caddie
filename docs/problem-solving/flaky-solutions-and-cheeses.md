@@ -3,8 +3,10 @@
 [C# Caddie](../../README.md) · [Problem signatures](problem-signatures.md)
 
 Caddie supports an explicitly requested acceptance-search objective: obtain a
-successful complete judge run while recording failures on other runs. Record
-the exact source, byte count, total attempts, passes, and counterexamples.
+successful complete judge run while recording failures on other runs. Retain
+the exact source privately for reproducibility, but publish only its score,
+aggregate results, failure class, and a non-reconstructable mechanism summary
+when the candidate is private or currently competitive.
 Universal correctness and one successful submission are distinct objectives.
 
 ## Working vocabulary
@@ -189,7 +191,7 @@ rate estimate.
 | Field | Record |
 |---|---|
 | Objective | universal correctness, deterministic cheese, or acceptance search |
-| Source and score | exact complete source, characters, UTF-8 bytes |
+| Source and score | private immutable source record; public characters and UTF-8 bytes |
 | Baseline | correct alternative and its measured score |
 | Shortcut | which work disappears and why this may pass |
 | Dependency | task guarantee, pinned generator, judge, compiler, or hypothesis |
@@ -198,6 +200,38 @@ rate estimate.
 | Failure | minimal known input or execution condition |
 | Acceptance | local only, online pass, saved score, or rejudge observation |
 | Evidence | measured, source-backed, reported, or derived |
+
+## Redacted case study: approximate edit distance
+
+A contributor supplied a private C# Levenshtein candidate and its experiment
+record. The source, constants, fixed cases, and reconstruction details are
+intentionally excluded because the candidate was reported as the contributor's
+current first-place leaderboard entry.
+
+The candidate replaces exact edit-distance dynamic programming with a shorter
+single-global-shift approximation. The supplied generator model draws complete
+judge batches from a fixed 225-word ASCII vocabulary. This makes all 50,625
+ordered word pairs exhaustible while still requiring batch-level measurement.
+
+The supplied report contains these results:
+
+| Observation | Evidence |
+|---|---|
+| candidate size: 150 characters and 150 UTF-8 bytes | measured in the supplied report; not independently recounted here |
+| pair-level matches: 46,319 / 50,625 | measured in the supplied report |
+| complete-batch passes: 1,864 / 100,000 | measured in the supplied report |
+| complete-batch observed rate: 1.864% | derived exactly from the preceding counts |
+| at least one online accepted run | reported by the contributor; not independently verified here |
+
+The case establishes three separate quantities: pair-level agreement,
+judge-shaped batch acceptance, and an online acceptance observation. None of
+them proves universal correctness. It also demonstrates a decisive rejection
+test: a shorter approximation variant recorded zero passes in 100,000 batches
+because one fixed case always failed. Random-case accuracy cannot overcome a
+permanent fixed counterexample.
+
+**Provenance:** private contributor case report reviewed on 2026-12-16. Only
+the aggregate evidence and approved high-level mechanism are published.
 
 ## Relationship to the equivalence registry
 
@@ -214,10 +248,6 @@ Evidence status is not a correctness guarantee. See the
 
 ## Existing anchors
 
-- [Nim](../combinations/nim-telescoping-autopsy.md) exhausts all 1,727 ordered
-  positions of its examined generator domain. This is stronger evidence than
-  repeated favorable draws. Generator limits still need to be distinguished
-  from the visible challenge wording.
 - [`void` predicates](../techniques/advanced-and-obscure/void-calls-as-false-predicates.md)
   illustrate a compiler dependency, not inherently a random failure.
 - [Exception termination](../techniques/advanced-and-obscure/exception-terminated-iteration.md)
