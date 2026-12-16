@@ -40,37 +40,6 @@ line argument because the selected `Max` shape does not share an empty
 `foreach` loop's behavior. The central registry supplies non-empty, empty-
 string, and multi-argument cases.
 
-## Full-solution anchor
-
-The tested [Topological Sort solution](../../combinations/topological-sort-peeling-autopsy.md)
-applies the same writable-parameter mechanism inside a complete challenge
-program. Its `Max` selector executes the entire per-case algorithm and returns
-zero only to satisfy the operator's result type; the aggregate itself is
-discarded.
-
-`Max` does not contribute a meaningful maximum. Its selector executes once for
-each element, performs the complete per-case algorithm, and returns zero only
-to satisfy the operator's result type. The result of `Max` is discarded.
-
-The lambda parameter `a` is writable, so the body can replace it with a new
-string. A `foreach` iteration variable is read-only. The measured solution
-therefore compared these complete frame costs:
-
-| Frame | Measured cost | Constraint |
-|---|---:|---|
-| `args.Max(a=>{` + `return 0;});` | 25 bytes | non-empty input; selector returns a comparable value |
-| `Array.ForEach(args,a=>{...});` | 26 bytes | `args` must be an array |
-| `foreach(var a in args){...}` | 23 bytes | invalid here because the body assigns to `a` |
-
-Adding a second local to repair the `foreach` form loses the apparent two-byte
-advantage. This is a whole-program interaction, not proof that `Max` is normally
-shorter than `foreach`.
-
-The full transformation from the readable program to 141 bytes also changes
-the graph representation, state, termination, and output strategy. The autopsy
-separates those savings; only the 25-byte frame comparison belongs to this
-mechanism.
-
 ## Choose an operator by enumeration semantics
 
 The operator name is less important than when it calls the delegate, whether it
@@ -161,8 +130,8 @@ can occur before the end.
 
 ### `Max` needs a compatible empty-input contract
 
-The tested Topological Sort challenge always passes arguments. If the sequence
-could be empty, relying on a throwing `Max` overload would add observable
+The independently constructed comparison supplies at least one argument. If
+the sequence could be empty, relying on a throwing `Max` overload would add observable
 behavior absent from an empty `foreach` unless the challenge also accepts that
 termination.
 
@@ -208,20 +177,13 @@ loop syntax it removes. Compare the complete source after overload resolution.
 
 ## Verification
 
-The exact 386-byte Topological Sort Baseline and 141-byte Golfed variant are
-registered in the central
-[verification registry](../../../verification/cases.json). Both compile as
-complete C# 14 / .NET 10 programs and receive the same four deterministic graph
-arguments. The repository verifier compares exit code, stdout, and stderr
-exactly. The original autopsy additionally records broader generated testing.
-
-The focused 80/73 comparison is registered under the same C# 14 / .NET 10
+The 80/73 independently constructed comparison is registered under the C# 14 / .NET 10
 profile. Both complete fragments received the arguments `"abc"`, `""`, and
 `"de"`; compilation, exit code, stdout, and stderr matched exactly. The empty
 `args` case remains deliberately outside the equivalence domain because the
 Golfed variant's `Max` throws there.
 
-That evidence tests `Max` in this one complete solution. The behavioral table
+That evidence tests `Max` in this one constructed program. The behavioral table
 for other terminal operators is source-backed API guidance, not a claim that
 each operator produces a source-length win.
 
@@ -233,11 +195,6 @@ each operator produces a source-length win.
 | Writable-parameter Golfed variant | program | 73 | 73 |
 | Focused saving | program | 7 | 7 |
 
-Inside the linked Topological Sort route, the measured `Max` frame is one byte
-shorter than the tested `Array.ForEach` alternative and requires a writable
-lambda parameter. The route's much larger overall saving belongs to several
-interacting mechanisms and is kept in its canonical autopsy.
-
 ## Entry metadata
 
 - **Entry title:** LINQ terminal operators as loop shells
@@ -245,12 +202,11 @@ interacting mechanisms and is kept in its canonical autopsy.
 - **Categories:** `advanced-and-obscure`, `collections-and-linq`, `control-flow-and-loops`
 - **Mechanisms:** `terminal-enumeration`, `writable-lambda-parameter`, `short-circuiting`, `state-aggregation`
 - **Minimum C#:** 3.0 for lambda-based LINQ forms
-- **Minimum runtime:** .NET Framework 3.5 / LINQ; tested anchor uses .NET 10
+- **Minimum runtime:** .NET Framework 3.5 / LINQ; tested example uses .NET 10
 - **Reference environment:** C# 14 · .NET 10
 - **Measurement scopes:** `program`
 - **Typical impact:** Structural when the operator also supplies state or a writable parameter
 - **Sources:**
-  - [Topological Sort solution autopsy](../../combinations/topological-sort-peeling-autopsy.md)
   - <https://learn.microsoft.com/dotnet/api/system.linq.enumerable.max>
   - <https://learn.microsoft.com/dotnet/api/system.linq.enumerable.min>
   - <https://learn.microsoft.com/dotnet/api/system.linq.enumerable.sum>

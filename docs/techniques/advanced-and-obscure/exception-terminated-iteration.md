@@ -42,12 +42,6 @@ The same pattern can use any exception that is guaranteed to occur exactly at th
 
 These are separate equivalence claims. Do not generalize the array proof to another exception source without testing its exact order of side effects.
 
-The [Topological Sort autopsy](../../combinations/topological-sort-peeling-autopsy.md)
-shows a complete-program instance: `Last` selects the next sink until no
-unmarked node remains, then its failure terminates the otherwise unbounded
-loop. The same `catch{}` also hides unrelated failures, so the narrow input and
-body guarantees remain part of the proof.
-
 ## Terminal APIs can manufacture the boundary
 
 The terminating exception does not need to come from an index expression.
@@ -66,9 +60,9 @@ source and still throws when more than one element exists. Nullable or
 reference-type overloads can also have different empty-input behavior. The
 sentinel must be proved against the selected overload and target runtime.
 
-The strongest form makes the required operation generate its own boundary. In
-the Topological Sort solution, `Last` both chooses the next node and throws when
-there is no next node. Adding a separate probe would lose the structural win.
+The strongest form makes the required operation generate its own boundary: a
+lookup both returns the next required item and throws when none remains. Adding
+a separate probe can erase the structural win.
 
 ## Caught versus uncaught termination
 

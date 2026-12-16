@@ -184,6 +184,5 @@ claim becomes stronger only when its premises are sourced and its conclusion
 has been checked against boundary cases. The markers are working notation; a
 finished entry may express the same distinctions in prose.
 
-The [Topological Sort autopsy](../combinations/topological-sort-peeling-autopsy.md)
-uses all four classes while keeping the reproduced 141-byte program separate
-from an uninspected 135-byte leaderboard result.
+Keep reproduced source counts separate from uninspected leaderboard results;
+the former are measured evidence and the latter are reported evidence.

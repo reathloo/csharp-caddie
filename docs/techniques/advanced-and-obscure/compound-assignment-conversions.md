@@ -83,8 +83,6 @@ The Golfed variant also mutates `b`. That is unobservable in the measured expres
 
 A compound assignment is a value-producing expression. `x+=y` returns the value stored in `x` after the operation and narrowing conversion. That result can replace a separate addition or return expression when the updated state is already the required value.
 
-The [Nim autopsy](../../combinations/nim-telescoping-autopsy.md) uses this twice: a `char` compound assignment preserves the transition type, and `i+=...` both builds and returns the candidate's encoded output.
-
 ## Constraints
 
 - The selected binary operator must exist for the operands.

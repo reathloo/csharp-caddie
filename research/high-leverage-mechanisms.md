@@ -115,8 +115,8 @@ Search the entire call shape, not only the pattern. Namespace qualification,
 escaping, delegates, culture, and conversion back to the required type can
 reverse the win.
 
-**Status:** partly demonstrated by the Look-and-Say autopsy and base-conversion
-entry; systematic cross-API search remains open.
+**Status:** base conversion is demonstrated with an independent example;
+systematic cross-API search remains open.
 
 ## Runtime-resource harvesting beyond metadata
 
@@ -139,7 +139,7 @@ the local machine as an implicit challenge input.
 1. Build a scanner for BCL enums and stable names, ranked by recovered-output
    bytes per source character.
 2. Add base-2/8/16 expansion candidates to the packing optimizer.
-3. Add an output-equivalence field and semantic validator to solution autopsies.
+3. Add an output-equivalence field and semantic validator to constructed examples.
 4. Search order-1 through order-4 recurrences with small coefficients and
    sparse corrections.
 5. Prototype repeated-pair grammar discovery, but score emitted C# rather than

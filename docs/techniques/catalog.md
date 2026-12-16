@@ -47,7 +47,7 @@ use [Exceptional leverage](exceptional-leverage.md).
 | [Packed bitset lookups](advanced-and-obscure/packed-bitset-lookups.md) | integer truth tables | Expert | `compiled` |
 | [Pattern captures as temporaries](advanced-and-obscure/pattern-captures-as-temporaries.md) | expression-local binding | Expert | `tested` |
 | [Primitive generic math](advanced-and-obscure/primitive-generic-math.md) | static abstract numeric APIs | Expert | `compiled` |
-| [Regex transducers](advanced-and-obscure/regex-transducers.md) | matching, traversal, and rebuilding in one library operation | Expert | `tested` |
+| [Regex transducers](advanced-and-obscure/regex-transducers.md) | matching, traversal, and rebuilding in one library operation | Expert | `draft` |
 | [Runtime metadata as data](advanced-and-obscure/runtime-metadata-as-data.md) | framework-resident dictionary | Expert | `compiled` |
 | [Search-synthesized hashes](advanced-and-obscure/search-synthesized-hash-lookups.md) | finite-domain synthesis | Expert | `compiled` |
 | [Side-effect expression weaving](advanced-and-obscure/side-effect-expression-weaving.md) | evaluation order and state | Expert | `compiled` |
@@ -68,14 +68,6 @@ use [Exceptional leverage](exceptional-leverage.md).
 | [Flatten a grid while writing](../combinations/flatten-grid-while-writing.md) | flattened loops, string data, postfix state | `syntax-reviewed` |
 | [Fold ASCII digits with LINQ](../combinations/ascii-digit-fold.md) | character arithmetic, `Sum`, expression body | `syntax-reviewed` |
 
-## Solution autopsies
-
-| Challenge | Transformation route | Status |
-|---|---|---|
-| [Look-and-Say](../combinations/look-and-say-regex-autopsy.md) | explicit run scanner → regex transducer → loop-state packing | `tested` |
-| [Topological Sort](../combinations/topological-sort-peeling-autopsy.md) | sink peeling → raw string state → marker/output fusion | `tested` |
-| [Nim](../combinations/nim-telescoping-autopsy.md) | ASCII projection → telescoping difference → signed maximum → decimal payload | `tested` |
-
 ## Algorithmic patterns
 
 | Pattern | Structural change | Status |
@@ -87,7 +79,7 @@ use [Exceptional leverage](exceptional-leverage.md).
 | [Symmetry and periodicity](../problem-solving/patterns/symmetry-and-periodicity.md) | repeated lookup to canonical formula | `tested` |
 | [Equivalent-output search](../problem-solving/patterns/equivalent-output-search.md) | canonical output to cheapest accepted representative | `tested` |
 | [Conservation-law counting](../problem-solving/patterns/conservation-law-counting.md) | event simulation to fixed potential difference | `tested` |
-| [State-role fusion](../problem-solving/patterns/state-role-fusion.md) | several live obligations to one recoverable representation | `tested` |
+| [State-role fusion](../problem-solving/patterns/state-role-fusion.md) | several live obligations to one recoverable representation | `draft` |
 
 For selection by visible challenge properties, begin with the
 [problem-signature index](../problem-solving/problem-signatures.md).

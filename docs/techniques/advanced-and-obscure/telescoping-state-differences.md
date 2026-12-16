@@ -75,8 +75,6 @@ Computing only the final state also loses information when the loop needs anothe
 - [ASCII low-bit projections](ascii-low-bit-projections.md) can turn input characters into transition values without parsing.
 - [State-role fusion](../../problem-solving/patterns/state-role-fusion.md) helps when the same scalar must serve as input character, transition state, and candidate score.
 
-The complete [Nim autopsy](../../combinations/nim-telescoping-autopsy.md) combines all five mechanisms. Its selector starts from one candidate character, XOR-folds the whole position, and returns the candidate's removable amount as a telescoped difference.
-
 ## Verification
 
 The exact Baseline and Golfed variant are registered in the central verification registry. They were compiled under C# 14 / .NET 10 and compared for initial states `0..15` across all 4-element arrays whose entries are `0..7`. Exit code, stdout, and stderr matched.
@@ -103,4 +101,3 @@ The exact Baseline and Golfed variant are registered in the central verification
 - **Sources:**
   - <https://learn.microsoft.com/dotnet/csharp/language-reference/operators/>
   - <https://learn.microsoft.com/dotnet/api/system.linq.enumerable.sum>
-  - [Nim solution provenance and platform sources](../../combinations/nim-telescoping-autopsy.md#autopsy-metadata)

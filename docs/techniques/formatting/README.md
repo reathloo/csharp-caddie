@@ -118,8 +118,6 @@ For `0<=x<100`, the two `0` placeholders require two decimal positions and the s
 
 The domain bound matters. Additional leading digits are not rejected: `105` formats as `"10 5"`. Signs, rounding, non-integral values, and culture-sensitive symbols also require separate analysis.
 
-The [Nim autopsy](../../combinations/nim-telescoping-autopsy.md) uses this format after arranging candidate scores so that `Max()` returns `10*pile+amount`.
-
 ## Search the complete call shape
 
 Compare at least these carriers when the same rendering is expressible:

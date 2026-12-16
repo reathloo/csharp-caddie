@@ -53,12 +53,9 @@ item from both ends, then prepend or reverse only if that reconstruction is
 cheaper than forward traversal.
 
 This is especially useful when a guaranteed unique terminal item is easier to
-recognize than the first item. The [Topological Sort autopsy](../../combinations/topological-sort-peeling-autopsy.md)
-uses a Hamiltonian-path guarantee to make the current sink unique, removes its
-incoming edges directly from the raw input string, and prepends each sink to
-the answer. The guarantee is essential: a general directed acyclic graph can
-have several sinks, and choosing an arbitrary one may not reproduce a required
-order.
+recognize than the first item. For graph orders, a uniqueness guarantee can
+make reverse peeling deterministic; without it, several terminal nodes may be
+available and an arbitrary choice may not reproduce a required order.
 
 ## Stream instead of store
 
@@ -97,7 +94,7 @@ the [state-role fusion pattern](../../problem-solving/patterns/state-role-fusion
 
 Continue with [control-flow transformations](../control-flow-and-loops/README.md),
 [packed representations](../data-packing-and-lookups/README.md), and the
-[combination and solution studies](../../combinations/README.md).
+[combination studies](../../combinations/README.md).
 
 ## Measurement summary
 

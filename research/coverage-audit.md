@@ -29,17 +29,15 @@ This audit tracks conceptual coverage of the starting corpus without storing or 
 - tuple literals as left-to-right expression sequencing with a selected result;
 - remainder precedence as parenthesis-free subtraction on a bounded integer domain.
 
-## Promoted into algorithmic patterns and solution studies
+## Promoted into algorithmic patterns and combination studies
 
 - finite-domain behavior encoded as a packed truth table;
 - bounded recurrence history reduced to fixed scalar state;
 - intermediate storage removed through pass fusion and streamed output;
 - rectangular nested loops linearized through quotient and remainder;
 - periodic symmetric lookup data replaced with a canonical formula;
-- a tested Look-and-Say autopsy from explicit scanner to regex transducer;
-- regex matching, traversal, and rebuilding documented as a reusable transducer;
+- regex matching, traversal, and rebuilding documented as a reusable transducer research direction;
 - terminal LINQ operators used as loop shells with writable lambda state;
-- state-role fusion across input, working representation, visited state, and output;
 - equivalent-output search that removes unnecessary canonicalization;
 - conservation-law counting that replaces event simulation with a potential difference.
 
@@ -60,6 +58,7 @@ These areas need a concrete complete-source win before promotion:
 
 - `BigInteger`, base-N, polynomial, and floating/decimal table packing;
 - regular expressions as whole algorithms rather than ordinary text replacement;
+- state-role fusion across input, working representation, visited state, and output;
 - `Span<T>`, `MemoryMarshal`, `BinaryPrimitives`, `CollectionsMarshal`, and unsafe memory reinterpretation;
 - custom operators and implicit conversions in an already supplied type environment;
 - exception filters, unusual runtime exceptions, constructor side effects, and additional compiler-version quirks;
@@ -93,7 +92,7 @@ The following familiar APIs may appear in comparisons, but do not deserve standa
 - verify culture-free and Unicode-aware alternatives only when they remain source-competitive;
 - build a finite-domain expression enumerator with a UTF-8-aware C# cost model;
 - co-synthesize hash functions and their lookup-table layouts;
-- reconstruct public elite solutions from revision histories without inferring hidden leaderboard source.
+- extract mechanisms from author explanations without reproducing complete submissions.
 - find additional complete-program break-even points for `BigInteger` digit
   vectors and regex state machines beyond the tested anchors;
 - compare transferable mechanisms from array, functional, dynamic, and golfing languages without assuming their syntax or truthiness model;

@@ -21,32 +21,6 @@ these operations over the same text:
 A regex is much less likely to win when it replaces only one comparison, needs
 extensive escaping, or still leaves a separate traversal and output builder.
 
-## Tested anchor: Look-and-Say runs
-
-The repository's [Look-and-Say autopsy](../../combinations/look-and-say-regex-autopsy.md)
-provides a complete measured example.
-
-### Baseline
-
-```csharp
-var s="1";for(int n=0;n<20;n++){Console.WriteLine(s);var t="";for(int i=0;i<s.Length;){int j=i;while(j<s.Length&&s[j]==s[i])j++;t+=j-i+""+s[i];i=j;}s=t;}
-```
-
-The inner scanner owns four separate responsibilities: find a run boundary,
-measure the run, recover its digit, and append the replacement.
-
-### Golfed variant
-
-```csharp
-for(var(s,n)=("1",20);n-->0;s=System.Text.RegularExpressions.Regex.Replace(s,@"(.)\1*",m=>m.Length+""+(m+"")[0]))Console.WriteLine(s);
-```
-
-The pattern `(.)\1*` consumes one maximal run. `Regex.Replace` advances across
-all non-overlapping matches and rebuilds the result, while the evaluator maps
-each match to its length and repeated character. The complete route also packs
-the outer state into the `for` header and uses full qualification instead of a
-single-use import; those later savings must not be attributed to regex alone.
-
 ## Think in transducer components
 
 Evaluate the regex candidate as four coupled parts:
@@ -130,14 +104,10 @@ capture-history access are particularly easy to make longer than a direct loop.
 
 ## Counterexamples
 
-For `111221`, grouping all equal characters produces counts for `1` and `2`
-without preserving the two separate runs of `1`. Look-and-Say requires
-`31 22 11`, not a global frequency table. The regex route works specifically
-because `(.)\1*` consumes adjacent copies and then continues after that run.
-
-Moving the replacement before `Console.WriteLine` is another failure: the
-program prints terms 2 through 21 instead of terms 1 through 20. A transducer
-does not remove the need to prove the observation order around it.
+For `aaabbaca`, grouping all equal characters loses the distinction between
+separate runs of `a`. A run transducer must preserve adjacency rather than only
+global frequencies. Moving a transformation before an observation is another
+failure whenever the baseline observes the old state first.
 
 ## Combination routes
 
@@ -152,38 +122,22 @@ does not remove the need to prove the observation order around it.
   both can remove an intermediate representation, but their effect ordering
   differs.
 
-## Verification
+## Evidence boundary
 
-The exact Baseline and Golfed variant above are registered in
-[`verification/cases.json`](../../../verification/cases.json). Under C# 14 and
-`net10.0`, both complete programs produce the same 20 output lines, exit code,
-stdout, and stderr. This establishes the fixed Look-and-Say case only; it does
-not establish a general break-even for regex transducers or any of the
-.NET-specific candidates listed above.
-
-## Measurement summary
-
-| Form | Scope | Characters | UTF-8 bytes |
-|---|---|---:|---:|
-| Explicit run scanner | program | 153 | 153 |
-| Regex stage before later loop/qualification reductions | program | 146 | 146 |
-| Final Golfed variant | program | 134 | 134 |
-| Complete-route saving | program | 19 | 19 |
-
-The regex substitution itself accounts for the first 7-character reduction.
-The remaining 12 characters come from loop-state packing, shorter match-text
-access, and import break-even decisions documented in the autopsy.
+The .NET API semantics below are source-backed, but this page no longer embeds
+a complete challenge solution. A measured promotion needs an independently
+constructed Baseline/Golfed pair in the central registry.
 
 ## Entry metadata
 
 - **Entry title:** Regex transducers as whole algorithms
-- **Status:** `tested` ([status model](../../reference/status-model.md))
+- **Status:** `draft` ([status model](../../reference/status-model.md))
 - **Categories:** `advanced-and-obscure`, `strings-and-text`, `algorithmic-transformations`
 - **Mechanisms:** `regex-transducer`, `match-evaluator`, `library-sublanguage`, `pass-fusion`
 - **Minimum C#:** 3.0 for lambda-based `MatchEvaluator`
 - **Minimum runtime:** .NET Framework 3.5 or compatible .NET
-- **Reference environment:** C# 14 · .NET 10
-- **Measurement scopes:** `program`
+- **Reference environment:** Technique dependent
+- **Measurement scopes:** Function or program
 - **Typical impact:** Structural when one call replaces scanning and rebuilding
 - **Sources:**
   - <https://learn.microsoft.com/dotnet/api/system.text.regularexpressions.regex.replace>
