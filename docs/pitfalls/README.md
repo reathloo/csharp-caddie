@@ -10,6 +10,8 @@ domain than it first appears.
 
 - [Common false optimizations](common-false-optimizations.md) covers source
   counting, numeric domains, evaluation order, Unicode, LINQ, and equivalence.
+- [Flaky solutions and cheeses](../problem-solving/flaky-solutions-and-cheeses.md)
+  covers deliberate partial-success strategies and how to measure them.
 
 ## A quick rejection checklist
 

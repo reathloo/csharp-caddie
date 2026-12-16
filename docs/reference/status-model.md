@@ -14,5 +14,11 @@ Status describes evidence, not how interesting a technique appears.
 
 Status is not necessarily monotonic. A previously tested technique can return to an earlier state if its environment changes or a counterexample invalidates its equivalence claim.
 
+For [flaky solutions and cheeses](../problem-solving/flaky-solutions-and-cheeses.md),
+record the acceptance objective and observed full-run pass rate separately from
+status. `tested` may describe an experiment with known failures; it must not
+imply universal correctness. A counterexample invalidates an equivalence claim
+but does not automatically discard an explicitly probabilistic candidate.
+
 Phase 1 normally uses `draft` and `syntax-reviewed`. Stronger labels require evidence that the repository does not yet systematically produce.
 

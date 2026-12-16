@@ -43,6 +43,17 @@ string indefinitely without retaining alternative solution families.
 
 ## Read selectively
 
+### Acceptance-search mode
+
+When the user requests flaky solutions, cheeses, or a chance of one successful
+judge run, optimize for that objective explicitly. Retain candidates with known
+counterexamples when their shorter source has a useful measured full-run pass
+rate. A 20% rate may be acceptable; do not require every run to pass in this mode.
+Keep the correct baseline, report failures and total attempts, and distinguish
+local sampling from online acceptance and saved scores. Follow
+[Flaky solutions and cheeses](docs/problem-solving/flaky-solutions-and-cheeses.md).
+Do not silently apply this objective to tasks requiring full correctness.
+
 Do not read the entire repository before solving. Start with one routing page,
 then open only the entries needed for the current dominant cost.
 
@@ -50,6 +61,7 @@ then open only the entries needed for the current dominant cost.
 |---|---|
 | algorithm or representation is still unclear | [Problem-solving map](docs/problem-solving/README.md) |
 | recognize the challenge shape | [Problem signatures](docs/problem-solving/problem-signatures.md) |
+| explore partial-success submissions or judge-specific shortcuts | [Flaky solutions and cheeses](docs/problem-solving/flaky-solutions-and-cheeses.md) |
 | several state values repeat the same information | [State-role fusion](docs/problem-solving/patterns/state-role-fusion.md) |
 | inspect unusual structure-removing mechanisms | [Exceptional leverage](docs/techniques/exceptional-leverage.md) |
 | shorten a known part of the C# program | [Technique map](docs/techniques/README.md) |

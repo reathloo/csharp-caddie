@@ -34,6 +34,7 @@ Before interviews begin, define consent, quotation, attribution, anonymization, 
 
 | Purpose | Read | What to expect |
 |---|---|---|
+| pursue a shorter candidate with a partial pass rate | [Flaky solutions and cheeses](../docs/problem-solving/flaky-solutions-and-cheeses.md) | full-run probabilities, counterexamples, and acceptance experiments |
 | identify the largest open opportunities | [High-leverage mechanisms](high-leverage-mechanisms.md) | demonstrated results alongside explicitly labeled hypotheses |
 | explore a specific search space | [Advanced research candidates](candidates/advanced-research-fields.md) | mechanisms awaiting a complete C# win |
 | design a systematic experiment | [Extreme-technique program](extreme-technique-program.md) | search strategies and verification requirements |

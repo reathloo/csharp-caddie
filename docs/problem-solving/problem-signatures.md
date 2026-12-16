@@ -19,9 +19,14 @@ will win.
 | an accepted terminal failure | sentinel or exception-driven termination |
 | multiple outputs, orders, labels, or approximations are accepted | [equivalent-output search](patterns/equivalent-output-search.md) |
 | repeated local events have a fixed global effect | [conservation-law counting](patterns/conservation-law-counting.md) |
+| adjacent transition differences cancel | [telescoping state differences](../techniques/advanced-and-obscure/telescoping-state-differences.md) |
 | input, visited state, latest item, and output repeat the same information | [state-role fusion](patterns/state-role-fusion.md) |
 
 ## Small finite domains
+
+For an explicitly requested partial-success objective, use
+[Flaky solutions and cheeses](flaky-solutions-and-cheeses.md). It covers
+generator-specific shortcuts, measured full-run pass rates, and retry budgets.
 
 Ask whether the complete behavior can be represented rather than computed.
 
@@ -76,6 +81,12 @@ and final potential may replace the complete simulation. Digit sums expose
 decimal carry counts in this way.
 
 Continue with [conservation-law counting](patterns/conservation-law-counting.md).
+
+## Cancelling transition differences
+
+When a scan repeatedly changes one scalar, write the contribution of each step in terms of its old and new state. A sum of `old-new` differences collapses to the initial state minus the final state. In C#, left-to-right evaluation and a value-producing compound assignment can expose both values inside one selector and remove an explicit previous-state local.
+
+Continue with [telescoping state differences](../techniques/advanced-and-obscure/telescoping-state-differences.md). Distinguish this from conservation-law counting: telescoping cancels adjacent intermediate states algebraically, while a conservation law usually counts events from a fixed potential change.
 
 ## Grids and coordinate systems
 
