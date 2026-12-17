@@ -15,6 +15,21 @@ Check that the contribution:
 
 Ideas without a demonstrated saving may still belong under `research/candidates/`.
 
+## Choose the primary location
+
+Every technique has one primary page:
+
+- `techniques/foundations/` for broadly reusable language and library mechanics;
+- `techniques/advanced/` for structural, representation-heavy, or proof-sensitive techniques;
+- `techniques/obscure/` for rare compiler, runtime, exception, unsafe, or environment-dependent leverage.
+
+Use metadata and `techniques/catalog.md` for secondary topics instead of
+duplicating the page. General problem-recognition strategies belong in
+`problem-solving/patterns/`; concrete rewrites of an existing algorithm belong
+in `techniques/advanced/algorithmic-transformations.md`. Deliberate
+partial-success candidates and environment shortcuts belong in
+`problem-solving/flaky-solutions.md` and `problem-solving/cheeses.md`.
+
 ## Writing an entry
 
 Start from [`templates/technique-template.md`](templates/technique-template.md). Group variants that share the same underlying mechanism and constraints. Split techniques when their reasoning or failure modes differ materially.
