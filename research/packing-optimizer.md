@@ -198,7 +198,7 @@ inputs make correctness, source accounting, and failure reporting tractable.
 
 ## Sources and starting points
 
-- [Unicode character packing technique](../docs/techniques/advanced-and-obscure/unicode-character-packing.md)
+- [Unicode character packing technique](../techniques/advanced/unicode-character-packing.md)
 - [code.golf scoring rules](https://code.golf/about)
 - [Python 2:1 and 3:1 packers](https://code.golf/wiki/langs/python)
 - [Ruby packing variants](https://code.golf/wiki/langs/ruby)

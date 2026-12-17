@@ -3,7 +3,7 @@
   "cases": [
     {
       "id": "conservation-law-counting",
-      "entry": "docs/problem-solving/patterns/conservation-law-counting.md",
+      "entry": "problem-solving/patterns/conservation-law-counting.md",
       "scope": "function",
       "profile": {
         "targetFramework": "net10.0",
@@ -26,7 +26,7 @@
     },
     {
       "id": "algebraic-state-encodings",
-      "entry": "docs/techniques/advanced-and-obscure/algebraic-state-encodings.md",
+      "entry": "techniques/advanced/algebraic-state-encodings.md",
       "scope": "function",
       "profile": {
         "targetFramework": "net10.0",
@@ -49,7 +49,7 @@
     },
     {
       "id": "big-integer-digit-vectorization",
-      "entry": "docs/techniques/advanced-and-obscure/big-integer-digit-vectorization.md",
+      "entry": "techniques/advanced/big-integer-digit-vectorization.md",
       "scope": "function",
       "profile": {
         "targetFramework": "net10.0",
@@ -72,7 +72,7 @@
     },
     {
       "id": "linq-terminal-loop-shell",
-      "entry": "docs/techniques/advanced-and-obscure/linq-terminal-operators-as-loop-shells.md",
+      "entry": "techniques/obscure/linq-terminal-operators-as-loop-shells.md",
       "scope": "program",
       "profile": {
         "targetFramework": "net10.0",
@@ -100,7 +100,7 @@
     },
     {
       "id": "telescoping-state-differences",
-      "entry": "docs/techniques/advanced-and-obscure/telescoping-state-differences.md",
+      "entry": "techniques/advanced/telescoping-state-differences.md",
       "scope": "function",
       "profile": {
         "targetFramework": "net10.0",
@@ -123,7 +123,7 @@
     },
     {
       "id": "compound-assignment-char-chain",
-      "entry": "docs/techniques/advanced-and-obscure/compound-assignment-conversions.md",
+      "entry": "techniques/advanced/compound-assignment-conversions.md",
       "scope": "function",
       "profile": {
         "targetFramework": "net10.0",

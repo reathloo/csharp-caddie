@@ -1,6 +1,6 @@
 # Research direction
 
-[C# Caddie](../README.md) · [Reference desk](../docs/reference/README.md)
+[C# Caddie](../README.md) · [Reference desk](../reference/README.md)
 
 CSharp Caddie begins as a practical encyclopedia. Its structured entries are intended to support later research into how programmers discover, evaluate, combine, and communicate unusually short solutions.
 
@@ -34,7 +34,8 @@ Before interviews begin, define consent, quotation, attribution, anonymization, 
 
 | Purpose | Read | What to expect |
 |---|---|---|
-| pursue a shorter candidate with a partial pass rate | [Flaky solutions and cheeses](../docs/problem-solving/flaky-solutions-and-cheeses.md) | full-run probabilities, counterexamples, and acceptance experiments |
+| pursue a shorter candidate with a partial pass rate | [Flaky solutions](../problem-solving/flaky-solutions.md) | full-run probabilities, counterexamples, and acceptance experiments |
+| investigate generator, judge, or runtime shortcuts | [Cheeses](../problem-solving/cheeses.md) | explicit dependencies, failure boundaries, and source-backed observations |
 | identify the largest open opportunities | [High-leverage mechanisms](high-leverage-mechanisms.md) | demonstrated results alongside explicitly labeled hypotheses |
 | explore a specific search space | [Advanced research candidates](candidates/advanced-research-fields.md) | mechanisms awaiting a complete C# win |
 | design a systematic experiment | [Extreme-technique program](extreme-technique-program.md) | search strategies and verification requirements |
@@ -53,6 +54,6 @@ candidate → verified mechanism → technique entry
           → contributor-approved evidence → redacted mechanism study
 ```
 
-The public [problem-solving map](../docs/problem-solving/README.md) contains
+The public [problem-solving map](../problem-solving/README.md) contains
 reusable, reader-ready material. Unverified hypotheses remain in `research/`.
 

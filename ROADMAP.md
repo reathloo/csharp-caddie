@@ -91,7 +91,7 @@ under an explicit C# and .NET profile.
 - [ ] CI checks for links, source counts, compilation, tests, and status accuracy;
 - [ ] a documented route from `syntax-reviewed` to `verified`.
 
-The compact implementation lives in [`tools/Caddie.Verify/`](tools/Caddie.Verify/)
+The compact implementation lives in [`tools/Caddie.Verify/`](tools/Caddie.Verify)
 with all registered comparisons in one
 [`verification/cases.json`](verification/cases.json) file. Usage and evidence
 boundaries are documented in [`verification/README.md`](verification/README.md).
@@ -285,6 +285,6 @@ are satisfied. When scope changes, preserve the distinction between:
 - a current experiment;
 - an attractive but unverified research hypothesis.
 
-Concrete experiments belong under [`research/`](research/). Reader-ready
-techniques belong under [`docs/`](docs/). This roadmap records outcomes and
-gates, not every individual task.
+Concrete experiments belong under [`research/`](research). Reader-ready
+material belongs in the root-level encyclopedia sections. This roadmap records
+outcomes and gates, not every individual task.

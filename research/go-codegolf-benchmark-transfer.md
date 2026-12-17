@@ -25,9 +25,9 @@ submitted model solution has been classified.
 
 | Benchmark observation | Language-neutral mechanism | C# result |
 |---|---|---|
-| carry count from digit-sum change | fixed-delta potential replaces event simulation | [tested pattern](../docs/problem-solving/patterns/conservation-law-counting.md) |
-| quaternion product in one modular state | relabel states until transition becomes arithmetic | [42-byte tested saving](../docs/techniques/advanced-and-obscure/algebraic-state-encodings.md) |
-| parenthesis DP in digits of one integer | positional digits act as parallel DP lanes | [46-byte tested saving](../docs/techniques/advanced-and-obscure/big-integer-digit-vectorization.md) |
+| carry count from digit-sum change | fixed-delta potential replaces event simulation | [tested pattern](../problem-solving/patterns/conservation-law-counting.md) |
+| quaternion product in one modular state | relabel states until transition becomes arithmetic | [42-byte tested saving](../techniques/advanced/algebraic-state-encodings.md) |
+| parenthesis DP in digits of one integer | positional digits act as parallel DP lanes | [46-byte tested saving](../techniques/advanced/big-integer-digit-vectorization.md) |
 
 ## Additional mechanisms worth researching
 

@@ -83,5 +83,5 @@ proofs. Those remain review tasks.
 A passing registry entry confirms the declared source counts and equal observed
 behavior for its harness. The documentation's broader mathematical constraints,
 source attribution, and any earlier experiments still require separate review.
-See the [status model](../docs/reference/status-model.md) before changing an
+See the [status model](../reference/status-model.md) before changing an
 entry's evidence label.

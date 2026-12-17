@@ -1,154 +1,82 @@
 # C# Caddie
 
-**The open encyclopedia of C# code-golf techniques.**
+**A practical encyclopedia of C# code-golf techniques, problem-solving patterns, and reproducible byte savings.**
 
-[Start learning](docs/getting-started/README.md) ·
-[Explore exceptional techniques](docs/techniques/exceptional-leverage.md) ·
-[Browse the catalog](docs/techniques/catalog.md) ·
+[![Verify](https://github.com/reathloo/csharp-caddie/actions/workflows/verify.yml/badge.svg)](https://github.com/reathloo/csharp-caddie/actions/workflows/verify.yml)
+
+[Start learning](getting-started/README.md) ·
+[Browse techniques](techniques/README.md) ·
+[Rethink a problem](problem-solving/README.md) ·
+[Explore the catalog](techniques/catalog.md) ·
 [Reproduce evidence](verification/README.md)
 
-> [!WARNING]
-> **Project status: pre-1.0 research preview.** The structure and advanced
-> corpus are usable, but not every documented technique has reproducible
-> behavioral verification yet. Evidence labels describe the current confidence
-> of each entry.
+C# Caddie explains why short C# works: the language rule or structural idea
+behind a saving, its exact measurement scope, and the boundary where it stops
+being correct. Everything is readable directly on GitHub; the .NET SDK is only
+needed to reproduce registered comparisons.
 
-C# Caddie explains how short C# programs are built: which language rule or
-mathematical transformation makes a technique work, what it saves, and where
-it stops being correct. Read the encyclopedia directly on GitHub; no setup is
-needed unless you want to run the verification tools.
+## Start with your goal
 
-## Beyond local syntax
-
-The specialist collection follows transformations that can remove entire
-tables, loops, and intermediate structures:
-
-| Starting structure | Alternative representation |
+| I want to… | Go to |
 |---|---|
-| a dynamic-programming array | [parallel digits of one `BigInteger`](docs/techniques/advanced-and-obscure/big-integer-digit-vectorization.md) |
-| a finite transition table | [an algebraic state encoding](docs/techniques/advanced-and-obscure/algebraic-state-encodings.md) |
-| an embedded vocabulary | [runtime metadata as data](docs/techniques/advanced-and-obscure/runtime-metadata-as-data.md) |
-| a local-event simulation | [a conservation-law calculation](docs/problem-solving/patterns/conservation-law-counting.md) |
+| learn the measurement rules and build a correct baseline | [Getting started](getting-started/README.md) |
+| find a C# syntax, API, compiler, or runtime technique | [Techniques](techniques/README.md) |
+| change the algorithm, representation, or search strategy | [Problem solving](problem-solving/README.md) |
+| combine several mechanisms in one measured example | [Combination studies](combinations/README.md) |
+| reject attractive but invalid shortcuts | [Pitfalls](pitfalls/README.md) |
+| inspect open hypotheses and tooling ideas | [Research](research/README.md) |
 
-The [Exceptional leverage](docs/techniques/exceptional-leverage.md) selection
-explains the measured gains, applicable domains, and evidence behind these
-mechanisms. Foundational transformations remain part of the same reference.
+## Browse techniques by depth
 
-<details>
-<summary>A small example: why assumptions matter even for two bytes</summary>
-
-```csharp
-a=a+1;  // 6 bytes
-a++;    // 4 bytes
-```
-
-The easy saving is two bytes. The useful knowledge is why the two statements
-are equivalent here, and why they are not interchangeable in every expression.
-
-</details>
-
-> [!IMPORTANT]
-> This is an advanced, documentation-first reference. `syntax-reviewed` means
-> the example was checked against C# rules but may not have been compiled in the
-> repository. Every assumption is part of the technique.
-
-## Choose your route
-
-Start with the question you have now. Each route reveals more detail only when
-you need it.
-
-| Your goal | Start here |
+| Collection | What you will find |
 |---|---|
-| learn the rules and build a correct baseline | [Getting started](docs/getting-started/README.md) |
-| shorten an algorithmically difficult solution | [Problem-solving map](docs/problem-solving/README.md) |
-| find the most unusual structure-removing techniques | [Exceptional leverage](docs/techniques/exceptional-leverage.md) |
-| look up a specific C# shortening mechanism | [Technique map](docs/techniques/README.md) |
-| study several techniques working together | [Combination studies](docs/combinations/README.md) |
+| [Foundations](techniques/foundations/README.md) | broadly useful C# golf mechanics: types, operators, loops, strings, LINQ, formatting, and I/O |
+| [Advanced](techniques/advanced/README.md) | structural encodings, packed representations, synthesis, modern APIs, and proof-sensitive rewrites |
+| [Obscure](techniques/obscure/README.md) | rare compiler, runtime, exception, `dynamic`, unsafe, and environment-dependent techniques |
 
-<details>
-<summary><strong>More focused routes</strong></summary>
-
-- [Project roadmap](ROADMAP.md)
-- [Reproduce technique evidence](verification/README.md)
-- [Complete technique catalog](docs/techniques/catalog.md)
-- [Advanced and obscure techniques](docs/techniques/advanced-and-obscure/README.md)
-- [Expert practice](docs/getting-started/expert-practice.md)
-- [Cross-language transfer](docs/getting-started/cross-language-transfer.md)
-- [Pitfalls and false optimizations](docs/pitfalls/README.md)
-- [Current code.golf platform profile](docs/reference/code-golf-platform-profile.md)
-- [Reference and editorial rules](docs/reference/README.md)
-- [Research program and evidence queue](research/README.md)
-
-</details>
+Difficulty and obscurity are not the same. **Advanced** entries usually demand
+more involved reasoning; **Obscure** entries are separated because they are
+unusual, counterintuitive, or especially environment-sensitive.
 
 ## From challenge to short program
 
 ```text
-contract → problem signature → algorithm or representation
+contract → correct baseline → problem signature → representation
          → C# techniques → combinations → verification
 ```
 
-The [problem-solving map](docs/problem-solving/README.md) covers the structural
-half of this route. The [technique map](docs/techniques/README.md) covers the
-C#-specific half.
+The [problem-solving map](problem-solving/README.md) covers the structural half
+of this route. It also gives unconventional approaches their own visible home:
+[Flaky solutions](problem-solving/flaky-solutions.md) measures deliberate
+partial-success candidates, while [Cheeses](problem-solving/cheeses.md) records
+generator, judge, runtime, and contract shortcuts.
 
-## How to read an entry
+> [!IMPORTANT]
+> Every assumption is part of the technique. A shorter fragment is evidence of
+> a saving only when both variants have the same scope and declared behavior.
 
-Each entry follows the same route:
+## How entries are organized
 
-1. compare an exact **Baseline** with a **Golfed variant**;
-2. identify the C# or .NET rule that permits the rewrite;
-3. restrict it to an explicit equivalence domain;
-4. compare characters and UTF-8 bytes at the same scope;
-5. follow related techniques and combinations.
+Each technique page aims to provide:
 
-The short classification line below each page title tells you how difficult,
-general, risky, and obscure the technique is. Detailed environment and source
-metadata stays at the bottom so it does not interrupt the explanation.
+1. an exact **Baseline** and **Golfed variant**;
+2. the C#/.NET or mathematical reason the rewrite works;
+3. constraints and a concrete failure boundary;
+4. character and UTF-8-byte counts at the same scope;
+5. an evidence status and links to related mechanisms.
 
-## What this project optimizes
+Use the [complete catalog](techniques/catalog.md) when you want to filter by
+mechanism, status, risk, or topic instead of browsing by depth.
 
-| Measured scope | What must be counted |
-|---|---|
-| Expression | the exact expression |
-| Statement | the statement and required punctuation |
-| Function | the complete submitted function or lambda |
-| Program | the complete source under a declared build profile |
+## Reproduce the checked examples
 
-Characters and UTF-8 bytes are recorded separately. Scores from different
-scopes cannot be compared directly. Start with
-[challenge contracts and measurement](docs/getting-started/concepts-and-measurement.md)
-before trusting a local saving.
-
-## Reference profile
-
-- **Language:** C# 14
-- **Runtime:** .NET 10
-- **Source:** UTF-8 without BOM, LF line endings
-- **Stable corpus:** no preview features
-
-A page may support older versions. Its minimum requirements appear in the final
-`Entry metadata` section.
-
-## Current state
-
-The repository contains foundational guides, compiler-checked advanced entries,
-multi-technique combination studies, and an active research queue. A compact
-[verification module](verification/README.md) now reproduces the first measured
-Baseline/Golfed comparisons; the next evidence layer expands that registry and
-adds generated reports and broader coverage. The existing CI runs the
-registered comparisons; it does not verify every example in the encyclopedia.
-
-## Reproduce a comparison
-
-With the .NET 10 SDK installed, run from the repository root:
+The reference profile is **C# 14 on .NET 10**, with UTF-8 source without a BOM.
+Run the registered differential checks from the repository root:
 
 ```sh
 dotnet run --project tools/Caddie.Verify -- verify
 ```
 
-Read the [verification guide](verification/README.md) for measurement commands
-and the limits of differential testing. Development priorities are recorded in
-the [roadmap](ROADMAP.md). Editorial requirements, source handling, and citation
-information are available in [Contributing](CONTRIBUTING.md),
-[Source policy](docs/reference/source-policy.md), and [CITATION.cff](CITATION.cff).
+The [verification guide](verification/README.md) explains measurement, generated
+reports, documentation checks, and the limits of the current evidence. Shared
+terminology and platform assumptions live in the [reference desk](reference/README.md).

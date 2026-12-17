@@ -145,7 +145,7 @@ Then compare every plausible C# carrier at complete scope. Static typing, namesp
 cost, eager evaluation, UTF-8 source scoring, and missing truthiness frequently
 reverse a win that is obvious in Python, JavaScript, Haskell, or a golfing language.
 
-See [Transfer code-golf ideas into C#](../docs/getting-started/cross-language-transfer.md)
+See [Transfer code-golf ideas into C#](../getting-started/cross-language-transfer.md)
 for the working translation matrix and rejection checklist.
 
 ## Verification ladder

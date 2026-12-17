@@ -5,7 +5,7 @@ algorithms, or canonicalization phases. It separates demonstrated C# wins from
 promising ideas that still need a challenge-sized break-even result.
 
 Readers looking only for already demonstrated techniques should start with the
-user-facing [Exceptional leverage](../docs/techniques/exceptional-leverage.md)
+user-facing [Exceptional leverage](../techniques/exceptional-leverage.md)
 showcase. This page continues beyond that evidence boundary into candidates and
 experiments.
 
@@ -13,13 +13,13 @@ experiments.
 
 | Mechanism | Structural effect | Current evidence |
 |---|---|---|
-| [Unicode character packing](../docs/techniques/advanced-and-obscure/unicode-character-packing.md) | several payload values per source scalar | compiled; character-score win |
-| [Base conversion as decompression](../docs/techniques/advanced-and-obscure/base-conversion-decompression.md) | numeric carrier expands into digit text | compiled; 27-byte win |
-| [Runtime metadata as data](../docs/techniques/advanced-and-obscure/runtime-metadata-as-data.md) | framework table replaces embedded literal | compiled; 89-byte win |
-| [Equivalent-output search](../docs/problem-solving/patterns/equivalent-output-search.md) | removes unnecessary canonicalization or computation | tested under explicit contract |
-| [Algebraic state encodings](../docs/techniques/advanced-and-obscure/algebraic-state-encodings.md) | transition table becomes modular arithmetic | tested; 42-byte win |
-| [BigInteger digit-vector DP](../docs/techniques/advanced-and-obscure/big-integer-digit-vectorization.md) | one integer operation updates a DP vector | tested; 46-byte win |
-| [Conservation-law counting](../docs/problem-solving/patterns/conservation-law-counting.md) | event simulation becomes a potential difference | tested; 12-byte win |
+| [Unicode character packing](../techniques/advanced/unicode-character-packing.md) | several payload values per source scalar | compiled; character-score win |
+| [Base conversion as decompression](../techniques/advanced/base-conversion-decompression.md) | numeric carrier expands into digit text | compiled; 27-byte win |
+| [Runtime metadata as data](../techniques/obscure/runtime-metadata-as-data.md) | framework table replaces embedded literal | compiled; 89-byte win |
+| [Equivalent-output search](../problem-solving/patterns/equivalent-output-search.md) | removes unnecessary canonicalization or computation | tested under explicit contract |
+| [Algebraic state encodings](../techniques/advanced/algebraic-state-encodings.md) | transition table becomes modular arithmetic | tested; 42-byte win |
+| [BigInteger digit-vector DP](../techniques/advanced/big-integer-digit-vectorization.md) | one integer operation updates a DP vector | tested; 46-byte win |
+| [Conservation-law counting](../problem-solving/patterns/conservation-law-counting.md) | event simulation becomes a potential difference | tested; 12-byte win |
 
 ## Seed mining: a program-sized dictionary key
 
