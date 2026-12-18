@@ -27,6 +27,12 @@ This is a provenance and research queue, not a finished bibliography. Links here
 - [`Convert.ToString` base conversion](https://learn.microsoft.com/dotnet/api/system.convert.tostring)
 - [`Enum.GetNames`](https://learn.microsoft.com/dotnet/api/system.enum.getnames)
 - [`Random` implementation and reproducibility notes](https://learn.microsoft.com/dotnet/fundamentals/runtime-libraries/system-random)
+- [Overload resolution and type inference](https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/expressions#1263-type-inference)
+- [Conditional target typing](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/conditional-operator)
+- [`Type.GetMembers` ordering](https://learn.microsoft.com/dotnet/api/system.type.getmembers)
+- [`CultureInfo.InvariantCulture`](https://learn.microsoft.com/dotnet/api/system.globalization.cultureinfo.invariantculture)
+- [.NET regex grouping constructs](https://learn.microsoft.com/dotnet/standard/base-types/grouping-constructs-in-regular-expressions)
+- [.NET regex substitutions](https://learn.microsoft.com/dotnet/standard/base-types/substitutions-in-regular-expressions)
 
 ## Modern language specifications
 
@@ -101,6 +107,13 @@ This is a provenance and research queue, not a finished bibliography. Links here
 - [Equality Saturation: A New Approach to Optimization](https://www.cs.cornell.edu/~ross/publications/eqsat/)
 - [The Smallest Grammar Problem](https://doi.org/10.1109/TIT.2005.850116)
 - [Berlekamp–Massey register synthesis notes](https://www.math.ias.edu/~goresky/pdf/algebraic0.pdf)
+- [SEQUITUR hierarchical grammar inference](https://arxiv.org/abs/cs/9709102)
+- [Re-Pair dictionary compression](https://doi.org/10.1109/5.892708)
+- [Program Synthesis by Sketching and CEGIS](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-176.html)
+- [AlphaCode program generation, filtering, and clustering](https://doi.org/10.1126/science.abq1158)
+- [FunSearch with executable evaluators](https://doi.org/10.1038/s41586-023-06924-6)
+- [Expert and novice problem representation](https://doi.org/10.1126/science.208.4450.1335)
+- [Design fixation](https://doi.org/10.1016/0142-694X(91)90003-F)
 
 Stack Exchange contributions use CC BY-SA versions determined by contribution date. Use these pages for discovery and provenance; do not copy their content into MIT-licensed project text without satisfying the applicable license.
 

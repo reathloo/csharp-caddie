@@ -40,6 +40,12 @@ Before interviews begin, define consent, quotation, attribution, anonymization, 
 | explore a specific search space | [Advanced research candidates](candidates/advanced-research-fields.md) | mechanisms awaiting a complete C# win |
 | design a systematic experiment | [Extreme-technique program](extreme-technique-program.md) | search strategies and verification requirements |
 | compare carriers and decoders | [Packing optimizer](packing-optimizer.md) | a proposed tool and its measurement contract |
+| search structured fixed data | [Grammar and recurrence synthesis](grammar-and-recurrence-synthesis.md) | straight-line grammars, generators, sparse corrections, and C# emitter costs |
+| combine several state dimensions | [Product-state encodings](product-state-encodings.md) | mixed radix, bit fields, CRT, reachability, and traversal order |
+| search target types and overloads | [Type-context search](type-context-search.md) | Roslyn-backed context enumeration and complete-call costs |
+| harvest stable framework data | [Runtime-oracle search](runtime-oracle-search.md) | indexed BCL outputs, stability tiers, and recovery costs |
+| search accepted witnesses | [Validator-aware search](validator-aware-search.md) | validator autopsy, labels, order, seeds, and counterexamples |
+| plan finished research tools | [Tooling program](tooling-program.md) | Caddie CLI, Pack, Flaky Lab, Program Synthesis, and finish gates |
 | examine a worked transfer analysis | [Benchmark transfer audit](go-codegolf-benchmark-transfer.md) | public solutions, reconstructed mechanisms, and limitations |
 | check existing coverage | [Coverage audit](coverage-audit.md) | promoted ideas and remaining gaps |
 | locate original evidence | [Source index](source-index.md) | discovery sources and primary references |
@@ -56,4 +62,7 @@ candidate → verified mechanism → technique entry
 
 The public [problem-solving map](../problem-solving/README.md) contains
 reusable, reader-ready material. Unverified hypotheses remain in `research/`.
+Long model-assisted sessions can be handed off with the
+[chat research capsule](../templates/chat-research-capsule.md); its sensitive
+section must be removed before any public material is promoted.
 

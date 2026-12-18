@@ -81,6 +81,8 @@ The following familiar APIs may appear in comparisons, but do not deserve standa
 - implement the documentation-first packing-optimizer plan only after its measurement and verification profile is fixed;
 - search stable BCL metadata as a dictionary and score recovered bytes per source character;
 - test grammar/rewrite compression and short recurrence synthesis against complete C# decoder cost;
+- use the dedicated grammar/recurrence experiment contract and keep abstract
+  compression results separate from emitted C# wins;
 - test seed mining only for multi-witness challenges under a pinned runtime profile;
 - synthesize weighted statistics, modular substitutions, and separating witnesses identified by the go/codegolf transfer audit;
 - co-synthesize initializer, transition, terminal sentinel, and output decoder rather than optimizing each locally;
@@ -92,6 +94,12 @@ The following familiar APIs may appear in comparisons, but do not deserve standa
 - verify culture-free and Unicode-aware alternatives only when they remain source-competitive;
 - build a finite-domain expression enumerator with a UTF-8-aware C# cost model;
 - co-synthesize hash functions and their lookup-table layouts;
+- retain contextually distinct representatives by type, constant status,
+  precedence, effects, and selected overload rather than value vector alone;
+- minimize observable automaton states before state assignment and compare
+  mixed-radix, bit-field, and CRT product encodings;
+- prototype validator-aware witness and deterministic-seed search separately
+  from whole-run flaky experiments;
 - extract mechanisms from author explanations without reproducing complete submissions.
 - find additional complete-program break-even points for `BigInteger` digit
   vectors and regex state machines beyond the tested anchors;

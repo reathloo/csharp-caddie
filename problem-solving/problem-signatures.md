@@ -10,6 +10,8 @@ will win.
 |---|---|
 | a small finite input domain | [finite-domain behavior](patterns/finite-domain-behavior.md), bitsets, inverse lookups, synthesized hashes |
 | fixed data with repetition or structure | formulas, differences, strings, packed fields |
+| fixed data has hierarchical repetition or a short generator | [grammar and recurrence synthesis](../research/grammar-and-recurrence-synthesis.md) |
+| several independent small state dimensions repeat together | [product-state encodings](../research/product-state-encodings.md) |
 | several passes over the same values | [pass fusion and streaming](patterns/pass-fusion-and-streaming.md) |
 | nested rectangular loops | [linearized traversal](patterns/grid-linearization.md) or coordinate-free state |
 | only recent history matters | [bounded recurrence state](patterns/bounded-state-recurrences.md) |
@@ -21,6 +23,8 @@ will win.
 | repeated local events have a fixed global effect | [conservation-law counting](patterns/conservation-law-counting.md) |
 | adjacent transition differences cancel | [telescoping state differences](../techniques/advanced/telescoping-state-differences.md) |
 | input, visited state, latest item, and output repeat the same information | [state-role fusion](patterns/state-role-fusion.md) |
+| casts, type arguments, or adapters dominate an overloaded call | [type-context search](../research/type-context-search.md) |
+| required text resembles standardized framework vocabulary | [runtime metadata](../techniques/obscure/runtime-metadata-as-data.md) and [oracle search](../research/runtime-oracle-search.md) |
 
 ## Small finite domains
 
