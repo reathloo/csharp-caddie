@@ -131,6 +131,7 @@ about hidden source.
 
 ## Next references
 
+- [Search discipline for difficult human/model-assisted sessions](../problem-solving/search-discipline.md)
 - [Systematic solving workflow](solving-workflow.md)
 - [Transfer patterns from other languages](cross-language-transfer.md)
 - [Advanced techniques](../techniques/advanced/README.md)

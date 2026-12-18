@@ -14,6 +14,7 @@ before individual tricks.
 | How do I improve a working solution? | [Systematic solving workflow](solving-workflow.md) |
 | Which structural idea fits this problem? | [Problem-solving map](../problem-solving/README.md) |
 | How do I train beyond memorized tricks? | [Expert practice](expert-practice.md) |
+| How do I preserve alternatives, counterexamples, and model-assisted findings? | [Search discipline](../problem-solving/search-discipline.md) |
 | How do I import ideas from other languages? | [Cross-language transfer](cross-language-transfer.md) |
 | How do I understand dense golfed C#? | [Reading golfed C#](reading-golfed-csharp.md) |
 | Which technique fits my current bottleneck? | [Technique catalog](../techniques/catalog.md) |

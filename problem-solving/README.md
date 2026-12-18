@@ -14,6 +14,7 @@ modeled*, not on a particular C# spelling.
 | the baseline contains several passes, collections, or state values | [Algorithmic patterns](patterns/README.md) |
 | you want a repeatable end-to-end process | [Systematic solving workflow](../getting-started/solving-workflow.md) |
 | you want to train search rather than memorize tricks | [Expert practice](../getting-started/expert-practice.md) |
+| you want to manage a difficult human/model-assisted search | [Search discipline](search-discipline.md) |
 
 ## Conventional structural work
 
