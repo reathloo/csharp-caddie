@@ -8,6 +8,11 @@ C# Caddie's stable C# 14 / .NET 10 reference environment.
 > [`889f0cf`](https://github.com/code-golf/code-golf/tree/889f0cffffb82df7f94fc3aa9ece12de7914dd9a)
 > on 2026-11-28. Recheck the runner before relying on it for a submission.
 
+The live [code.golf About page](https://code.golf/about) reported **C# 15.0 on
+.NET 11.0.1** on 2026-12-18. The table below remains the repository-backed
+snapshot at the pinned commit; the version difference demonstrates why live and
+source snapshots must be recorded separately.
+
 ## Compiler and runtime
 
 | Property | Observed profile |
