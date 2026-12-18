@@ -86,6 +86,83 @@ does not claim that they beat ordinary C# at complete-program scope.
 These are hypothesis generators, not automatic wins. Balancing groups and
 capture-history access are particularly easy to make longer than a direct loop.
 
+## Engine state available to the program
+
+### Capture history
+
+For a quantified capturing group, `Group.Value` exposes the last successful
+capture while `Group.Captures` retains the capture history in the ordinary
+backtracking engine. That history can sometimes replace a token list or explicit
+stack. It is not preserved under `RegexOptions.NonBacktracking`, where capture
+loops expose only the last capture.
+
+### Balancing groups and conditionals
+
+The .NET-only form `(?<a-b>...)` subtracts the most recent capture of `b`, can
+capture the intervening range in `a`, and fails when `b` is empty. A capture
+collection can therefore act as a counter or restricted stack for nesting and
+equal-count conditions. It is not an arbitrary value stack. The pattern must
+also test for leftover captures when the contract requires balance.
+
+Conditionals `(?(name)yes|no)` branch on capture existence. They can test stack
+emptiness inside the pattern, but their syntax and backtracking alternatives
+must beat an ordinary C# branch at complete scope.
+
+### Backreferences
+
+Backreferences compare with the most recent capture and can express repeated
+fragments or runs whose content is not known in advance. An unmatched group
+makes its backreference fail. Numeric forms can also be confused with octal
+escapes; named groups make the intent clearer but cost more source.
+
+## Traversal controls
+
+The `\G` anchor requires the next match to begin where the previous match ended,
+allowing a tokenizer to reject gaps without maintaining a separate index.
+
+`RightToLeft` changes both search direction and pattern evaluation direction;
+lookaround keeps its own logical direction. It cannot be enabled inline and
+therefore pays an options argument. Treat “removes `Reverse`” as a candidate,
+not a conclusion, and test the order observed by a stateful `MatchEvaluator`.
+
+## Output sublanguage
+
+Replacement strings support captures and context tokens including `$1`,
+`${name}`, `$&` (match), ``$` `` (prefix), `$'` (suffix), `$+` (last captured
+group), and `$_` (whole input). Pattern escaping, C# literal escaping, and
+replacement escaping are separate cost layers.
+
+`Regex.Split` includes captured delimiters in its output and can emit empty
+elements for adjacent matches. That can combine splitting and extraction, or
+silently create a different result shape.
+
+## Engine-mode compatibility
+
+| Mechanism | Ordinary backtracking | `RightToLeft` | `NonBacktracking` |
+|---|---|---|---|
+| capture history | all captures | order-sensitive | last capture only |
+| backreferences | supported | changed evaluation direction | unsupported |
+| balancing groups | supported | order-sensitive | unsupported |
+| lookaround/conditionals | supported | direction-sensitive | unsupported |
+| `\G` | supported | direction-sensitive | unsupported |
+
+`NonBacktracking` can give predictable linear-time behavior, but it removes most
+of the stateful mechanisms investigated here. Engine choice is semantic, not
+merely a performance flag.
+
+## Complete-source cost ledger
+
+```text
+pattern + C# escaping + Regex access/import + options
++ replacement template or evaluator + capture consumer
++ materialization + output adaptation
+```
+
+Required experiments include empty input, adjacent and overlapping matches,
+failed optional groups, nested unbalanced input, left/right traversal order,
+Unicode code units versus scalars, and a long near-match that exercises the
+timeout boundary. Preserve a direct scanner as the oracle.
+
 ## Constraints and failure boundaries
 
 - Replacement normally processes non-overlapping matches. A task that requires
@@ -144,3 +221,9 @@ constructed Baseline/Golfed pair in the central registry.
   - <https://learn.microsoft.com/dotnet/api/system.text.regularexpressions.matchevaluator>
   - <https://learn.microsoft.com/dotnet/standard/base-types/grouping-constructs-in-regular-expressions>
   - <https://learn.microsoft.com/dotnet/api/system.text.regularexpressions.regexoptions>
+  - <https://learn.microsoft.com/dotnet/standard/base-types/regular-expression-options#right-to-left-mode>
+  - <https://learn.microsoft.com/dotnet/standard/base-types/backreference-constructs-in-regular-expressions>
+  - <https://learn.microsoft.com/dotnet/standard/base-types/substitutions-in-regular-expressions>
+  - <https://learn.microsoft.com/dotnet/standard/base-types/anchors-in-regular-expressions>
+  - <https://learn.microsoft.com/dotnet/api/system.text.regularexpressions.regex.split>
+  - <https://learn.microsoft.com/dotnet/standard/base-types/backtracking-in-regular-expressions>

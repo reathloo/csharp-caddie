@@ -50,6 +50,10 @@ across major .NET versions. Promotion therefore requires:
 
 ## Grammar and rewrite-system compression
 
+The full search contract, emitter costs, recurrence domains, and promotion gate
+are maintained in
+[grammar and recurrence synthesis](grammar-and-recurrence-synthesis.md).
+
 A long structured string may have a short straight-line grammar:
 
 ```text
@@ -120,6 +124,9 @@ systematic cross-API search remains open.
 
 ## Runtime-resource harvesting beyond metadata
 
+The offline scanner design and stability tiers are maintained in
+[runtime-oracle search](runtime-oracle-search.md).
+
 Further possible dictionaries include invariant culture tables, Unicode data,
 known type/member names, and standardized formatting output. Exception text,
 assembly versions, paths, and machine state are lower-quality carriers because
@@ -146,6 +153,12 @@ the local machine as an implicit challenge input.
    abstract grammar size.
 6. Run seed mining only against challenges with many accepted witnesses and a
    pinned runtime.
+
+Product-state enumeration, type-context search, and validator-aware witness
+generation have separate experiment contracts in
+[product-state encodings](product-state-encodings.md),
+[type-context search](type-context-search.md), and
+[validator-aware search](validator-aware-search.md).
 
 ## Research sources
 
