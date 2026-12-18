@@ -173,6 +173,11 @@ representations, and state encodings rather than only documenting known ones.
 
 ### Candidate tools
 
+- a unified Caddie CLI for count, compare, verification, and machine-readable
+  candidate records;
+- **Flaky Lab**, a reproducible whole-run experiment application for
+  partial-success candidates, fixed failures, seeds, holdouts, and
+  counterexamples;
 - a finite-domain expression synthesizer with a C# type model;
 - an algebraic state-numbering and transition-formula searcher;
 - a hash and lookup-layout synthesizer;
@@ -181,6 +186,10 @@ representations, and state encodings rather than only documenting known ones.
 - recurrence, finite-difference, and sparse-correction search;
 - weighted-statistic and interval-predicate synthesis;
 - a UTF-8-aware cost model for emitted C# source.
+
+Flaky Lab and the finite-domain Program Synthesis track are accepted future
+project directions. They are not yet implemented. Their scope, order, and
+finish gates are defined in the [tooling program](research/tooling-program.md).
 
 ### Exit criteria
 
