@@ -71,6 +71,42 @@ Useful expression families include:
 The mathematically most natural numbering is often not the cheapest textual
 numbering.
 
+## Formal relabeling and proof
+
+Let `p` map each logical state to its numeric encoding. For transition `T_a`
+on input symbol `a`, the encoded transition must satisfy:
+
+```text
+E_a(p(s)) = p(T_a(s))
+```
+
+Equivalently, `E_a = p ∘ T_a ∘ p⁻¹` for a bijective numbering. Initialization
+uses `p(start)` and the final decoder applies the inverse observable mapping.
+This conjugation view explains why renumbering preserves behavior and why the
+initial value and decoder must be optimized with the transition.
+
+Before searching numberings, minimize states under the actual observation
+model. Two states can merge only when no permitted future input distinguishes
+their acceptance, output, termination, or other observed effects. Equal current
+output is insufficient.
+
+For a finite machine, exhaustive checking of the equation above for every valid
+state and input symbol, plus correct initialization, closure, and final decoding,
+supports an induction proof over input length. A test of many complete words is
+then useful corroboration rather than the only argument.
+
+## Redundant and product encodings
+
+The machine representation need not be bijective. Embedding `n` logical states
+in a larger power-of-two space can make `&mask` cheaper than `%n`, provided the
+initial code and every permitted transition remain in the valid subset or all
+extra codes have deliberately equivalent behavior.
+
+Several independent components can also share one integer through mixed radix,
+bit fields, or Chinese-remainder residues. These encodings have additional
+coprimality, invalid-state, overflow, and traversal-order obligations; see the
+[product-state research plan](../../research/product-state-encodings.md).
+
 ## Broader applications
 
 - small groups, orientations, and rotations;
@@ -104,6 +140,7 @@ numbering.
 - [Search-synthesized hashes](search-synthesized-hash-lookups.md)
 - [Numeric-domain abuse](../obscure/numeric-domain-abuse.md)
 - [Bounded recurrence state](../../problem-solving/patterns/bounded-state-recurrences.md)
+- [Product-state encodings](../../research/product-state-encodings.md)
 
 ## Provenance
 
@@ -143,3 +180,5 @@ compilation, measurement, and differential execution.
 - **Sources:**
   - <https://bjin.github.io/go-codegolf-benchmark/#why/finding-a-different-approach>
   - <https://github.com/bjin/go-codegolf-benchmark/blob/master/solutions/09.json>
+  - [Algorithms for optimal state assignment](https://www.cs.columbia.edu/~rmf/arvlsi-95.pdf)
+  - [Hopcroft, finite-state minimization](https://www.cs.cmu.edu/~cdm/resources/Hopcroft1971.pdf)

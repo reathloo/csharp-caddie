@@ -75,7 +75,13 @@ comparisons, ?:, casts
 selected short framework calls
 ```
 
-Deduplicate candidates by their output vector over the domain. For each vector, retain the shortest source expression. This converts millions of syntax trees into a much smaller table of observable behaviors.
+Deduplicate candidates by a contextual observation signature rather than output
+values alone. At minimum retain static type, constant-expression status,
+precedence class, checked context, and output vector. When effects are legal,
+also record exceptions, termination, mutation, and observable I/O. Keep a small
+Pareto set when different representatives embed more cheaply in different
+parents. This avoids pruning an expression that later removes a cast, binds a
+shorter overload, or needs fewer parentheses.
 
 ### Hash and table co-synthesizer
 
@@ -86,6 +92,11 @@ decoder bytes + table bytes + adaptation bytes
 ```
 
 Candidate hash components include length, selected characters, sums, XORs, polynomial recurrences, shifts, masks, and chained moduli.
+
+Search direct retrieval functions before requiring a unique index and table.
+When several outputs are accepted, bucket inputs only when their accepted sets
+have a common representative; globally coupled witnesses require the full
+validator.
 
 ### State-machine synthesizer
 
@@ -99,6 +110,12 @@ Represent a loop as transitions over a small tuple of integers and search for:
 - exception or sentinel termination.
 - algebraic relabelings that turn a transition table into an affine or modular recurrence;
 - coupled initialization and output decoding selected together with the transition.
+
+First minimize states under the declared observation model, then search state
+assignments. For a finite machine, verify the encoded transition equation over
+every state/input pair, closure, initialization, and decoding. Explore mixed
+radix, bit-field, and CRT product states only with explicit reachability and
+order constraints.
 
 ### Literal and representation search
 
