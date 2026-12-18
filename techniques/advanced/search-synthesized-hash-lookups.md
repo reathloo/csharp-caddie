@@ -84,6 +84,34 @@ classes; categorization problems need one class per label; challenges accepting
 several equivalent outputs may permit an even coarser partition after the
 validator contract is analyzed.
 
+## Try direct retrieval before preserving identity
+
+A perfect hash first preserves which key was supplied and then indexes stored
+data. Golf often needs less: only the required observable value on the declared
+domain. Search direct functions such as XOR, modular, polynomial, or linear
+maps before committing to a separate index and carrier:
+
+```text
+key → required value
+```
+
+instead of:
+
+```text
+key → unique index → stored value
+```
+
+This is the static-function or retrieval view used by structures such as
+Bloomier filters. Their concrete data structures are normally too expensive for
+short C# source, but the distinction is useful: key identity is not part of the
+contract unless some later operation observes it.
+
+When input `x` permits an accepted set `A(x)`, a bucket is locally valid only if
+the accepted sets of all colliding inputs have a nonempty intersection. Choose
+the cheapest common value from that intersection. This shortcut is invalid for
+globally coupled outputs—unique labels, paths, schedules, or other cross-item
+constraints require the complete validator in the search loop.
+
 ## Co-synthesize hash, carrier, and decoder
 
 Minimizing the hash expression alone is the wrong objective. Search the complete
@@ -140,9 +168,16 @@ size:
 - Unicode carrier characters have different character and UTF-8-byte costs.
 
 Deduplicate candidates by their behavior vector on the valid domain. For each
-vector, retain the cheapest complete C# spelling, not merely the tree with the
-fewest nodes. This turns many syntactic expressions into a smaller collection
-of observable mappings.
+vector, retain contextually distinct cheap C# spellings, not merely the tree
+with the fewest nodes. A safe search key includes at least static type,
+constant-expression status, precedence class, checked context, and behavior
+vector. If effects are permitted, it must also retain exceptions, mutations,
+termination, and observable I/O. Equal numeric outputs do not make `int`,
+`uint`, `long`, and `char` expressions interchangeable inside a parent call.
+
+Keep a small Pareto set when one representative is shorter alone but another
+avoids a cast, binds a cheaper overload, or needs fewer parentheses in its
+eventual context.
 
 ## Counterexample-guided search
 
@@ -247,6 +282,9 @@ This is conditionally correct superoptimization: equivalence is required only ov
   transition table can disappear into a recurrence instead of being packed.
 - Compare [runtime metadata](../obscure/runtime-metadata-as-data.md) before embedding a
   carrier that the framework already exposes.
+- Feed accepted-output sets into
+  [validator-aware search](../../research/validator-aware-search.md) when one
+  fixed output per input is not required.
 
 ## Related techniques
 
@@ -289,3 +327,5 @@ globally minimal or that every listed grammar family has been implemented.
   - [Magic hashes via modular linear systems](https://lydxn.github.io/posts/fun-with-magic-hashes-in-python/)
   - <https://theory.stanford.edu/~aiken/publications/papers/oopsla15a.pdf>
   - <https://doi.org/10.1145/3632913>
+  - [The Bloomier Filter](https://www.cs.princeton.edu/~chazelle/pubs/soda04.pdf)
+  - [Program Synthesis](https://web.eecs.umich.edu/~weimerw/2022-481F/readings/Gulwani17.pdf)

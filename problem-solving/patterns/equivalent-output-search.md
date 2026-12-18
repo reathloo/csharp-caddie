@@ -53,6 +53,22 @@ subject to program(x) ∈ A(x) for every valid x
 This enlarges the optimization space from equivalent programs for one output
 to programs that may deliberately choose different accepted outputs.
 
+## Audit the validator as a pipeline
+
+Do not reduce “the validator accepts it” to one Boolean. Record each observable
+stage:
+
+```text
+process result → parser → normalization → local constraints
+               → global completeness/uniqueness constraints → acceptance
+```
+
+Check extra tokens and lines, whitespace, order, multiplicity, casing, numeric
+parsing, tolerance, `NaN`, arbitrary labels, uniqueness, stdout, stderr, exit
+behavior, and timeout. Use only freedoms established by the authoritative
+contract or validator. An accidental checker weakness is a cheese and must be
+dated separately.
+
 ## High-value transformations
 
 ### Remove canonicalization
@@ -85,6 +101,18 @@ When arbitrary labels are accepted, select labels that improve later parsing,
 packing, arithmetic, or output. A renaming can turn a mapping into an offset or
 make several states share low bits.
 
+### Search deterministic seeds
+
+When many witnesses are accepted, search offline for a seed whose deterministic
+generator produces one. Count the seed, generator, and adaptation together. Pin
+the runtime and exact call sequence: .NET does not guarantee that the same
+`Random(seed)` sequence survives major runtime-version changes.
+
+A fixed seed verified over the complete domain is a compressed witness choice,
+not a flaky result. A seed tested only on examples remains a hypothesis;
+unseeded partial whole-run success belongs under flaky solutions. The full tool
+contract is in [validator-aware search](../../research/validator-aware-search.md).
+
 ## Proof obligation
 
 The transformed program need not match the baseline byte for byte. It must
@@ -114,6 +142,8 @@ challenge validator—not raw output when raw equality is intentionally absent.
 - [Symmetry reduction](symmetry-and-periodicity.md) can choose a canonical domain before output.
 - [Pass fusion](pass-fusion-and-streaming.md) becomes possible after order requirements disappear.
 - Seed mining can search a large accepted witness space offline.
+- [Validator-aware search](../../research/validator-aware-search.md) can
+  co-design witness, label, order, and generator.
 - Packed lookup tables can be co-designed after arbitrary labels are chosen.
 
 ## Verification
@@ -144,4 +174,6 @@ order requirement can also remove storage, comparison logic, and whole passes.
 - **Reference environment:** C# 14 · .NET 10
 - **Measurement scopes:** `function`, `program`
 - **Typical impact:** Structural; potentially algorithm-eliminating
-- **Sources:** Challenge contract and validator; no external behavior assumed
+- **Sources:**
+  - Challenge contract and validator
+  - <https://learn.microsoft.com/dotnet/api/system.random>

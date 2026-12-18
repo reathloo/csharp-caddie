@@ -82,6 +82,18 @@ When a challenge embeds recognizable words or labels:
 This is especially valuable for calendars, colors, file modes, HTTP concepts,
 numeric labels, and other standardized vocabularies.
 
+Model every candidate as a complete oracle expression:
+
+```text
+key + acquisition + selector + transform + adapter
+```
+
+The shortest acquisition call can lose after filtering aliases, empty calendar
+entries, culture differences, or ordering. A future offline scanner should
+index outputs under a pinned runtime and rank complete recovery expressions,
+not raw recovered-string length. The detailed experiment contract is in
+[runtime-oracle search](../../research/runtime-oracle-search.md).
+
 ## Constraints and false wins
 
 - `nameof(X)` is not free data when spelling `X` is already as long as the
@@ -90,6 +102,12 @@ numeric labels, and other standardized vocabularies.
 - Culture-sensitive tables are not portable without an explicit profile.
 - Exception messages and implementation type names can change between versions.
 - The API may return data in a different order or include extra aliases.
+- Reflection enumeration can be deterministic for one assembly yet change when
+  the target framework or assembly metadata changes.
+- Invariant culture removes user customization, not every runtime- or
+  Unicode-version dependency.
+- Character and string lookup overloads can use different default comparison
+  behavior.
 - A challenge can forbid reading environmental or external data; framework
   metadata still has to be legal under its rules.
 
@@ -108,6 +126,7 @@ numeric labels, and other standardized vocabularies.
 - [Formatting](../foundations/formatting.md)
 - [Runtime and project configuration](../foundations/runtime-and-project-configuration.md)
 - [Equivalent-output search](../../problem-solving/patterns/equivalent-output-search.md)
+- [Runtime-oracle search](../../research/runtime-oracle-search.md)
 
 ## Verification
 
@@ -136,3 +155,5 @@ as UTF-8 without BOM and without a trailing newline.
 - **Sources:**
   - <https://learn.microsoft.com/dotnet/api/system.enum.getnames>
   - <https://learn.microsoft.com/dotnet/api/system.type.name>
+  - <https://learn.microsoft.com/dotnet/api/system.type.getmembers>
+  - <https://learn.microsoft.com/dotnet/api/system.globalization.cultureinfo.invariantculture>
