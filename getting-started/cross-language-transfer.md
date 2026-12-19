@@ -59,7 +59,7 @@ vectors, and multiplication computes convolution.
 
 The C# spelling is expensive. `System.Numerics` is not part of every implicit
 using set, and a decoder may dominate a small table. However, the tested
-[`BigInteger` digit-vector DP](../techniques/advanced/big-integer-digit-vectorization.md)
+[`BigInteger` digit-vector DP](../techniques/obscure/big-integer-digit-vectorization.md)
 shows the stronger use: keep the vector packed and update all lanes with one
 addition and positional shift. Every application still needs a bound proving
 that carries or borrows cannot couple adjacent lanes.
@@ -128,13 +128,29 @@ Ask these questions before investing in a foreign-language idea:
 5. Measure complete source under the target profile.
 6. Keep negative results when they establish a break-even point.
 
+## Transfers that stop at the runtime boundary
+
+Some C tricks depend on missing prototypes, stale stack arguments, a fixed ABI,
+or undefined behavior. Managed C# does not expose those premises through
+ordinary method calls: calls are type-checked, the JIT owns the native calling
+convention, and local stack layout is not a language guarantee. Treat such a
+source as evidence for the abstract role-reuse idea only; do not translate its
+machine-level spelling into a C# correctness claim.
+
+Similarly, a compact foreign expression can lose because C# lacks its operator.
+The perfect-power logarithm identity documented by Kuan Weihong is short in
+Python because exponentiation is one token. C# requires a library call or an
+independently synthesized power expression, and .NET 10 already exposes short
+typed bit operations such as `int.TrailingZeroCount`. Price the C# carrier
+before promoting the mathematics.
+
 ## Related references
 
 - [Expert practice](expert-practice.md)
 - [Systematic solving workflow](solving-workflow.md)
-- [Side-effect expression weaving](../techniques/advanced/side-effect-expression-weaving.md)
-- [Tuple expression sequencing](../techniques/advanced/tuple-expression-sequencing.md)
-- [Pattern captures as temporaries](../techniques/advanced/pattern-captures-as-temporaries.md)
+- [Side-effect expression weaving](../techniques/obscure/side-effect-expression-weaving.md)
+- [Tuple expression sequencing](../techniques/obscure/tuple-expression-sequencing.md)
+- [Pattern captures as temporaries](../techniques/obscure/pattern-captures-as-temporaries.md)
 - [Search-synthesized hashes](../techniques/advanced/search-synthesized-hash-lookups.md)
 - [Data packing and lookups](../techniques/foundations/data-packing-and-lookups.md)
 
@@ -146,3 +162,5 @@ Ask these questions before investing in a foreign-language idea:
 - <https://github.com/code-golf/code-golf/wiki/Rust>
 - <https://github.com/code-golf/code-golf/wiki/Haskell>
 - <https://github.com/code-golf/code-golf/wiki/PHP>
+- [Kuan Weihong, “The stack reuse trick”](https://kuanwh.com/stack-reuse)
+- [Kuan Weihong, “Short expression for the logarithm”](https://kuanwh.com/log)

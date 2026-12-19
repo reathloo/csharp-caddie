@@ -36,6 +36,7 @@ that flaky submissions are permitted or retained.
 | tie handling or ordering | assume uniqueness or favorable order | ties and shuffled inputs |
 | a broad input domain | cover only a frequent subset | inputs outside that subset |
 | variable runtime cost | accept occasional timeout | judge timeout policy and machine variation |
+| a valid witness occupies a known fraction of candidates | sample candidates, then verify the sampled witness exactly | no witness sampled within the fixed trial budget |
 
 Distinguish a written task guarantee, a generator invariant, and a property
 observed in a sample. A fixed failing case makes the full-run pass probability
@@ -88,6 +89,26 @@ Retries help only when something relevant changes. Repeating the same
 deterministic program on the same failing batch creates no new chance. Record
 whether variability comes from generated input, ordering, program randomness,
 runtime state, or resource timing.
+
+## Sample a witness, then verify it
+
+Random sampling can replace an expensive deterministic search when candidate
+density has a proved lower bound and a sampled candidate can be checked exactly.
+If more than half of an interval contains the unique dominating value, one
+uniform sample finds that value with probability greater than `1/2`. After `k`
+independent samples, the false-negative probability is below `2^-k`.
+
+This does not justify returning an unchecked sample. The compact structure is:
+
+```text
+sample candidate → verify candidate exactly → repeat at most k times
+```
+
+For code golf, the candidate is useful only when sampling plus verification is
+shorter than the removed search or data structure. The implementation must
+also declare where randomness comes from, whether the runtime seed is
+repeatable, and what happens after all `k` trials fail. The density proof is
+problem-specific; observing frequent success in examples is not a substitute.
 
 ## Consecutive passes and audits
 
@@ -187,10 +208,14 @@ A flaky candidate can be marked `compiled` or experimentally `tested` while
 still declaring its failure domain. Evidence status is not a correctness
 guarantee; see the [status model](../reference/status-model.md).
 
+## Additional sources
+
+- [Kuan Weihong, “A segment tree problem”: sampling a majority candidate and verifying its frequency](https://kuanwh.com/segment)
+
 ## Guide metadata
 
 - **Status:** Methodology; constructed source lengths measured and probability examples derived
 - **Scope:** Complete-program acceptance experiments
 - **Provenance:** Independently written workflow and contributor-approved redacted case report
-- **Last reviewed:** 2026-12-17
+- **Last reviewed:** 2026-12-19
 - **Limits:** No platform-wide permission, persistent score, or global optimum is asserted
