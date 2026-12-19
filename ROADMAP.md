@@ -50,7 +50,7 @@ important measurements remain unreproducible.
 ### Outcome
 
 A navigable C#-specific reference that separates established techniques,
-algorithmic patterns, combination studies, pitfalls, and research
+problem-solving guidance, combination studies, pitfalls, and research
 candidates.
 
 ### Delivered
@@ -60,7 +60,7 @@ candidates.
 - separate character and UTF-8-byte counts;
 - evidence labels such as `syntax-reviewed`, `compiled`, and `tested`;
 - foundational, advanced, and obscure C# technique maps;
-- a problem-solving map and reusable algorithmic patterns;
+- a problem-solving map that routes readers to reusable techniques;
 - an Exceptional Leverage showcase for structure-removing mechanisms;
 - contribution, provenance, source, and metadata rules;
 - a separate research area for ideas that are not ready for promotion.

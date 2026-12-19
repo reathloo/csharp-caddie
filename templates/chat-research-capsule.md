@@ -217,5 +217,5 @@ sensibles Material vorliegt, schreibe „None recorded“.
 The generated capsule is an input to research, not a verified encyclopedia
 entry. Before publication, remove the sensitive section, verify material claims,
 replace challenge-specific code with an independently constructed example, and
-promote only the reusable mechanism to the appropriate technique, pattern,
-combination, pitfall, or research page.
+promote only the reusable mechanism to the appropriate technique,
+problem-solving, combination, pitfall, or research page.
