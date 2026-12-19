@@ -62,6 +62,30 @@ The C# cost model must understand that semantically similar nodes have different
 - ASCII and UTF-8 literal costs differ;
 - a helper only wins after its complete break-even point.
 
+### What native superoptimizers can and cannot prove
+
+STOKE searches x86-64 instruction sequences stochastically, Souper searches
+LLVM IR replacements, and Alive2 verifies LLVM transformations. They contribute
+useful search architecture:
+
+- propose candidates in a restricted intermediate language;
+- score them independently from correctness;
+- use counterexamples to reject false equivalences;
+- separate candidate discovery from a stronger verifier.
+
+Their correctness results do not establish C# source equivalence. C# adds
+observable exceptions, checked contexts, overload resolution, allocation,
+evaluation order, runtime calls, and source-level costs that are absent or
+already lowered in x86 or LLVM IR. A native or LLVM replacement may also be
+unspellable as shorter C#.
+
+Roslyn supplies the appropriate parser, binder, type information, and compiler
+for emitted C# candidates. It is not by itself an equivalence oracle: a syntax
+tree rewrite or successful compilation does not prove equal behavior. Caddie
+Synth therefore needs a C# observation model and exhaustive finite-domain or
+counterexample-guided verification even when a lower-level optimizer inspired
+the candidate.
+
 ## Planned search engines
 
 ### Finite-domain expression enumerator
@@ -192,3 +216,7 @@ should not be copied into this repository.
 - [Google Code Golf 2025 first-place writeup](https://www.kaggle.com/competitions/google-code-golf-2025/writeups/cgi)
 - [Google Code Golf 2025 second-place writeup](https://www.kaggle.com/competitions/google-code-golf-2025/writeups/solution)
 - [`charbrute_generic.py`](https://github.com/jailctf-merger-goog-golf/compression/blob/main/options/charbrute_generic.py)
+- [STOKE stochastic x86-64 superoptimizer](https://github.com/StanfordPL/stoke)
+- [Souper LLVM IR superoptimizer](https://github.com/google/souper)
+- [Alive2 LLVM optimization verifier](https://github.com/AliveToolkit/alive2)
+- [Roslyn C# compiler and analysis APIs](https://github.com/dotnet/roslyn)

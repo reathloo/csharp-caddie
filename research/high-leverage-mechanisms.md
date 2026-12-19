@@ -13,13 +13,13 @@ experiments.
 
 | Mechanism | Structural effect | Current evidence |
 |---|---|---|
-| [Unicode character packing](../techniques/advanced/unicode-character-packing.md) | several payload values per source scalar | compiled; character-score win |
-| [Base conversion as decompression](../techniques/advanced/base-conversion-decompression.md) | numeric carrier expands into digit text | compiled; 27-byte win |
+| [Unicode character packing](../techniques/obscure/unicode-character-packing.md) | several payload values per source scalar | compiled; character-score win |
+| [Base conversion as decompression](../techniques/obscure/base-conversion-decompression.md) | numeric carrier expands into digit text | compiled; 27-byte win |
 | [Runtime metadata as data](../techniques/obscure/runtime-metadata-as-data.md) | framework table replaces embedded literal | compiled; 89-byte win |
-| [Equivalent-output search](../problem-solving/patterns/equivalent-output-search.md) | removes unnecessary canonicalization or computation | tested under explicit contract |
-| [Algebraic state encodings](../techniques/advanced/algebraic-state-encodings.md) | transition table becomes modular arithmetic | tested; 42-byte win |
-| [BigInteger digit-vector DP](../techniques/advanced/big-integer-digit-vectorization.md) | one integer operation updates a DP vector | tested; 46-byte win |
-| [Conservation-law counting](../problem-solving/patterns/conservation-law-counting.md) | event simulation becomes a potential difference | tested; 12-byte win |
+| [Equivalent-output search](../techniques/advanced/equivalent-output-search.md) | removes unnecessary canonicalization or computation | tested under explicit contract |
+| [Algebraic state encodings](../techniques/obscure/algebraic-state-encodings.md) | transition table becomes modular arithmetic | tested; 42-byte win |
+| [BigInteger digit-vector DP](../techniques/obscure/big-integer-digit-vectorization.md) | one integer operation updates a DP vector | tested; 46-byte win |
+| [Conservation-law counting](../techniques/obscure/conservation-law-counting.md) | event simulation becomes a potential difference | tested; 12-byte win |
 
 ## Seed mining: a program-sized dictionary key
 
@@ -100,6 +100,44 @@ This extends the existing bounded-state pattern from “retain less history” t
 
 **Status:** research candidate; integrate into the representation optimizer.
 
+## Radix-spaced bitsets
+
+A bitset normally stores membership at bit `x`. If the final result needs the
+number of set positions, spacing the lanes in base `B=2^k` can make the digit
+sum recoverable as a remainder modulo `B-1`, provided the count cannot reach
+`B` and create carries.
+
+Luke Gustafson's LIS derivation combines three steps:
+
+1. express patience-sorting pile tops as a set;
+2. replace the smallest qualifying pile using least-significant-set-bit
+   arithmetic; and
+3. widen the bitset lanes so the final population count is a base-`B` digit sum
+   recoverable modulo `B-1`.
+
+The transferable mechanism is not the published Python expression. Search the
+state update, lane spacing, and final statistic together. In C#, exponentiation
+is not an operator and arbitrary-width lanes generally require `BigInteger`, so
+the carrier and decoder costs may erase the arithmetic saving. Promotion needs
+a complete C# comparison and a proof that lane values never carry.
+
+**Status:** source-backed representation hypothesis; no C# saving claimed.
+
+## Streaming constant generators
+
+For a fixed prefix of a mathematical constant, compare a stored literal,
+`BigInteger` scaling of a series, and a spigot generator. A spigot keeps a
+mixed-radix state and emits digits incrementally. The code.golf reference also
+documents buffering for series whose next digit is not immediately stable.
+
+This is useful only when the recurrence, precision bound, buffer, and output
+loop are collectively shorter than the literal or direct big-number formula.
+The finite truncation must be justified for the requested digit count; an
+infinite-series identity alone does not prove the emitted prefix.
+
+**Status:** challenge-family research candidate, especially where arbitrary
+precision is unavailable or expensive.
+
 ## Library sublanguages as alternate programming languages
 
 Some APIs interpret a compact secondary language:
@@ -169,3 +207,5 @@ generation have separate experiment contracts in
 - [The Smallest Grammar Problem](https://doi.org/10.1109/TIT.2005.850116)
 - [Berlekamp–Massey register synthesis notes](https://www.math.ias.edu/~goresky/pdf/algebraic0.pdf)
 - [Stochastic Superoptimization](https://arxiv.org/abs/1211.0557)
+- [Luke Gustafson, “Longest increasing subsequence in 51 bytes”](https://www.luke-g.com/longest-increasing-subsequence-in-51-bytes/)
+- [code.golf spigot algorithms](https://code.golf/wiki/spigot-algorithms)

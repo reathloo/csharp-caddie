@@ -12,6 +12,11 @@ commit e962571532c03f4ef4d64d9f371e0770216f7975
 2026-11-23
 ```
 
+The public benchmark page was checked again on 2026-12-19 after the addition of
+GPT-6.2 and GPT-6.3 Astra. This refresh reviewed the page's published mechanism
+explanations and current 32 solution files. It does not replace the pinned
+snapshot above with an unrepeatable “latest” claim.
+
 The foreign source is treated as research data. New encyclopedia examples are
 independent C# constructions with separate measurements and tests.
 
@@ -25,9 +30,9 @@ submitted model solution has been classified.
 
 | Benchmark observation | Language-neutral mechanism | C# result |
 |---|---|---|
-| carry count from digit-sum change | fixed-delta potential replaces event simulation | [tested pattern](../problem-solving/patterns/conservation-law-counting.md) |
-| quaternion product in one modular state | relabel states until transition becomes arithmetic | [42-byte tested saving](../techniques/advanced/algebraic-state-encodings.md) |
-| parenthesis DP in digits of one integer | positional digits act as parallel DP lanes | [46-byte tested saving](../techniques/advanced/big-integer-digit-vectorization.md) |
+| carry count from digit-sum change | fixed-delta potential replaces event simulation | [tested obscure technique](../techniques/obscure/conservation-law-counting.md) |
+| quaternion product in one modular state | relabel states until transition becomes arithmetic | [42-byte tested saving](../techniques/obscure/algebraic-state-encodings.md) |
+| parenthesis DP in digits of one integer | positional digits act as parallel DP lanes | [46-byte tested saving](../techniques/obscure/big-integer-digit-vectorization.md) |
 
 ## Additional mechanisms worth researching
 
@@ -121,6 +126,26 @@ of those roles.
 Future automated search should therefore mutate transition, initialization,
 and decoder together instead of optimizing expressions independently.
 
+### Weighted predicates from redundant observations
+
+The refreshed Game of Life explanation shows the center bit embedded in a
+doubled neighborhood count, producing one interval predicate for both survival
+cases. This is stronger than merely packing two values: choose integer feature
+weights so every accepted Boolean row lands in a cheap interval, residue, or
+mask and every rejected row stays outside it.
+
+For a finite rule table, synthesize the weights and predicate exhaustively.
+Then price the surrounding C# extraction and conversions; a short local
+predicate is not yet a whole-program win.
+
+### Sentinel padding from declared bounds
+
+The refreshed public explanation of the recursive Game of Life solution uses a
+padding width larger than every test board. The transfer rule is precise: a
+constant sentinel may replace live boundary logic only when the challenge
+contract or complete fixed test domain proves the bound. Otherwise it is an
+unverified test-suite assumption.
+
 ### Test-bound sentinels and fixed iteration budgets
 
 Public solutions exploit declared bounds such as 50-digit inputs or a maximum
@@ -175,3 +200,4 @@ for C# source savings.
 - [Caesar solutions](https://github.com/bjin/go-codegolf-benchmark/blob/master/solutions/29.json)
 - [Rolling-dice solutions](https://github.com/bjin/go-codegolf-benchmark/blob/master/solutions/31.json)
 - [Hard parenthesis solutions](https://github.com/bjin/go-codegolf-benchmark/blob/master/solutions/32.json)
+- [Current benchmark explanation and leaderboard](https://bjin.github.io/go-codegolf-benchmark/)

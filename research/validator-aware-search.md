@@ -1,6 +1,6 @@
 # Validator-aware output and witness search
 
-[C# Caddie](../README.md) · [Research](README.md) · [Equivalent-output search](../problem-solving/patterns/equivalent-output-search.md)
+[C# Caddie](../README.md) · [Research](README.md) · [Equivalent-output search](../techniques/advanced/equivalent-output-search.md)
 
 When a challenge accepts a set of outputs, the search target is not one
 reference string. It is the cheapest complete C# program whose output the
@@ -101,10 +101,32 @@ Classify results precisely:
 Stochastic candidates should be measured as whole judge-style runs and routed
 to the planned Flaky Lab rather than mixed with deterministic witness search.
 
+## Transformation-robust source search
+
+Some restricted-source challenges apply a family of mutations before running
+the program. The candidate must satisfy every required transformed program, not
+just the original. For a mutation set `M`, the actual contract is:
+
+```text
+for every m in M: parse(m(source)) and observe(m(source)) == target
+```
+
+The radiation-resistant-integer post-mortem gives a concrete deletion model:
+every single-byte deletion must still parse and evaluate to the same value. Its
+general lesson is to synthesize redundant atoms and separators jointly under
+the parser's precedence rules, then enumerate every mandated deletion. Testing
+only a sample of mutations is insufficient when the mutation family is finite.
+
+This does not transfer as an ordinary C# golfing technique. It is a reusable
+validator architecture for restricted-source holes and a useful stress test for
+Caddie Synth: generate the entire mutation closure, compile each distinct
+result, and minimize only among candidates that pass all transformations.
+
 ## Sources
 
 - [code.golf scoring and output behavior](https://code.golf/about)
 - [Microsoft `Random` compatibility notes](https://learn.microsoft.com/dotnet/api/system.random)
 - [Program Synthesis by Sketching and CEGIS](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-176.html)
-- [Equivalent-output search](../problem-solving/patterns/equivalent-output-search.md)
+- [Equivalent-output search](../techniques/advanced/equivalent-output-search.md)
+- [Radiation-resistant integers post-mortem](https://dev.to/dmrichwa/byte-heists-radiation-resistant-integers-post-mortem-408a)
 

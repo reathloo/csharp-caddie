@@ -1,6 +1,6 @@
 # Product-state encodings and Cartesian enumeration
 
-[C# Caddie](../README.md) · [Research](README.md) · [Algebraic state encodings](../techniques/advanced/algebraic-state-encodings.md)
+[C# Caddie](../README.md) · [Research](README.md) · [Algebraic state encodings](../techniques/obscure/algebraic-state-encodings.md)
 
 Several loop indices, phases, or small automaton components can sometimes share
 one integer. Mixed radix, bit fields, and Chinese-remainder residues expose
@@ -91,9 +91,38 @@ must decide.
 5. Compile and measure complete candidates under the challenge profile.
 6. Compare outputs semantically and, when ordered, byte for byte.
 
+## Bit-permutation synthesis
+
+When a packed state already lives in one `uint` or `ulong`, a required reorder
+may be expressible as a fixed network of masks, shifts, rotates, and XORs rather
+than per-field extraction. Sirrida's permutation generator demonstrates that a
+declared bit permutation can be compiled into butterfly/Beneš-style stages and
+specialized for a fixed word width.
+
+For code golf, instruction count is the wrong objective. Search must instead
+minimize the emitted C# expression including every mask literal, type suffix,
+cast, parenthesis, and `BitOperations` qualification. Include direct table
+lookup and ordinary field extraction as candidates; a theoretically compact
+network often loses source bytes to its constants.
+
+An admissible experiment must declare:
+
+1. the exact source-to-destination bit map and reachable input masks;
+2. `uint` or `ulong` semantics, unchecked overflow, and C# shift-count masking;
+3. the generated stage sequence and all constants;
+4. exhaustive comparison when the live input bits form a tractable domain;
+5. complete-source cost against direct extraction and lookup baselines.
+
+SWAR byte predicates belong to the same experiment family. For example,
+zero-byte detection relies on cross-lane borrow behavior and high-bit masks.
+It should enter the search only when data is already packed in one word; the
+large constants and packing/unpacking adapter usually dominate otherwise.
+
 ## Sources
 
 - [Chinese Remainder Theorem lecture notes](https://www.rug.nl/staff/steffen.muller/lecture-notes-group18.pdf)
 - [Microsoft C# remainder operator](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/arithmetic-operators#remainder-operator-)
 - [Microsoft integral numeric types and overflow](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/integral-numeric-types)
+- [Sirrida bit permutations and code generator](https://programming.sirrida.de/bit_perm.html)
+- [Sean Anderson's SWAR byte predicates and bit interleaving](https://graphics.stanford.edu/~seander/bithacks.html)
 

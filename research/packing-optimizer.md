@@ -106,6 +106,49 @@ The writeups report that their Python wrapper became competitive around 200
 bytes in that specific competition environment. That threshold is reported
 Python evidence, not a C# break-even claim.
 
+Luke Gustafson's first-place retrospective independently makes the same
+objective concrete. The compressor charged escape sequences in the Python
+source representation, searched stronger DEFLATE encodings, and renamed
+variables according to the final compressed result. Once compression won,
+repetition could become cheaper than a locally shorter raw spelling. Its
+reported roughly 200-byte crossover is again specific to Python's short
+`zlib` plus `exec` wrapper and Latin-1 source option; C# has no corresponding
+general evaluator in the ordinary submission profile.
+
+The associated first-place repository at commit
+`9a5d156eabdc35732688751c091bf57277f70c21` exposes a more precise carrier
+search. It parses the compressor's dynamic Huffman trees, enumerates literal
+and LZ77 back-reference transitions, and uses dynamic programming whose state
+includes the partially emitted byte and the previous source byte. The edge
+cost charges escapes caused by NUL, newline, backslash, and the chosen quote
+delimiter. It also compares multiple DEFLATE levels and quote delimiters and
+leaves files below the measured packing win uncompressed.
+
+That design transfers directly to Caddie Pack's architecture even though its
+Python wrapper does not: decoder state must contain every fact that changes the
+future *source spelling cost*, not only decompressor state. For a C# literal,
+the analogous state includes literal form, delimiter/quote runs, backslashes,
+control characters, and UTF-8 width.
+
+The public bronze-medalist repository makes several search operators directly
+inspectable at commit `7d6078149963948828617011fdc017b92bc0e684`:
+
+- it compares the unchanged program with several DEFLATE/Zopfli encodings;
+- it prices escaped control bytes and alternative string delimiters rather than
+  ranking the raw compressed stream alone;
+- it tries short harmless prefixes and suffixes because extra uncompressed
+  bytes can still produce a shorter encoded literal;
+- it permutes one-character identifiers, preferring characters already common
+  in the source, and ranks the final compressed submission.
+
+These are not raw-source C# golfing rules. They transfer only when the declared
+score is compressed size or when a C# carrier already embeds compressed data
+and pays the literal's escaping cost. A future Caddie Pack experiment can still
+test the last three operators on fixed data: search padding, compressor input,
+delimiter, and emitted decoder together, then allow the original literal to
+win. No C# saving is claimed until such a complete candidate compiles and
+round-trips under the target profile.
+
 Luke G's variable-rate Unicode packer supplies a second source-aware model: a
 dynamic program chooses among packing transitions because greedily maximizing
 payload density does not necessarily minimize the resulting source. His UTF-8
@@ -198,7 +241,7 @@ inputs make correctness, source accounting, and failure reporting tractable.
 
 ## Sources and starting points
 
-- [Unicode character packing technique](../techniques/advanced/unicode-character-packing.md)
+- [Unicode character packing technique](../techniques/obscure/unicode-character-packing.md)
 - [code.golf scoring rules](https://code.golf/about)
 - [Python 2:1 and 3:1 packers](https://code.golf/wiki/langs/python)
 - [Ruby packing variants](https://code.golf/wiki/langs/ruby)
@@ -207,4 +250,9 @@ inputs make correctness, source accounting, and failure reporting tractable.
 - [`Rune`](https://learn.microsoft.com/dotnet/api/system.text.rune)
 - [Google Code Golf 2025 first-place writeup](https://www.kaggle.com/competitions/google-code-golf-2025/writeups/cgi)
 - [Google Code Golf 2025 second-place writeup](https://www.kaggle.com/competitions/google-code-golf-2025/writeups/solution)
+- [Public bronze-medalist compressor and search repository](https://github.com/xsot/google-code-golf-2025/tree/7d6078149963948828617011fdc017b92bc0e684)
+- [Compression search implementation](https://github.com/xsot/google-code-golf-2025/blob/7d6078149963948828617011fdc017b92bc0e684/C_compression.py)
+- [First-place compressor repository at the inspected commit](https://github.com/Seek64/NeurIPS-Code-Golf-2025/tree/9a5d156eabdc35732688751c091bf57277f70c21)
+- [Escape-aware DEFLATE re-encoder](https://github.com/Seek64/NeurIPS-Code-Golf-2025/blob/9a5d156eabdc35732688751c091bf57277f70c21/reencoder.py)
 - [Luke G: code-golf articles](https://www.luke-g.com/code-golf-articles/)
+- [Luke Gustafson: Google Code Golf 2025, part 2 — source-aware compression](https://www.luke-g.com/the-2025-google-code-golf-championship-part-2/)

@@ -82,6 +82,29 @@ make value-equivalent expressions non-interchangeable. State search should
 minimize observable states before numbering and co-synthesize initialization,
 transition, termination, and decoder.
 
+Two public tools add concrete implementation requirements:
+
+- PolyGolf carries integer intervals and text-length/alphabet facts through its
+  typed IR, then expands explicit implementation variants before choosing an
+  emitted program. Caddie Synth should likewise propagate conservative value
+  ranges so a rewrite such as division-to-shift or bound simplification is
+  considered only inside its proved domain.
+- `pysearch` evaluates expressions as behavior vectors over a declared finite
+  input list and enumerates by source length. Caddie Synth should cache those
+  vectors for fast pruning but retain the C# context fields above; identical
+  numeric vectors alone do not preserve overloads, exceptions, or types.
+- Clubs & Diamonds orders typed Rust expressions by textual length but can add
+  a caller-supplied penalty for costs elsewhere in the program. It can also
+  retain witness data produced by the judge and pass that data to scoring and
+  reporting. Caddie Synth should use the same separation: grammar cost plus
+  exact embedding penalty, with counterexamples or selected constants stored
+  once alongside the accepted candidate. Clubs' Rust precedence and numeric
+  semantics cannot be reused as C# semantics.
+
+Range analysis is a candidate filter, not an equivalence proof. Every retained
+C# variant still needs exact emission, compilation, and exhaustive comparison
+over the declared finite domain.
+
 **Finish gate:** declared grammar and bounds, deterministic replay, exhaustive
 finite-domain verification, exact C# cost, retained counterexamples, and at
 least one independently constructed complete-source win. See the
@@ -115,4 +138,7 @@ source, or placeholder reports do not satisfy a milestone.
 - [Roslyn syntax transformations](https://learn.microsoft.com/dotnet/csharp/roslyn-sdk/get-started/syntax-transformation)
 - [Roslyn semantic analysis](https://learn.microsoft.com/dotnet/csharp/roslyn-sdk/get-started/semantic-analysis)
 - [FunSearch evaluator requirements](https://doi.org/10.1038/s41586-023-06924-6)
+- [PolyGolf typed IR and variant expansion](https://github.com/polygolf-lang/polygolf/tree/7f5c230aa2ed015fa9de5cca2876a4e38923ebdc)
+- [`pysearch` finite-domain expression enumeration](https://github.com/lynn/pysearch/tree/de5df63c4f59f44663636cc40226e32b287e5b35)
+- [Clubs & Diamonds typed expression search, penalizers, and verdict payloads](https://docs.rs/clubs-diamonds/latest/clubs_diamonds/)
 
