@@ -18,11 +18,11 @@ literal when its constraints match the challenge.
 |---|---|---:|---|
 | [Runtime metadata as data](obscure/runtime-metadata-as-data.md) | embedded names or lookup data | 152 → 63 bytes, program | `compiled` |
 | [Search-synthesized hashes](advanced/search-synthesized-hash-lookups.md) | branches or a finite mapping table | 118 → 32 bytes, expression | `compiled` |
-| [BigInteger digit-vector DP](advanced/big-integer-digit-vectorization.md) | DP array and per-state update loops | 158 → 112 bytes, function | `tested` |
-| [Algebraic state encodings](advanced/algebraic-state-encodings.md) | transition table | 141 → 99 bytes, function | `tested` |
-| [Base conversion as decompression](advanced/base-conversion-decompression.md) | raw structured digit payload | 81 → 54 bytes, program | `compiled` |
-| [Conservation-law counting](../problem-solving/patterns/conservation-law-counting.md) | event-by-event simulation | 86 → 74 bytes, function | `tested` |
-| [Equivalent-output search](../problem-solving/patterns/equivalent-output-search.md) | unnecessary canonicalization | 64 → 56 bytes, function | `tested` |
+| [BigInteger digit-vector DP](obscure/big-integer-digit-vectorization.md) | DP array and per-state update loops | 158 → 112 bytes, function | `tested` |
+| [Algebraic state encodings](obscure/algebraic-state-encodings.md) | transition table | 141 → 99 bytes, function | `tested` |
+| [Base conversion as decompression](obscure/base-conversion-decompression.md) | raw structured digit payload | 81 → 54 bytes, program | `compiled` |
+| [Conservation-law counting](obscure/conservation-law-counting.md) | event-by-event simulation | 86 → 74 bytes, function | `tested` |
+| [Equivalent-output search](advanced/equivalent-output-search.md) | unnecessary canonicalization | 64 → 56 bytes, function | `tested` |
 | [LINQ terminal loop shells](obscure/linq-terminal-operators-as-loop-shells.md) | read-only iteration variable and explicit copy | 80 → 73 bytes, program | `tested` |
 | [Telescoping state differences](advanced/telescoping-state-differences.md) | previous-state local and explicit accumulator | 79 → 40 bytes, function | `tested` |
 
@@ -50,7 +50,7 @@ one solution.
 
 ## A separate character-count superpower
 
-[Unicode character packing](advanced/unicode-character-packing.md)
+[Unicode character packing](obscure/unicode-character-packing.md)
 stores two or three payload values in one Unicode source scalar. The tested
 3:1 example reduces a complete program from 204 to 175 source characters.
 
@@ -66,8 +66,8 @@ they expose behaviors most C# programmers would never use deliberately:
 | Mechanism | Unusual leverage | Main risk |
 |---|---|---|
 | [`void` calls as false predicates](obscure/void-calls-as-false-predicates.md) | a compiler-specific expression classification turns a side effect into a predicate | compiler and environment dependent |
-| [Pattern captures as temporaries](advanced/pattern-captures-as-temporaries.md) | a value is bound inside a Boolean expression without a local declaration | definite-assignment and scope constraints |
-| [Tuple expression sequencing](advanced/tuple-expression-sequencing.md) | ordered side effects and one selected result share a single expression | evaluation-order dependence |
+| [Pattern captures as temporaries](obscure/pattern-captures-as-temporaries.md) | a value is bound inside a Boolean expression without a local declaration | definite-assignment and scope constraints |
+| [Tuple expression sequencing](obscure/tuple-expression-sequencing.md) | ordered side effects and one selected result share a single expression | evaluation-order dependence |
 | [`dynamic` declaration compression](obscure/dynamic-declaration-compression.md) | unrelated runtime types share one short declaration form | runtime binding and return-type changes |
 | [Exception-terminated iteration](obscure/exception-terminated-iteration.md) | an exception replaces a length test and loop bound | wrapper and exception-cost dependence |
 | [Numeric-domain abuse](obscure/numeric-domain-abuse.md) | NaN, overflow, masking, or signed behavior carries control state | narrow numeric domain |

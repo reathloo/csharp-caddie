@@ -4,6 +4,12 @@
 
 One paragraph describing the reusable shortening principle.
 
+## Recognition signal
+
+For structural or algorithmic techniques, describe the observable problem
+property that should make a reader consider this transformation. Remove this
+section only when the technique is purely local syntax.
+
 ## Baseline
 
 ```csharp
@@ -16,6 +22,11 @@ One paragraph describing the reusable shortening principle.
 // Exact shorter source
 ```
 
+## Transformation
+
+For structural techniques, explain the changed algorithm, representation,
+state, or traversal independently of local minification.
+
 ## Why it works
 
 Explain the C# language rule, API behavior, mathematical identity, or algorithmic transformation.
@@ -23,6 +34,17 @@ Explain the C# language rule, API behavior, mathematical identity, or algorithmi
 ## Constraints
 
 - State every condition required for equivalence.
+
+## Invariant and equivalence domain
+
+- For structural techniques, state what remains true through the transformation.
+- Explain effect ordering, numeric behavior, and termination where relevant.
+
+## Cost ledger
+
+For structural techniques, identify what was removed, what was introduced, and
+the complete-source break-even point, including carrier, decoder, helper,
+import, and adaptation costs.
 
 ## Trade-offs
 

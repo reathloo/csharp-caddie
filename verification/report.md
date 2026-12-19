@@ -6,9 +6,11 @@ This report records exact registered source metrics. A row is behavioral evidenc
 
 | Case | Scope | Profile | Baseline | Golfed | Saving | Harness |
 |---|---|---|---:|---:|---:|---|
-| [conservation-law-counting](../problem-solving/patterns/conservation-law-counting.md) | function | 14.0 / net10.0 | 86 B / 86 ch | 74 B / 74 ch | 12 B / 12 ch | embedded |
-| [algebraic-state-encodings](../techniques/advanced/algebraic-state-encodings.md) | function | 14.0 / net10.0 | 141 B / 141 ch | 99 B / 99 ch | 42 B / 42 ch | embedded |
-| [big-integer-digit-vectorization](../techniques/advanced/big-integer-digit-vectorization.md) | function | 14.0 / net10.0 | 158 B / 158 ch | 112 B / 112 ch | 46 B / 46 ch | embedded |
+| [conservation-law-counting](../techniques/obscure/conservation-law-counting.md) | function | 14.0 / net10.0 | 86 B / 86 ch | 74 B / 74 ch | 12 B / 12 ch | embedded |
+| [algebraic-state-encodings](../techniques/obscure/algebraic-state-encodings.md) | function | 14.0 / net10.0 | 141 B / 141 ch | 99 B / 99 ch | 42 B / 42 ch | embedded |
+| [big-integer-digit-vectorization](../techniques/obscure/big-integer-digit-vectorization.md) | function | 14.0 / net10.0 | 158 B / 158 ch | 112 B / 112 ch | 46 B / 46 ch | embedded |
+| [gray-code-traversal](../techniques/foundations/gray-code-traversal.md) | function | 14.0 / net10.0 | 69 B / 69 ch | 20 B / 20 ch | 49 B / 49 ch | embedded |
+| [next-fixed-popcount-mask](../techniques/obscure/next-fixed-popcount-mask.md) | function | 14.0 / net10.0 | 78 B / 78 ch | 57 B / 57 ch | 21 B / 21 ch | embedded |
 | [linq-terminal-loop-shell](../techniques/obscure/linq-terminal-operators-as-loop-shells.md) | program | 14.0 / net10.0 | 80 B / 80 ch | 73 B / 73 ch | 7 B / 7 ch | 3 arguments |
 | [telescoping-state-differences](../techniques/advanced/telescoping-state-differences.md) | function | 14.0 / net10.0 | 79 B / 79 ch | 40 B / 40 ch | 39 B / 39 ch | embedded |
-| [compound-assignment-char-chain](../techniques/advanced/compound-assignment-conversions.md) | function | 14.0 / net10.0 | 38 B / 38 ch | 33 B / 33 ch | 5 B / 5 ch | embedded |
+| [compound-assignment-char-chain](../techniques/obscure/compound-assignment-conversions.md) | function | 14.0 / net10.0 | 38 B / 38 ch | 33 B / 33 ch | 5 B / 5 ch | embedded |

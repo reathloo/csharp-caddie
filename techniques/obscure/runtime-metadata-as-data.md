@@ -121,11 +121,11 @@ not raw recovered-string length. The detailed experiment contract is in
 
 ## Related techniques
 
-- [Base conversion as a decompressor](../advanced/base-conversion-decompression.md)
+- [Base conversion as a decompressor](base-conversion-decompression.md)
 - [Inverse string lookups](../advanced/inverse-string-lookups.md)
 - [Formatting](../foundations/formatting.md)
 - [Runtime and project configuration](../foundations/runtime-and-project-configuration.md)
-- [Equivalent-output search](../../problem-solving/patterns/equivalent-output-search.md)
+- [Equivalent-output search](../advanced/equivalent-output-search.md)
 - [Runtime-oracle search](../../research/runtime-oracle-search.md)
 
 ## Verification

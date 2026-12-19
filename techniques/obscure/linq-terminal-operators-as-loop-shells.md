@@ -164,15 +164,15 @@ loop syntax it removes. Compare the complete source after overload resolution.
 
 ## Combinations
 
-- [Side-effect expression weaving](../advanced/side-effect-expression-weaving.md) can make
+- [Side-effect expression weaving](side-effect-expression-weaving.md) can make
   a selector both mutate state and produce the value required by the operator.
-- [Tuple expression sequencing](../advanced/tuple-expression-sequencing.md) can return one
+- [Tuple expression sequencing](tuple-expression-sequencing.md) can return one
   component after several ordered effects, but its tuple punctuation must win
   at complete scope.
 - [Exception-terminated iteration](exception-terminated-iteration.md) can end
   an inner loop while the terminal operator continues with the next source
   element.
-- [State-role fusion](../../problem-solving/patterns/state-role-fusion.md) can
+- [State-role fusion](state-role-fusion.md) can
   make the writable lambda parameter double as the mutable working state.
 
 ## Verification

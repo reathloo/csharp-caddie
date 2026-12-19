@@ -1,6 +1,6 @@
 # Search-synthesized hashes for finite-domain lookups
 
-> **Level:** Expert · **Applicability:** Narrow Special Case · **Risk:** Assumption Sensitive · **Obscurity:** Esoteric
+> **Level:** Expert · **Applicability:** Narrow Special Case · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 A golf hash does not need to be secure, stable for unknown values, or collision-free over all strings. It only needs to send the challenge's finite valid inputs to table positions whose outputs are correct.
 
@@ -153,6 +153,8 @@ A practical enumerator can combine a deliberately small set of typed fragments:
 - `s.Length`, selected characters, and character sums or XORs;
 - arithmetic with short constants;
 - shifts, masks, remainder, and chained remainder;
+- reversible normalization of integer labels by subtracting an origin, removing
+  a common power-of-two factor, or multiplying by an odd modular inverse;
 - multiply-add recurrences over the input;
 - comparisons or conditionals when they remove table dimensions;
 - deterministic framework calls only when their full call shape is competitive.
@@ -178,6 +180,13 @@ termination, and observable I/O. Equal numeric outputs do not make `int`,
 Keep a small Pareto set when one representative is shorter alone but another
 avoids a cast, binds a cheaper overload, or needs fewer parentheses in its
 eventual context.
+
+For sparse integer labels, normalize before searching an irreversible hash.
+The differences from one chosen origin may share a greatest common divisor or
+power-of-two factor. Removing it can turn a sparse mapping into consecutive
+indices, eliminate empty table slots, or make a smaller mask sufficient. The
+normalization itself must be priced in C#: division may be shorter source than
+a multiply/rotate sequence even when the latter is faster machine code.
 
 ## Counterexample-guided search
 
@@ -254,6 +263,12 @@ A tiny explicit recurrence costs more source but gives deterministic semantics a
 
 Acer used a brute-force-discovered `Aggregate` hash in a public C# solution to the “Calculate Bloons RBE” challenge. That solution demonstrates the technique on a larger real mapping. The example on this page was constructed independently and uses different inputs, constants, table contents, and outputs.
 
+Neumann and Goebbert describe compile-time hashing of sparse integer switch
+labels, including reversible origin/GCD normalization before perfect hashing.
+Their objective is execution speed and table density, not C# source length; the
+transfer here is limited to the candidate grammar and must be rescored with the
+complete C# carrier.
+
 ## Research interpretation
 
 This is conditionally correct superoptimization: equivalence is required only over the valid challenge domain. Research on conditionally correct superoptimization and enumerative bit-vector synthesis provides a systematic basis for searching these expressions rather than guessing them manually.
@@ -276,9 +291,9 @@ This is conditionally correct superoptimization: equivalence is required only ov
   when the outputs fit fixed-width fields.
 - Search an [inverse string lookup](inverse-string-lookups.md) when outputs form
   a denser domain than inputs.
-- Apply [ASCII low-bit projections](ascii-low-bit-projections.md) before hashing
+- Apply [ASCII low-bit projections](../obscure/ascii-low-bit-projections.md) before hashing
   only when the input alphabet proves the projection collision-safe.
-- Use [algebraic state encoding](algebraic-state-encodings.md) when a searched
+- Use [algebraic state encoding](../obscure/algebraic-state-encodings.md) when a searched
   transition table can disappear into a recurrence instead of being packed.
 - Compare [runtime metadata](../obscure/runtime-metadata-as-data.md) before embedding a
   carrier that the framework already exposes.
@@ -325,6 +340,7 @@ globally minimal or that every listed grammar family has been implemented.
 - **Sources:**
   - <https://codegolf.stackexchange.com/a/260082>
   - [Magic hashes via modular linear systems](https://lydxn.github.io/posts/fun-with-magic-hashes-in-python/)
+  - [Neumann and Goebbert, *Improving Switch Statement Performance with Hashing Optimized at Compile Time*](https://programming.sirrida.de/hashsuper.pdf)
   - <https://theory.stanford.edu/~aiken/publications/papers/oopsla15a.pdf>
   - <https://doi.org/10.1145/3632913>
   - [The Bloomier Filter](https://www.cs.princeton.edu/~chazelle/pubs/soda04.pdf)

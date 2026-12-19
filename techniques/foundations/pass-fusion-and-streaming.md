@@ -1,6 +1,6 @@
 # Fuse passes and stream results
 
-> **Level:** Advanced · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
+> **Level:** Intermediate · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 An intermediate collection is unnecessary when each produced value is consumed
 once, in the same order, and no later step needs the complete collection. Moving
@@ -82,9 +82,9 @@ one-pass replacement unless those operations are fused too.
 
 ## Related techniques
 
-- [Algorithmic transformations](../../techniques/advanced/algorithmic-transformations.md)
-- [Input and output](../../techniques/foundations/input-and-output.md)
-- [Side-effect expression weaving](../../techniques/advanced/side-effect-expression-weaving.md)
+- [Algorithmic transformations](../advanced/algorithmic-transformations.md)
+- [Input and output](input-and-output.md)
+- [Side-effect expression weaving](../obscure/side-effect-expression-weaving.md)
 - [Reverse digits while writing](../../combinations/reverse-digits-while-writing.md)
 
 ## Verification
@@ -106,7 +106,7 @@ with .NET SDK 10.0.400 and C# 14, and compared for every `n` from `0` through
 - **Entry title:** Fuse passes and stream results
 - **Status:** `tested`
 - **Problem signatures:** `stored-intermediate`, `multiple-passes`, `output-only-consumer`
-- **Categories:** `problem-solving`, `algorithmic-transformations`, `input-and-output`
+- **Categories:** `foundations`, `algorithmic-transformations`, `input-and-output`
 - **Mechanisms:** `pass-fusion`, `streaming`, `storage-elimination`, `effect-order`
 - **Minimum C#:** 1.0
 - **Minimum runtime:** Not specified

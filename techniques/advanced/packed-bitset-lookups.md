@@ -1,6 +1,6 @@
 # Packed bitsets and multi-bit lookup literals
 
-> **Level:** Expert · **Applicability:** Narrow Special Case · **Risk:** Assumption Sensitive · **Obscurity:** Esoteric
+> **Level:** Expert · **Applicability:** Narrow Special Case · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 An integer literal can serve as a Boolean set, truth table, or small fixed-width lookup table. The decoder can be only a shift and mask.
 

@@ -29,7 +29,7 @@ This audit tracks conceptual coverage of the starting corpus without storing or 
 - tuple literals as left-to-right expression sequencing with a selected result;
 - remainder precedence as parenthesis-free subtraction on a bounded integer domain.
 
-## Promoted into algorithmic patterns and combination studies
+## Promoted into algorithmic techniques and combination studies
 
 - finite-domain behavior encoded as a packed truth table;
 - bounded recurrence history reduced to fixed scalar state;

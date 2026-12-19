@@ -141,7 +141,7 @@ This is one reason challenge-domain assumptions are part of the program, not an 
 ## Related techniques
 
 - [Control flow and loops](../foundations/control-flow-and-loops.md)
-- [Side-effect expression weaving](../advanced/side-effect-expression-weaving.md)
+- [Side-effect expression weaving](side-effect-expression-weaving.md)
 - [Unsafe pointer sentinels](unsafe-pointer-sentinels.md)
 - [LINQ terminal operators as loop shells](linq-terminal-operators-as-loop-shells.md)
 - [Common false optimizations](../../pitfalls/common-false-optimizations.md)

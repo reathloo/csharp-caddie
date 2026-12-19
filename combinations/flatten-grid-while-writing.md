@@ -36,7 +36,7 @@ for(int i=0;i<9;)Console.Write("ABCDEFGHI"[i++]);
 
 - [Control flow and loop flattening](../techniques/foundations/control-flow-and-loops.md)
 - [Strings as lookup tables](../techniques/foundations/data-packing-and-lookups.md)
-- [Side-effect expression weaving](../techniques/advanced/side-effect-expression-weaving.md)
+- [Side-effect expression weaving](../techniques/obscure/side-effect-expression-weaving.md)
 
 ## Measurement summary
 

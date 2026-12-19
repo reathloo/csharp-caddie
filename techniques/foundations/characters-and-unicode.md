@@ -4,7 +4,7 @@
 
 > **Level:** Intermediate · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
-Advanced continuations: [ASCII low-bit projections as parsers and case folders](../advanced/ascii-low-bit-projections.md) and [Unicode character packing](../advanced/unicode-character-packing.md).
+Obscure continuations: [ASCII low-bit projections as parsers and case folders](../obscure/ascii-low-bit-projections.md) and [Unicode character packing](../obscure/unicode-character-packing.md).
 
 C# `char` values are 16-bit UTF-16 code units and implicitly convert to several numeric types.
 
@@ -107,8 +107,8 @@ A scalar value outside the Basic Multilingual Plane occupies two `char` position
 - Escape spellings can change token boundaries and source byte counts.
 - Non-ASCII identifiers or literals may be fewer characters but more bytes.
 
-See [ASCII low-bit projections](../advanced/ascii-low-bit-projections.md),
-[Unicode character packing](../advanced/unicode-character-packing.md),
+See [ASCII low-bit projections](../obscure/ascii-low-bit-projections.md),
+[Unicode character packing](../obscure/unicode-character-packing.md),
 [strings and text](strings-and-text.md), and the
 [ASCII digit-fold combination](../../combinations/ascii-digit-fold.md).
 

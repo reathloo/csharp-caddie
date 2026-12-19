@@ -1,6 +1,6 @@
 # Replace computation with finite-domain behavior
 
-> **Level:** Expert · **Applicability:** Narrow Special Case · **Risk:** Assumption Sensitive · **Obscurity:** Obscure
+> **Level:** Advanced · **Applicability:** Narrow Special Case · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 When every valid input belongs to a small known set, the required behavior can
 often be stored directly. The shortest program may encode the function rather
@@ -76,10 +76,10 @@ constraint is therefore part of the algorithm, not editorial decoration.
 
 ## Related techniques
 
-- [Packed bitsets](../../techniques/advanced/packed-bitset-lookups.md)
-- [Inverse string lookups](../../techniques/advanced/inverse-string-lookups.md)
-- [Search-synthesized hashes](../../techniques/advanced/search-synthesized-hash-lookups.md)
-- [Representation strategies](../representation-strategies.md)
+- [Packed bitsets](packed-bitset-lookups.md)
+- [Inverse string lookups](inverse-string-lookups.md)
+- [Search-synthesized hashes](search-synthesized-hash-lookups.md)
+- [Representation strategies](../../problem-solving/representation-strategies.md)
 
 ## Verification
 
@@ -100,7 +100,7 @@ confirm the documented failure boundary.
 - **Entry title:** Replace computation with finite-domain behavior
 - **Status:** `tested`
 - **Problem signatures:** `finite-domain`, `small-output-alphabet`, `repeated-results`
-- **Categories:** `problem-solving`, `algorithmic-transformations`, `data-packing-and-lookups`
+- **Categories:** `advanced`, `algorithmic-transformations`, `data-packing-and-lookups`
 - **Mechanisms:** `truth-table`, `bitset`, `domain-restriction`, `representation`
 - **Minimum C#:** 1.0
 - **Minimum runtime:** Not specified

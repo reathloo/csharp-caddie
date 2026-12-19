@@ -8,21 +8,23 @@ will win.
 
 | You observe… | Investigate first… |
 |---|---|
-| a small finite input domain | [finite-domain behavior](patterns/finite-domain-behavior.md), bitsets, inverse lookups, synthesized hashes |
+| a small finite input domain | [finite-domain behavior](../techniques/advanced/finite-domain-behavior.md), bitsets, inverse lookups, synthesized hashes |
 | fixed data with repetition or structure | formulas, differences, strings, packed fields |
 | fixed data has hierarchical repetition or a short generator | [grammar and recurrence synthesis](../research/grammar-and-recurrence-synthesis.md) |
 | several independent small state dimensions repeat together | [product-state encodings](../research/product-state-encodings.md) |
-| several passes over the same values | [pass fusion and streaming](patterns/pass-fusion-and-streaming.md) |
-| nested rectangular loops | [linearized traversal](patterns/grid-linearization.md) or coordinate-free state |
-| only recent history matters | [bounded recurrence state](patterns/bounded-state-recurrences.md) |
-| output is the only consumer | [streaming instead of materialization](patterns/pass-fusion-and-streaming.md) |
-| symmetry or periodicity | [canonical reduction](patterns/symmetry-and-periodicity.md), mirroring, modular cycles |
+| several passes over the same values | [pass fusion and streaming](../techniques/foundations/pass-fusion-and-streaming.md) |
+| nested rectangular loops | [linearized traversal](../techniques/foundations/grid-linearization.md) or coordinate-free state |
+| every binary state is needed but adjacent updates should be minimal | [Gray-code traversal](../techniques/foundations/gray-code-traversal.md) |
+| every fixed-size subset is needed in numeric order | [next fixed-popcount mask](../techniques/obscure/next-fixed-popcount-mask.md) |
+| only recent history matters | [bounded recurrence state](../techniques/foundations/bounded-state-recurrences.md) |
+| output is the only consumer | [streaming instead of materialization](../techniques/foundations/pass-fusion-and-streaming.md) |
+| symmetry or periodicity | [canonical reduction](../techniques/foundations/symmetry-and-periodicity.md), mirroring, modular cycles |
 | several Boolean branches | arithmetic selection, masks, lookup tables |
 | an accepted terminal failure | sentinel or exception-driven termination |
-| multiple outputs, orders, labels, or approximations are accepted | [equivalent-output search](patterns/equivalent-output-search.md) |
-| repeated local events have a fixed global effect | [conservation-law counting](patterns/conservation-law-counting.md) |
+| multiple outputs, orders, labels, or approximations are accepted | [equivalent-output search](../techniques/advanced/equivalent-output-search.md) |
+| repeated local events have a fixed global effect | [conservation-law counting](../techniques/obscure/conservation-law-counting.md) |
 | adjacent transition differences cancel | [telescoping state differences](../techniques/advanced/telescoping-state-differences.md) |
-| input, visited state, latest item, and output repeat the same information | [state-role fusion](patterns/state-role-fusion.md) |
+| input, visited state, latest item, and output repeat the same information | [state-role fusion](../techniques/obscure/state-role-fusion.md) |
 | casts, type arguments, or adapters dominate an overloaded call | [type-context search](../research/type-context-search.md) |
 | required text resembles standardized framework vocabulary | [runtime metadata](../techniques/obscure/runtime-metadata-as-data.md) and [oracle search](../research/runtime-oracle-search.md) |
 
@@ -42,7 +44,7 @@ Start with [packed bitsets](../techniques/advanced/packed-bitset-lookups.md),
 [inverse string lookups](../techniques/advanced/inverse-string-lookups.md),
 and [search-synthesized hashes](../techniques/advanced/search-synthesized-hash-lookups.md).
 The complete decision process is documented in
-[finite-domain behavior](patterns/finite-domain-behavior.md).
+[finite-domain behavior](../techniques/advanced/finite-domain-behavior.md).
 
 ## Fixed data with visible structure
 
@@ -64,7 +66,7 @@ Preserve effect order: two passes and one interleaved pass are not automatically
 equivalent.
 
 Continue with [algorithmic transformations](../techniques/advanced/algorithmic-transformations.md)
-and [pass fusion and streaming](patterns/pass-fusion-and-streaming.md).
+and [pass fusion and streaming](../techniques/foundations/pass-fusion-and-streaming.md).
 
 ## Overlapping state roles
 
@@ -74,7 +76,7 @@ visited set; its first or last item may already be the current state. Fuse roles
 only when every later consumer can recover its required fact and the encodings
 cannot collide on permitted inputs.
 
-Continue with [state-role fusion](patterns/state-role-fusion.md). It includes a
+Continue with [state-role fusion](../techniques/obscure/state-role-fusion.md). It includes a
 liveness worksheet, invariant-intersection test, and a complete graph example.
 
 ## Fixed-effect event counts
@@ -84,7 +86,7 @@ that every event changes by the same amount. The difference between initial
 and final potential may replace the complete simulation. Digit sums expose
 decimal carry counts in this way.
 
-Continue with [conservation-law counting](patterns/conservation-law-counting.md).
+Continue with [conservation-law counting](../techniques/obscure/conservation-law-counting.md).
 
 ## Cancelling transition differences
 
@@ -99,7 +101,7 @@ A rectangular traversal may use one index with division and remainder, but a
 state machine can be shorter when even those coordinates are unnecessary.
 
 See [flatten a grid while writing](../combinations/flatten-grid-while-writing.md)
-for a compact measured example and [linearized traversals](patterns/grid-linearization.md)
+for a compact measured example and [linearized traversals](../techniques/foundations/grid-linearization.md)
 for the general pattern.
 
 ## Recurrences and limited history
@@ -109,7 +111,7 @@ state instead of the full sequence. Then ask whether one variable can be updated
 destructively or whether output can occur before the old value disappears.
 
 Check [functions and recursion](../techniques/foundations/functions-lambdas-and-recursion.md)
-and [bounded recurrence state](patterns/bounded-state-recurrences.md).
+and [bounded recurrence state](../techniques/foundations/bounded-state-recurrences.md).
 
 ## Symmetry, periodicity, and branch families
 
@@ -123,7 +125,7 @@ Search for a smaller canonical domain:
 Prove the reduction over the declared input range. A pattern visible in examples
 is a candidate, not evidence of equivalence.
 
-See [periodic and symmetric reduction](patterns/symmetry-and-periodicity.md) for
+See [periodic and symmetric reduction](../techniques/foundations/symmetry-and-periodicity.md) for
 a tested triangular-wave example.
 
 ## Boolean branch families
@@ -170,7 +172,7 @@ Choose the representative that removes the most sorting, storage, branching,
 or literal data. Validate membership in the accepted output class rather than
 comparing only with one baseline string.
 
-Continue with [equivalent-output search](patterns/equivalent-output-search.md).
+Continue with [equivalent-output search](../techniques/advanced/equivalent-output-search.md).
 
 ## Before following a route
 

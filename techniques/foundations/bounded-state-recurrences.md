@@ -1,6 +1,6 @@
 # Compress history into bounded recurrence state
 
-> **Level:** Advanced · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
+> **Level:** Intermediate · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 A sequence implementation often stores every previous value even when the next
 step depends on only a fixed-size suffix. Retaining only that suffix can remove
@@ -87,11 +87,11 @@ return immediately. The two forms are not equivalent there.
 
 ## Related techniques
 
-- [Functions and recursion](../../techniques/foundations/functions-lambdas-and-recursion.md)
-- [Control flow and loops](../../techniques/foundations/control-flow-and-loops.md)
-- [Tuple expression sequencing](../../techniques/advanced/tuple-expression-sequencing.md)
+- [Functions and recursion](functions-lambdas-and-recursion.md)
+- [Control flow and loops](control-flow-and-loops.md)
+- [Tuple expression sequencing](../obscure/tuple-expression-sequencing.md)
 - [Streamed output](pass-fusion-and-streaming.md)
-- [Algebraic state encodings](../../techniques/advanced/algebraic-state-encodings.md)
+- [Algebraic state encodings](../obscure/algebraic-state-encodings.md)
 
 ## Verification
 
@@ -112,7 +112,7 @@ result fits in a signed 32-bit integer.
 - **Entry title:** Compress history into bounded recurrence state
 - **Status:** `tested`
 - **Problem signatures:** `limited-history`, `sequence`, `final-value-only`
-- **Categories:** `problem-solving`, `algorithmic-transformations`, `functions-lambdas-and-recursion`
+- **Categories:** `foundations`, `algorithmic-transformations`, `functions-lambdas-and-recursion`
 - **Mechanisms:** `state-compression`, `recurrence`, `destructive-update`, `tuple-assignment`
 - **Minimum C#:** 7.0
 - **Minimum runtime:** .NET Framework 4.7 or compatible .NET

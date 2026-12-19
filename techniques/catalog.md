@@ -24,55 +24,52 @@ level and evidence columns describe each entry independently.
 | [Pattern matching](foundations/pattern-matching.md) | tests and value selection | Advanced | `syntax-reviewed` |
 | [Compiler and language rules](foundations/compiler-and-language-rules.md) | parsing and inference | Advanced | `syntax-reviewed` |
 | [Runtime and project configuration](foundations/runtime-and-project-configuration.md) | environment overhead | Advanced | `syntax-reviewed` |
+| [Bounded recurrence state](foundations/bounded-state-recurrences.md) | fixed-history state compression | Intermediate | `tested` |
+| [Grid linearization](foundations/grid-linearization.md) | rectangular traversal encoding | Intermediate | `tested` |
+| [Gray-code traversal](foundations/gray-code-traversal.md) | single-bit-change state ordering | Intermediate | `tested` |
+| [Pass fusion and streaming](foundations/pass-fusion-and-streaming.md) | storage and traversal removal | Intermediate | `tested` |
+| [Symmetry and periodicity](foundations/symmetry-and-periodicity.md) | canonical reduction and formula | Intermediate | `tested` |
 
 ## Advanced
 
 | Entry | Primary mechanism | Level | Status |
 |---|---|---|---|
 | [Algorithmic transformations](advanced/algorithmic-transformations.md) | structural rewrites | Advanced | `syntax-reviewed` |
-| [Algebraic state encodings](advanced/algebraic-state-encodings.md) | state relabeling and modular recurrence | Expert | `tested` |
-| [ASCII low-bit projections](advanced/ascii-low-bit-projections.md) | encoding and bit projection | Expert | `compiled` |
-| [Base conversion as decompression](advanced/base-conversion-decompression.md) | numeric carrier and library decoder | Expert | `compiled` |
-| [BigInteger digit-vector DP](advanced/big-integer-digit-vectorization.md) | packed parallel state update | Expert | `tested` |
 | [Break-even aliasing](advanced/break-even-aliasing.md) | fixed versus repeated cost | Expert | `compiled` |
-| [Compound-assignment conversions](advanced/compound-assignment-conversions.md) | conditional narrowing and single evaluation | Advanced | `tested` |
+| [Equivalent-output search](advanced/equivalent-output-search.md) | accepted representative selection | Advanced | `tested` |
+| [Finite-domain behavior](advanced/finite-domain-behavior.md) | computation to bounded behavior map | Advanced | `tested` |
 | [Inverse string lookups](advanced/inverse-string-lookups.md) | inverse map and finite state | Advanced | `compiled` |
 | [Modern language shortcuts](advanced/modern-language-shortcuts.md) | recent compiler features | Expert | `compiled` |
 | [Modern LINQ operators](advanced/modern-linq-operators.md) | selector and grouping removal | Advanced | `compiled` |
 | [Packed bitset lookups](advanced/packed-bitset-lookups.md) | integer truth tables | Expert | `compiled` |
-| [Pattern captures as temporaries](advanced/pattern-captures-as-temporaries.md) | expression-local binding | Expert | `tested` |
 | [Primitive generic math](advanced/primitive-generic-math.md) | static abstract numeric APIs | Expert | `compiled` |
 | [Regex transducers](advanced/regex-transducers.md) | matching, traversal, and rebuilding | Expert | `draft` |
 | [Search-synthesized hashes](advanced/search-synthesized-hash-lookups.md) | finite-domain synthesis | Expert | `compiled` |
-| [Side-effect expression weaving](advanced/side-effect-expression-weaving.md) | evaluation order and state | Expert | `compiled` |
 | [Telescoping state differences](advanced/telescoping-state-differences.md) | state cancellation inside an aggregate | Expert | `tested` |
-| [Tuple expression sequencing](advanced/tuple-expression-sequencing.md) | left-to-right evaluation and result selection | Expert | `tested` |
-| [Unicode character packing](advanced/unicode-character-packing.md) | multi-value Unicode carrier | Expert | `compiled` |
 
 ## Obscure
 
 | Entry | Primary mechanism | Level | Status |
 |---|---|---|---|
+| [Algebraic state encodings](obscure/algebraic-state-encodings.md) | state relabeling and modular recurrence | Expert | `tested` |
+| [ASCII low-bit projections](obscure/ascii-low-bit-projections.md) | encoding and bit projection | Expert | `compiled` |
+| [Base conversion as decompression](obscure/base-conversion-decompression.md) | numeric carrier and library decoder | Expert | `compiled` |
+| [BigInteger digit-vector DP](obscure/big-integer-digit-vectorization.md) | packed parallel state update | Expert | `tested` |
+| [Compound-assignment conversions](obscure/compound-assignment-conversions.md) | conditional narrowing and single evaluation | Advanced | `tested` |
+| [Conservation-law counting](obscure/conservation-law-counting.md) | fixed-delta potential | Expert | `tested` |
 | [`dynamic` declarations and phase-typed state](obscure/dynamic-declaration-compression.md) | mixed declarations and runtime binding | Expert | `compiled` |
 | [Exception-terminated iteration](obscure/exception-terminated-iteration.md) | exception sentinel | Expert | `compiled` |
 | [LINQ terminal operators as loop shells](obscure/linq-terminal-operators-as-loop-shells.md) | terminal enumeration and writable lambda state | Expert | `tested` |
 | [Numeric-domain abuse](obscure/numeric-domain-abuse.md) | floating sentinels and overflow | Expert | `compiled` |
+| [Next fixed-popcount mask](obscure/next-fixed-popcount-mask.md) | constant-size subset successor | Expert | `tested` |
+| [Pattern captures as temporaries](obscure/pattern-captures-as-temporaries.md) | expression-local binding | Expert | `tested` |
 | [Runtime metadata as data](obscure/runtime-metadata-as-data.md) | framework-resident dictionary | Expert | `compiled` |
+| [Side-effect expression weaving](obscure/side-effect-expression-weaving.md) | evaluation order and state | Expert | `compiled` |
+| [State-role fusion](obscure/state-role-fusion.md) | several obligations in one carrier | Expert | `draft` |
+| [Tuple expression sequencing](obscure/tuple-expression-sequencing.md) | left-to-right evaluation and result selection | Expert | `tested` |
+| [Unicode character packing](obscure/unicode-character-packing.md) | multi-value Unicode carrier | Expert | `compiled` |
 | [Unsafe pointer sentinels](obscure/unsafe-pointer-sentinels.md) | pointers and terminators | Expert | `compiled` |
 | [`void` calls as false predicates](obscure/void-calls-as-false-predicates.md) | compiler-specific expression classification | Expert | `environment-dependent` |
-
-## Problem-solving patterns
-
-| Pattern | Structural change | Status |
-|---|---|---|
-| [Finite-domain behavior](../problem-solving/patterns/finite-domain-behavior.md) | computation to truth table or packed mapping | `tested` |
-| [Bounded recurrence state](../problem-solving/patterns/bounded-state-recurrences.md) | stored history to fixed-size state | `tested` |
-| [Pass fusion and streaming](../problem-solving/patterns/pass-fusion-and-streaming.md) | intermediate collection to direct consumption | `tested` |
-| [Grid linearization](../problem-solving/patterns/grid-linearization.md) | nested traversal to one encoded index | `tested` |
-| [Symmetry and periodicity](../problem-solving/patterns/symmetry-and-periodicity.md) | repeated lookup to canonical formula | `tested` |
-| [Equivalent-output search](../problem-solving/patterns/equivalent-output-search.md) | canonical output to cheapest accepted representative | `tested` |
-| [Conservation-law counting](../problem-solving/patterns/conservation-law-counting.md) | event simulation to fixed potential difference | `tested` |
-| [State-role fusion](../problem-solving/patterns/state-role-fusion.md) | several obligations to one recoverable representation | `draft` |
 
 ## Combination studies
 

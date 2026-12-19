@@ -4,7 +4,7 @@
 
 > **Level:** Intermediate · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
-Advanced continuations: [exception-terminated iteration](../obscure/exception-terminated-iteration.md) and [side-effect expression weaving](../advanced/side-effect-expression-weaving.md).
+Obscure continuations: [exception-terminated iteration](../obscure/exception-terminated-iteration.md) and [side-effect expression weaving](../obscure/side-effect-expression-weaving.md).
 
 The shortest loop depends on initialization, termination, update order, body size, and whether a counter must survive the loop.
 
@@ -140,7 +140,7 @@ Constraints include multiplication overflow, division by zero, stable dimensions
 - Removing braces is valid only for one embedded statement.
 - Flattening loops must preserve order, dimensions, and coordinate arithmetic.
 
-See [side-effect expression weaving](../advanced/side-effect-expression-weaving.md),
+See [side-effect expression weaving](../obscure/side-effect-expression-weaving.md),
 [exception sentinels](../obscure/exception-terminated-iteration.md), and
 [flattening a fixed grid](../../combinations/flatten-grid-while-writing.md).
 

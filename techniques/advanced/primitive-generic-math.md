@@ -1,6 +1,6 @@
 # Generic-math APIs directly on primitive types
 
-> **Level:** Expert · **Applicability:** Common Constraint · **Risk:** Safe · **Obscurity:** Obscure
+> **Level:** Expert · **Applicability:** Common Constraint · **Risk:** Version Sensitive · **Obscurity:** Uncommon
 
 Since .NET 7, primitive numeric types implement generic-math interfaces through public static methods. A golfer can call many operations directly on the C# keyword type instead of qualifying `Math` or `BitOperations`.
 

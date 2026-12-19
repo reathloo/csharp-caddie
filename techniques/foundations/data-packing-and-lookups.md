@@ -2,9 +2,9 @@
 
 [C# Caddie](../../README.md) · [Technique map](../README.md) · [Catalog](../catalog.md)
 
-> **Level:** Advanced · **Applicability:** Narrow Special Case · **Risk:** Assumption Sensitive · **Obscurity:** Obscure
+> **Level:** Advanced · **Applicability:** Narrow Special Case · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
-Advanced continuations: [packed bitsets and multi-bit lookup literals](../advanced/packed-bitset-lookups.md), [inverse string lookups](../advanced/inverse-string-lookups.md), [Unicode character packing](../advanced/unicode-character-packing.md), and [search-synthesized finite-domain hashes](../advanced/search-synthesized-hash-lookups.md).
+Advanced and obscure continuations: [packed bitsets and multi-bit lookup literals](../advanced/packed-bitset-lookups.md), [inverse string lookups](../advanced/inverse-string-lookups.md), [Unicode character packing](../obscure/unicode-character-packing.md), and [search-synthesized finite-domain hashes](../advanced/search-synthesized-hash-lookups.md).
 
 String literals remove array punctuation and can carry integer data through their UTF-16 code units.
 
@@ -124,7 +124,7 @@ These are research directions until a concrete table and complete shorter decode
 
 See [inverse string lookups](../advanced/inverse-string-lookups.md),
 [packed integer tables](../advanced/packed-bitset-lookups.md),
-[Unicode character packing](../advanced/unicode-character-packing.md), and
+[Unicode character packing](../obscure/unicode-character-packing.md), and
 [synthesized finite-domain hashes](../advanced/search-synthesized-hash-lookups.md).
 
 ## Measurement summary

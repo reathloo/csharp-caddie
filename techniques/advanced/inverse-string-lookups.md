@@ -1,6 +1,6 @@
 # Strings as inverse maps and finite-state encoders
 
-> **Level:** Advanced · **Applicability:** Narrow Special Case · **Risk:** Assumption Sensitive · **Obscurity:** Obscure
+> **Level:** Advanced · **Applicability:** Narrow Special Case · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 A string is not only a table indexed by a number. `IndexOf` turns it into the inverse mapping: a character selects its numeric position.
 

@@ -166,8 +166,8 @@ This can replace two comparisons, but all tuple elements are evaluated and the f
 - `&` and `|` always evaluate both Boolean operands.
 - Tuple equality evaluates every element and can invoke overloaded equality.
 
-See [compound-assignment conversions](../advanced/compound-assignment-conversions.md),
-[side-effect expression weaving](../advanced/side-effect-expression-weaving.md),
+See [compound-assignment conversions](../obscure/compound-assignment-conversions.md),
+[side-effect expression weaving](../obscure/side-effect-expression-weaving.md),
 and [control-flow placement](control-flow-and-loops.md).
 
 ## Measurement summary

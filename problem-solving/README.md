@@ -11,27 +11,23 @@ modeled*, not on a particular C# spelling.
 |---|---|
 | the input or output has a recognizable shape | [Problem signatures](problem-signatures.md) |
 | a table, literal, array, or constant dominates the source | [Representation strategies](representation-strategies.md) |
-| the baseline contains several passes, collections, or state values | [Algorithmic patterns](patterns/README.md) |
+| the baseline contains several passes, collections, or state values | [Technique levels](../techniques/README.md) |
 | you want a repeatable end-to-end process | [Systematic solving workflow](../getting-started/solving-workflow.md) |
 | you want to train search rather than memorize tricks | [Expert practice](../getting-started/expert-practice.md) |
 | you want to manage a difficult human/model-assisted search | [Search discipline](search-discipline.md) |
 
-## Conventional structural work
+## From recognition to technique
 
-**Problem-solving patterns** begin with a recurring problem shape and explain
-how to recognize a reusable strategy. **Algorithmic transformations** begin
-with an existing solution and show a concrete way to remove or replace part of
-its implementation.
+Problem solving retains the routing and search guidance: recognize the problem
+shape, identify the dominant source cost, compare representations, and preserve
+counterexamples. Reusable transformations themselves live under Techniques:
 
-- Browse [patterns](patterns/README.md) for finite domains, recurrence state,
-  pass fusion, linearization, symmetry, equivalent outputs, conservation laws,
-  and state-role fusion.
-- Use [algorithmic transformations](../techniques/advanced/algorithmic-transformations.md)
-  when you already have a baseline and need to change its traversal,
-  representation, storage, or construction direction.
-
-The two collections should cross-link when they describe the same mechanism;
-they should not repeat the same explanation.
+- [Foundations](../techniques/foundations/README.md) contains broadly applicable
+  language mechanics and simpler algorithmic transformations.
+- [Advanced](../techniques/advanced/README.md) contains demanding but regular
+  C# transformations and optimizations.
+- [Obscure](../techniques/obscure/README.md) contains rare, counterintuitive, or
+  unusual mechanisms and takes precedence for primary placement.
 
 ## Alternative acceptance strategies
 

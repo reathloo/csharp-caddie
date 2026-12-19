@@ -86,7 +86,7 @@ is the evaluation order and the selected final value.
 
 - [Side-effect expression weaving](side-effect-expression-weaving.md)
 - [Pattern captures as temporaries](pattern-captures-as-temporaries.md)
-- [Void calls as false predicates](../obscure/void-calls-as-false-predicates.md)
+- [Void calls as false predicates](void-calls-as-false-predicates.md)
 - [Compiler and language rules](../foundations/compiler-and-language-rules.md)
 
 ## Provenance
@@ -114,7 +114,7 @@ because it measured 46 characters versus the 42-character block.
 
 - **Entry title:** Sequence expressions through a tuple field
 - **Status:** `tested`
-- **Categories:** `advanced`, `compiler-and-language-rules`, `pattern-matching`
+- **Categories:** `obscure`, `compiler-and-language-rules`, `pattern-matching`
 - **Mechanisms:** `tuple-evaluation`, `expression-sequencing`, `pattern-capture`, `side-effects`
 - **Minimum C#:** 7.0
 - **Minimum runtime:** .NET Framework 4.7 or compatible .NET

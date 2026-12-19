@@ -188,14 +188,14 @@ failure whenever the baseline observes the old state first.
 
 ## Combination routes
 
-- Put the transition in a [`for` iterator](side-effect-expression-weaving.md)
+- Put the transition in a [`for` iterator](../obscure/side-effect-expression-weaving.md)
   when the body must observe the old state first.
 - Compare import, qualification, and cached access using
   [break-even aliasing](break-even-aliasing.md).
-- Use [tuple expression sequencing](tuple-expression-sequencing.md) only when
+- Use [tuple expression sequencing](../obscure/tuple-expression-sequencing.md) only when
   several evaluator effects must remain in one expression.
 - Preserve a direct scanner as the differential oracle for the regex candidate.
-- Compare regex with [pass fusion and streaming](../../problem-solving/patterns/pass-fusion-and-streaming.md);
+- Compare regex with [pass fusion and streaming](../foundations/pass-fusion-and-streaming.md);
   both can remove an intermediate representation, but their effect ordering
   differs.
 

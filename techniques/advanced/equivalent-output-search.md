@@ -1,6 +1,6 @@
 # Search the space of equivalent valid outputs
 
-> **Level:** Expert · **Applicability:** Multiple Accepted Outputs · **Risk:** Contract Sensitive · **Obscurity:** Obscure
+> **Level:** Advanced · **Applicability:** Multiple Accepted Outputs · **Risk:** Contract Sensitive · **Obscurity:** Uncommon
 
 Many solutions optimize how to compute one assumed output. A larger move is to
 ask whether that output is uniquely required. If the judge accepts an entire
@@ -138,9 +138,9 @@ challenge validator—not raw output when raw equality is intentionally absent.
 
 ## Combination routes
 
-- [Runtime metadata](../../techniques/obscure/runtime-metadata-as-data.md) can supply a cheaper accepted vocabulary.
-- [Symmetry reduction](symmetry-and-periodicity.md) can choose a canonical domain before output.
-- [Pass fusion](pass-fusion-and-streaming.md) becomes possible after order requirements disappear.
+- [Runtime metadata](../obscure/runtime-metadata-as-data.md) can supply a cheaper accepted vocabulary.
+- [Symmetry reduction](../foundations/symmetry-and-periodicity.md) can choose a canonical domain before output.
+- [Pass fusion](../foundations/pass-fusion-and-streaming.md) becomes possible after order requirements disappear.
 - Seed mining can search a large accepted witness space offline.
 - [Validator-aware search](../../research/validator-aware-search.md) can
   co-design witness, label, order, and generator.
@@ -168,7 +168,7 @@ order requirement can also remove storage, comparison logic, and whole passes.
 
 - **Entry title:** Search the space of equivalent valid outputs
 - **Status:** `tested`
-- **Categories:** `problem-solving`, `algorithmic-transformations`, `challenge-contract`
+- **Categories:** `advanced`, `algorithmic-transformations`, `challenge-contract`
 - **Mechanisms:** `equivalence-class`, `constraint-reduction`, `search`
 - **Minimum C#:** 1.0; the baseline's parameterless `Order` requires .NET 7
 - **Reference environment:** C# 14 · .NET 10

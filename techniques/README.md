@@ -10,12 +10,15 @@ level you need.
 
 | Collection | Best for | Typical contents |
 |---|---|---|
-| [Foundations](foundations/README.md) | building a compact, correct baseline | declarations, operators, control flow, strings, LINQ, formatting, I/O |
-| [Advanced](advanced/README.md) | removing larger structures or encoding more state | algebraic encodings, packed data, synthesis, modern APIs, regex transducers |
-| [Obscure](obscure/README.md) | investigating rare or environment-sensitive leverage | exceptions, `dynamic`, runtime metadata, unsafe pointers, compiler quirks |
+| [Foundations](foundations/README.md) | broadly applicable fundamentals | language mechanics plus simpler algorithmic techniques such as bounded state, pass fusion, linearization, and symmetry |
+| [Advanced](advanced/README.md) | demanding but regular C# optimization | complex algorithmic transformations, representations, synthesis, overloads, and advanced APIs with documented semantics |
+| [Obscure](obscure/README.md) | rare, counterintuitive, or unusual leverage | compiler quirks, runtime behavior, exceptional representations, side-effect encodings, unsafe code, and environment dependencies |
 
-These folders are browsing routes, not correctness grades. Every page states
-its own applicability, risk, obscurity, environment, and evidence status.
+The primary folder describes the technique, not merely its difficulty.
+**Obscure takes precedence:** a rare, counterintuitive, or unusual mechanism
+belongs under Obscure even when it is easy to apply. Advanced is reserved for
+demanding techniques that still use regular, explainable C# behavior.
+Every page separately states applicability, risk, environment, and evidence.
 
 ## Choose by the cost you want to remove
 
@@ -25,7 +28,8 @@ its own applicability, risk, obscurity, environment, and evidence status.
 | branches, loops, or repeated state updates | [Control flow and loops](foundations/control-flow-and-loops.md) |
 | parsing, slicing, or rebuilding text | [Strings and text](foundations/strings-and-text.md) |
 | arrays, tables, or fixed mappings | [Data packing and lookups](foundations/data-packing-and-lookups.md) |
-| a whole algorithmic phase | [Algorithmic transformations](advanced/algorithmic-transformations.md) |
+| an avoidable pass, collection, or simple traversal shape | [Algorithmic foundations](foundations/README.md#algorithmic-foundations) |
+| a demanding but regular algorithmic phase | [Algorithmic transformations](advanced/algorithmic-transformations.md) |
 | a large structural opportunity | [Exceptional leverage](exceptional-leverage.md) |
 | a compiler or runtime edge case | [Obscure techniques](obscure/README.md) |
 

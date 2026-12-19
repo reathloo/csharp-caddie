@@ -1,6 +1,6 @@
 # C# Caddie
 
-**A practical encyclopedia of C# code-golf techniques, problem-solving patterns, and reproducible byte savings.**
+**A practical encyclopedia of C# code-golf techniques, problem-solving guidance, and reproducible byte savings.**
 
 [![Verify](https://github.com/reathloo/csharp-caddie/actions/workflows/verify.yml/badge.svg)](https://github.com/reathloo/csharp-caddie/actions/workflows/verify.yml)
 
@@ -30,13 +30,12 @@ needed to reproduce registered comparisons.
 
 | Collection | What you will find |
 |---|---|
-| [Foundations](techniques/foundations/README.md) | broadly useful C# golf mechanics: types, operators, loops, strings, LINQ, formatting, and I/O |
-| [Advanced](techniques/advanced/README.md) | structural encodings, packed representations, synthesis, modern APIs, and proof-sensitive rewrites |
-| [Obscure](techniques/obscure/README.md) | rare compiler, runtime, exception, `dynamic`, unsafe, and environment-dependent techniques |
+| [Foundations](techniques/foundations/README.md) | fundamental, broadly applicable language, library, and simpler algorithmic techniques |
+| [Advanced](techniques/advanced/README.md) | demanding transformations and optimizations built from regular, documented C# behavior |
+| [Obscure](techniques/obscure/README.md) | rare, counterintuitive, or unusual mechanisms, including compiler, runtime, exception, `dynamic`, unsafe, and environment-dependent leverage |
 
-Difficulty and obscurity are not the same. **Advanced** entries usually demand
-more involved reasoning; **Obscure** entries are separated because they are
-unusual, counterintuitive, or especially environment-sensitive.
+Difficulty and obscurity are not the same. Obscure has primary-placement
+precedence: an unusual technique belongs there even when it is not difficult.
 
 ## From challenge to short program
 

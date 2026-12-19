@@ -150,7 +150,7 @@ This may replace a temporary when swapping values, but tuple syntax is not autom
 - Reused variables may prevent recursion, reentrancy, or another type-specific saving.
 
 See [compiler inference](compiler-and-language-rules.md),
-[compound-assignment conversions](../advanced/compound-assignment-conversions.md),
+[compound-assignment conversions](../obscure/compound-assignment-conversions.md),
 [dynamic declaration compression](../obscure/dynamic-declaration-compression.md),
 and [modern language shortcuts](../advanced/modern-language-shortcuts.md).
 

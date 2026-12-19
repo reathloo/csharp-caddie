@@ -71,14 +71,14 @@ submission scope.
 
 ## Combination routes
 
-- [LINQ terminal operators as loop shells](../../techniques/obscure/linq-terminal-operators-as-loop-shells.md)
+- [LINQ terminal operators as loop shells](linq-terminal-operators-as-loop-shells.md)
   can supply a writable per-element parameter.
-- [Side-effect expression weaving](../../techniques/advanced/side-effect-expression-weaving.md)
+- [Side-effect expression weaving](side-effect-expression-weaving.md)
   can update the carrier while producing a control value.
-- [Tuple expression sequencing](../../techniques/advanced/tuple-expression-sequencing.md)
+- [Tuple expression sequencing](tuple-expression-sequencing.md)
   can order several carrier updates.
-- [Packed bitset lookups](../../techniques/advanced/packed-bitset-lookups.md)
-  and [BigInteger digit-vector DP](../../techniques/advanced/big-integer-digit-vectorization.md)
+- [Packed bitset lookups](../advanced/packed-bitset-lookups.md)
+  and [BigInteger digit-vector DP](big-integer-digit-vectorization.md)
   are numeric encoded-coexistence variants.
 
 ## Evidence boundary
@@ -93,7 +93,7 @@ and differential harness are all published.
 - **Entry title:** Fuse several state roles into one representation
 - **Status:** `draft`
 - **Problem signatures:** `parallel-state`, `duplicated-state`, `stored-output`, `phase-local-state`
-- **Categories:** `algorithmic-transformations`, `problem-solving`, `data-packing-and-lookups`
+- **Categories:** `obscure`, `algorithmic-transformations`, `data-packing-and-lookups`
 - **Mechanisms:** `state-role-fusion`, `liveness`, `derived-state`, `representation-reuse`
 - **Measurement scopes:** Technique dependent
 - **Typical impact:** Structural

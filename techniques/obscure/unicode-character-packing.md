@@ -282,7 +282,7 @@ can disappear through a formula, symmetry, generation, or a smaller alphabet.
 
 - [Strings as lookup tables and packed data](../foundations/data-packing-and-lookups.md)
 - [Character arithmetic and Unicode source costs](../foundations/characters-and-unicode.md)
-- [Packed bitsets](packed-bitset-lookups.md)
+- [Packed bitsets](../advanced/packed-bitset-lookups.md)
 - [Representation strategies](../../problem-solving/representation-strategies.md)
 - [Packing optimizer research plan](../../research/packing-optimizer.md)
 
@@ -319,7 +319,7 @@ Negative byte savings mean that the packed source is larger.
 
 - **Entry title:** Unicode character packing
 - **Status:** `compiled`
-- **Categories:** `advanced`, `characters-and-unicode`, `data-packing-and-lookups`
+- **Categories:** `obscure`, `characters-and-unicode`, `data-packing-and-lookups`
 - **Mechanisms:** `encoding`, `number-theory`, `representation`
 - **Minimum C#:** 1.0 for 2:1; `Rune` enumeration requires a compatible modern .NET runtime
 - **Reference environment:** C# 14 · .NET 10

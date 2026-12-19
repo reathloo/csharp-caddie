@@ -135,11 +135,11 @@ coprimality, invalid-state, overflow, and traversal-order obligations; see the
 
 ## Related techniques
 
-- [Finite-domain behavior](../../problem-solving/patterns/finite-domain-behavior.md)
-- [Packed bitsets](packed-bitset-lookups.md)
-- [Search-synthesized hashes](search-synthesized-hash-lookups.md)
-- [Numeric-domain abuse](../obscure/numeric-domain-abuse.md)
-- [Bounded recurrence state](../../problem-solving/patterns/bounded-state-recurrences.md)
+- [Finite-domain behavior](../advanced/finite-domain-behavior.md)
+- [Packed bitsets](../advanced/packed-bitset-lookups.md)
+- [Search-synthesized hashes](../advanced/search-synthesized-hash-lookups.md)
+- [Numeric-domain abuse](numeric-domain-abuse.md)
+- [Bounded recurrence state](../foundations/bounded-state-recurrences.md)
 - [Product-state encodings](../../research/product-state-encodings.md)
 
 ## Provenance
@@ -171,7 +171,7 @@ compilation, measurement, and differential execution.
 
 - **Entry title:** Algebraic state encodings
 - **Status:** `tested`
-- **Categories:** `advanced`, `algorithmic-transformations`, `data-packing-and-lookups`
+- **Categories:** `obscure`, `algorithmic-transformations`, `data-packing-and-lookups`
 - **Mechanisms:** `state-relabeling`, `modular-arithmetic`, `co-synthesis`
 - **Minimum C#:** 1.0
 - **Reference environment:** C# 14 · .NET 10

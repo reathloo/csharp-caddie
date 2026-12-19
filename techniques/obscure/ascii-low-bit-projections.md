@@ -140,7 +140,7 @@ These expressions project bit patterns; they do not validate the input class. Th
 
 - [Characters and Unicode](../foundations/characters-and-unicode.md)
 - [Bitwise operations](../foundations/bitwise-operations.md)
-- [Packed integer lookups](packed-bitset-lookups.md)
+- [Packed integer lookups](../advanced/packed-bitset-lookups.md)
 - [Packed alphabet combination](../../combinations/packed-alphabet-lookup.md)
 - [Compound-assignment conversions](compound-assignment-conversions.md)
 
@@ -172,7 +172,7 @@ reconstructed.
 
 - **Entry title:** ASCII low-bit projections as parsers and case folders
 - **Status:** `compiled`
-- **Categories:** `advanced`, `characters-and-unicode`, `bitwise-operations`
+- **Categories:** `obscure`, `characters-and-unicode`, `bitwise-operations`
 - **Mechanisms:** `encoding`, `bitwise`, `parsing`
 - **Minimum C#:** 1.0
 - **Minimum runtime:** Not specified

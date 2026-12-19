@@ -7,8 +7,8 @@
 Changing the algorithm can save more source than shortening individual tokens.
 If you are starting from the shape of a challenge rather than a known mechanism,
 use the [problem-solving map](../../problem-solving/README.md) first.
-Verified structural patterns are indexed under
-[Algorithmic patterns](../../problem-solving/patterns/README.md).
+Verified structural techniques are indexed under
+[Foundational algorithmic techniques](../foundations/README.md#algorithmic-foundations).
 
 
 <details>
@@ -81,7 +81,7 @@ A variable can sometimes serve multiple roles at different points in the algorit
 
 For the stronger case where input, working structure, visited information,
 current state, delimiter, or output share one recoverable representation, use
-the [state-role fusion pattern](../../problem-solving/patterns/state-role-fusion.md).
+the [state-role fusion technique](../obscure/state-role-fusion.md).
 
 ## Boundaries and related techniques
 

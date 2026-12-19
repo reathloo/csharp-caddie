@@ -198,13 +198,13 @@ complete downstream behavior, not only the first visible value.
 
 ## Combination routes
 
-- Combine phase-typed state with [side-effect expression weaving](../advanced/side-effect-expression-weaving.md)
+- Combine phase-typed state with [side-effect expression weaving](side-effect-expression-weaving.md)
   only after fixing the runtime type at each evaluation point.
-- [Tuple expression sequencing](../advanced/tuple-expression-sequencing.md) can order a
+- [Tuple expression sequencing](tuple-expression-sequencing.md) can order a
   final use of the old runtime type before assigning the next phase's value.
-- A [pattern capture](../advanced/pattern-captures-as-temporaries.md) is safer when the goal
+- A [pattern capture](pattern-captures-as-temporaries.md) is safer when the goal
   is only to name one repeated expression without changing its static type.
-- [Compound assignment conversions](../advanced/compound-assignment-conversions.md) may
+- [Compound assignment conversions](compound-assignment-conversions.md) may
   already provide the narrowing conversion that a dynamic candidate was meant
   to avoid.
 - [Break-even aliasing](../advanced/break-even-aliasing.md) can freeze one overload in a

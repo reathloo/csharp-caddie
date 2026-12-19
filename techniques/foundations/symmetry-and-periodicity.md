@@ -1,6 +1,6 @@
 # Reduce periodic and symmetric behavior
 
-> **Level:** Expert · **Applicability:** Narrow Special Case · **Risk:** Assumption Sensitive · **Obscurity:** Obscure
+> **Level:** Intermediate · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 A lookup may repeat because its input first enters a cycle and then reflects
 around a midpoint. Reducing the input to that canonical position can replace
@@ -68,10 +68,10 @@ inputs requires normalization whose source cost must be counted.
 
 ## Related techniques
 
-- [Arithmetic and numerics](../../techniques/foundations/arithmetic-and-numerics.md)
-- [Numeric-domain abuse](../../techniques/obscure/numeric-domain-abuse.md)
-- [Packed bitsets](../../techniques/advanced/packed-bitset-lookups.md)
-- [Finite-domain behavior](finite-domain-behavior.md)
+- [Arithmetic and numerics](arithmetic-and-numerics.md)
+- [Numeric-domain abuse](../obscure/numeric-domain-abuse.md)
+- [Packed bitsets](../advanced/packed-bitset-lookups.md)
+- [Finite-domain behavior](../advanced/finite-domain-behavior.md)
 
 ## Verification
 
@@ -92,7 +92,7 @@ periods. Negative inputs were exercised separately as failure cases.
 - **Entry title:** Reduce periodic and symmetric behavior
 - **Status:** `tested`
 - **Problem signatures:** `periodicity`, `symmetry`, `repeated-table`
-- **Categories:** `problem-solving`, `algorithmic-transformations`, `arithmetic-and-numerics`
+- **Categories:** `foundations`, `algorithmic-transformations`, `arithmetic-and-numerics`
 - **Mechanisms:** `modular-reduction`, `reflection`, `formula`, `domain-restriction`
 - **Minimum C#:** 1.0
 - **Minimum runtime:** Not specified

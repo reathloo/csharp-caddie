@@ -84,7 +84,7 @@ If the left operand reads a scalar and the right operand mutates it, subtraction
 c-(c^=b)
 ```
 
-Summing a chain of such differences cancels every intermediate state. The reusable form, overflow boundary, and measured comparison are documented in [telescoping state differences](telescoping-state-differences.md).
+Summing a chain of such differences cancels every intermediate state. The reusable form, overflow boundary, and measured comparison are documented in [telescoping state differences](../advanced/telescoping-state-differences.md).
 
 This is valid only when the chosen operator does not short-circuit the required operand. `&&`, `||`, `??`, `?.`, and `?:` evaluate some operands conditionally.
 
@@ -105,7 +105,7 @@ Document the timeline explicitly. Two expressions with the same final values can
 - [Operators and Boolean logic](../foundations/operators-and-booleans.md)
 - [Control flow and loops](../foundations/control-flow-and-loops.md)
 - [Compound-assignment conversions](compound-assignment-conversions.md)
-- [Telescoping state differences](telescoping-state-differences.md)
+- [Telescoping state differences](../advanced/telescoping-state-differences.md)
 - [Flatten-grid combination](../../combinations/flatten-grid-while-writing.md)
 
 ## Provenance
@@ -130,7 +130,7 @@ Post-decrement termination, forced Boolean evaluation, and zero-valued side-effe
 
 - **Entry title:** Weaving state changes through value expressions
 - **Status:** `compiled`
-- **Categories:** `advanced`, `operators-and-booleans`, `control-flow-and-loops`
+- **Categories:** `obscure`, `operators-and-booleans`, `control-flow-and-loops`
 - **Mechanisms:** `side-effects`, `evaluation-order`, `control-flow`, `arithmetic`
 - **Minimum C#:** 1.0
 - **Minimum runtime:** Not specified

@@ -3,7 +3,7 @@
   "cases": [
     {
       "id": "conservation-law-counting",
-      "entry": "problem-solving/patterns/conservation-law-counting.md",
+      "entry": "techniques/obscure/conservation-law-counting.md",
       "scope": "function",
       "profile": {
         "targetFramework": "net10.0",
@@ -26,7 +26,7 @@
     },
     {
       "id": "algebraic-state-encodings",
-      "entry": "techniques/advanced/algebraic-state-encodings.md",
+      "entry": "techniques/obscure/algebraic-state-encodings.md",
       "scope": "function",
       "profile": {
         "targetFramework": "net10.0",
@@ -49,7 +49,7 @@
     },
     {
       "id": "big-integer-digit-vectorization",
-      "entry": "techniques/advanced/big-integer-digit-vectorization.md",
+      "entry": "techniques/obscure/big-integer-digit-vectorization.md",
       "scope": "function",
       "profile": {
         "targetFramework": "net10.0",
@@ -68,6 +68,52 @@
       },
       "verification": {
         "program": "{{SOURCE}}for(int n=0;n<65536;n++){var s=\"\";for(int i=0;i<16;i++)s+=\"()\"[n>>i&1];Console.Write(f(s)+\",\");}"
+      }
+    },
+    {
+      "id": "gray-code-traversal",
+      "entry": "techniques/foundations/gray-code-traversal.md",
+      "scope": "function",
+      "profile": {
+        "targetFramework": "net10.0",
+        "languageVersion": "14.0",
+        "implicitUsings": true
+      },
+      "baseline": {
+        "source": "int G(int n){int p=1;for(;p<=n;p*=2);p/=2;return p>1?p+G(2*p-1-n):n;}",
+        "characters": 69,
+        "utf8Bytes": 69
+      },
+      "golfed": {
+        "source": "int G(int n)=>n^n/2;",
+        "characters": 20,
+        "utf8Bytes": 20
+      },
+      "verification": {
+        "program": "{{SOURCE}}for(int n=0;n<65536;n++)Console.Write(G(n)+\",\");"
+      }
+    },
+    {
+      "id": "next-fixed-popcount-mask",
+      "entry": "techniques/obscure/next-fixed-popcount-mask.md",
+      "scope": "function",
+      "profile": {
+        "targetFramework": "net10.0",
+        "languageVersion": "14.0",
+        "implicitUsings": true
+      },
+      "baseline": {
+        "source": "int N(int v){for(int n=v+1;;n++)if(int.PopCount(n)==int.PopCount(v))return n;}",
+        "characters": 78,
+        "utf8Bytes": 78
+      },
+      "golfed": {
+        "source": "int N(int v){var t=(v|v-1)+1;return t|(t&-t)/(v&-v)/2-1;}",
+        "characters": 57,
+        "utf8Bytes": 57
+      },
+      "verification": {
+        "program": "{{SOURCE}}for(int v=1;v<65535;v++)Console.Write(N(v)+\",\");"
       }
     },
     {
@@ -123,7 +169,7 @@
     },
     {
       "id": "compound-assignment-char-chain",
-      "entry": "techniques/advanced/compound-assignment-conversions.md",
+      "entry": "techniques/obscure/compound-assignment-conversions.md",
       "scope": "function",
       "profile": {
         "targetFramework": "net10.0",

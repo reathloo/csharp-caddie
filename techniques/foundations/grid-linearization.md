@@ -1,6 +1,6 @@
 # Linearize rectangular traversals
 
-> **Level:** Advanced · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
+> **Level:** Intermediate · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 Nested loops often exist only to enumerate a rectangular Cartesian product.
 One linear index can encode both coordinates and remove a loop header.
@@ -76,10 +76,10 @@ The win grows when one or both coordinates can be omitted downstream.
 
 ## Related techniques
 
-- [Control flow and loops](../../techniques/foundations/control-flow-and-loops.md)
+- [Control flow and loops](control-flow-and-loops.md)
 - [Flatten a fixed grid while writing](../../combinations/flatten-grid-while-writing.md)
-- [Strings as lookup tables](../../techniques/foundations/data-packing-and-lookups.md)
-- [Bitwise operations](../../techniques/foundations/bitwise-operations.md)
+- [Strings as lookup tables](data-packing-and-lookups.md)
+- [Bitwise operations](bitwise-operations.md)
 
 ## Verification
 
@@ -101,7 +101,7 @@ outside the equivalence domain.
 - **Entry title:** Linearize rectangular traversals
 - **Status:** `tested`
 - **Problem signatures:** `nested-loops`, `rectangular-grid`, `row-major-order`
-- **Categories:** `problem-solving`, `algorithmic-transformations`, `control-flow-and-loops`
+- **Categories:** `foundations`, `algorithmic-transformations`, `control-flow-and-loops`
 - **Mechanisms:** `loop-flattening`, `coordinate-encoding`, `quotient-remainder`
 - **Minimum C#:** 1.0
 - **Minimum runtime:** Not specified

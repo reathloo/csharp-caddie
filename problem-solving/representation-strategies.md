@@ -59,13 +59,13 @@ when the new representation removes branches and loop state as well.
 - [Packed bitsets](../techniques/advanced/packed-bitset-lookups.md)
 - [Inverse string lookups](../techniques/advanced/inverse-string-lookups.md)
 - [Search-synthesized hashes](../techniques/advanced/search-synthesized-hash-lookups.md)
-- [ASCII projections](../techniques/advanced/ascii-low-bit-projections.md)
-- [Unicode character packing](../techniques/advanced/unicode-character-packing.md)
-- [Base conversion as decompression](../techniques/advanced/base-conversion-decompression.md)
+- [ASCII projections](../techniques/obscure/ascii-low-bit-projections.md)
+- [Unicode character packing](../techniques/obscure/unicode-character-packing.md)
+- [Base conversion as decompression](../techniques/obscure/base-conversion-decompression.md)
 - [Runtime metadata as data](../techniques/obscure/runtime-metadata-as-data.md)
-- [Algebraic state encodings](../techniques/advanced/algebraic-state-encodings.md)
-- [BigInteger digit-vector DP](../techniques/advanced/big-integer-digit-vectorization.md)
-- [Finite-domain behavior](patterns/finite-domain-behavior.md)
+- [Algebraic state encodings](../techniques/obscure/algebraic-state-encodings.md)
+- [BigInteger digit-vector DP](../techniques/obscure/big-integer-digit-vectorization.md)
+- [Finite-domain behavior](../techniques/advanced/finite-domain-behavior.md)
 
 For a complete comparison, record rejected representations as well as the
 winner. Their break-even points are reusable knowledge.

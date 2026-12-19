@@ -1,6 +1,6 @@
 # Modern C# syntax with structural savings
 
-> **Level:** Expert · **Applicability:** Common Constraint · **Risk:** Implementation Dependent · **Obscurity:** Obscure
+> **Level:** Expert · **Applicability:** Common Constraint · **Risk:** Version Sensitive · **Obscurity:** Uncommon
 
 Several recent C# features remove entire declarations or branches rather than abbreviating one operator.
 

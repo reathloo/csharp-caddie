@@ -56,7 +56,7 @@ Research is promoted according to the kind of evidence it produces:
 
 ```text
 candidate → verified mechanism → technique entry
-          → reusable structural change → algorithmic pattern
+          → reusable structural change → foundational, advanced, or obscure technique
           → contributor-approved evidence → redacted mechanism study
 ```
 

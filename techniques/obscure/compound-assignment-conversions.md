@@ -103,10 +103,10 @@ A compound assignment is a value-producing expression. `x+=y` returns the value 
 
 - [Operators and Boolean logic](../foundations/operators-and-booleans.md)
 - [Declarations and types](../foundations/declarations-and-types.md)
-- [Numeric-domain abuse](../obscure/numeric-domain-abuse.md)
+- [Numeric-domain abuse](numeric-domain-abuse.md)
 - [Side-effect expression weaving](side-effect-expression-weaving.md)
 - [ASCII low-bit projections](ascii-low-bit-projections.md)
-- [Telescoping state differences](telescoping-state-differences.md)
+- [Telescoping state differences](../advanced/telescoping-state-differences.md)
 
 ## Verification
 
@@ -134,7 +134,7 @@ The `byte` example was compiled with .NET SDK 10.0.400 and C# 14. The exact `cha
 
 - **Entry title:** Compound assignment as conditional narrowing and single evaluation
 - **Status:** `tested`
-- **Categories:** `advanced`, `operators-and-booleans`, `declarations-and-types`
+- **Categories:** `obscure`, `operators-and-booleans`, `declarations-and-types`
 - **Mechanisms:** `compiler`, `type-system`, `syntax`
 - **Minimum C#:** 1.0
 - **Minimum runtime:** Not specified

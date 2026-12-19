@@ -1,6 +1,6 @@
 # Telescope state transitions inside an aggregate
 
-> **Level:** Expert · **Applicability:** Narrow Structural Fit · **Risk:** Assumption Sensitive · **Obscurity:** Esoteric
+> **Level:** Expert · **Applicability:** Narrow Structural Fit · **Risk:** Assumption Sensitive · **Obscurity:** Uncommon
 
 When a loop repeatedly mutates one scalar but needs only the sum of each old-to-new difference, the intermediate terms cancel. A value-producing mutation can therefore expose the complete result directly to `Sum`.
 
@@ -69,11 +69,11 @@ Computing only the final state also loses information when the loop needs anothe
 
 ## Combinations
 
-- [Side-effect expression weaving](side-effect-expression-weaving.md) supplies the evaluation-order pattern.
-- [Compound-assignment conversions](compound-assignment-conversions.md) can keep a narrow state type while returning the stored value.
+- [Side-effect expression weaving](../obscure/side-effect-expression-weaving.md) supplies the evaluation-order pattern.
+- [Compound-assignment conversions](../obscure/compound-assignment-conversions.md) can keep a narrow state type while returning the stored value.
 - [LINQ terminal operators as loop shells](../obscure/linq-terminal-operators-as-loop-shells.md) explains when `Sum` is a competitive traversal frame.
-- [ASCII low-bit projections](ascii-low-bit-projections.md) can turn input characters into transition values without parsing.
-- [State-role fusion](../../problem-solving/patterns/state-role-fusion.md) helps when the same scalar must serve as input character, transition state, and candidate score.
+- [ASCII low-bit projections](../obscure/ascii-low-bit-projections.md) can turn input characters into transition values without parsing.
+- [State-role fusion](../obscure/state-role-fusion.md) helps when the same scalar must serve as input character, transition state, and candidate score.
 
 ## Verification
 

@@ -110,7 +110,7 @@ Modern features with unusually large structural savings—natural lambda types, 
 
 Continue with [declarations and target typing](declarations-and-types.md),
 [modern language shortcuts](../advanced/modern-language-shortcuts.md),
-[tuple expression sequencing](../advanced/tuple-expression-sequencing.md),
+[tuple expression sequencing](../obscure/tuple-expression-sequencing.md),
 and [common false optimizations](../../pitfalls/common-false-optimizations.md).
 
 ## Measurement summary

@@ -131,7 +131,7 @@ The project compiler option can enable checked arithmetic. Constant expressions 
 
 - [Arithmetic and numerics](../foundations/arithmetic-and-numerics.md)
 - [Bitwise operations](../foundations/bitwise-operations.md)
-- [Compound-assignment conversions](../advanced/compound-assignment-conversions.md)
+- [Compound-assignment conversions](compound-assignment-conversions.md)
 - [Packed integer lookups](../advanced/packed-bitset-lookups.md)
 
 ## Verification

@@ -99,7 +99,7 @@ event is predictable and no uncounted operation produces the same change.
 - Search a modulus larger than the maximum answer so a congruence determines
   the exact result.
 - Let a generated or packed representation supply the final-state potential.
-- Combine with [bounded state](bounded-state-recurrences.md) when the potential
+- Combine with [bounded state](../foundations/bounded-state-recurrences.md) when the potential
   still needs a small recurrence.
 
 ## Provenance
@@ -133,7 +133,7 @@ exactly rather than sampling it.
 - **Entry title:** Count events through a conservation law
 - **Status:** `tested`
 - **Problem signatures:** `event-count`, `fixed-delta`, `simulation`
-- **Categories:** `problem-solving`, `algorithmic-transformations`, `arithmetic-and-numerics`
+- **Categories:** `obscure`, `algorithmic-transformations`, `arithmetic-and-numerics`
 - **Mechanisms:** `invariant`, `potential-function`, `conservation-law`
 - **Minimum C#:** 3.0
 - **Reference environment:** C# 14 · .NET 10

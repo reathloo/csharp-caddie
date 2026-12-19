@@ -106,10 +106,10 @@ suffix.
 ## Related techniques
 
 - [Unicode character packing](unicode-character-packing.md)
-- [Packed bitsets](packed-bitset-lookups.md)
+- [Packed bitsets](../advanced/packed-bitset-lookups.md)
 - [Strings as packed data](../foundations/data-packing-and-lookups.md)
 - [Representation strategies](../../problem-solving/representation-strategies.md)
-- [Equivalent-output search](../../problem-solving/patterns/equivalent-output-search.md)
+- [Equivalent-output search](../advanced/equivalent-output-search.md)
 
 ## Provenance
 
@@ -136,7 +136,7 @@ as UTF-8 without BOM and without a trailing newline.
 
 - **Entry title:** Base conversion as a decompressor
 - **Status:** `compiled`
-- **Categories:** `advanced`, `data-packing-and-lookups`, `formatting`
+- **Categories:** `obscure`, `data-packing-and-lookups`, `formatting`
 - **Mechanisms:** `encoding`, `library-substitution`, `representation`
 - **Minimum C#:** 1.0
 - **Reference environment:** C# 14 · .NET 10

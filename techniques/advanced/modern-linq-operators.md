@@ -1,6 +1,6 @@
 # Modern LINQ operators that erase lambdas and groupings
 
-> **Level:** Advanced · **Applicability:** Common Constraint · **Risk:** Assumption Sensitive · **Obscurity:** Obscure
+> **Level:** Advanced · **Applicability:** Common Constraint · **Risk:** Version Sensitive · **Obscurity:** Uncommon
 
 Recent .NET releases added operators whose names are shorter than the selector/grouping pipelines they replace. They matter most when LINQ is already available in the measurement profile.
 

@@ -92,7 +92,7 @@ batch acceptance.
 
 ## Related established techniques
 
-- [Equivalent-output search](patterns/equivalent-output-search.md) uses genuine
+- [Equivalent-output search](../techniques/advanced/equivalent-output-search.md) uses genuine
   validator freedom and can remain correct for every permitted input.
 - [Runtime metadata as data](../techniques/obscure/runtime-metadata-as-data.md)
   can replace embedded strings under a pinned, stable runtime.

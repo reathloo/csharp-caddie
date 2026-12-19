@@ -255,10 +255,10 @@ even though the `BigInteger` calculation itself remains perfectly valid.
 
 ## Related techniques
 
-- [Packed bitsets](packed-bitset-lookups.md)
+- [Packed bitsets](../advanced/packed-bitset-lookups.md)
 - [Base conversion as decompression](base-conversion-decompression.md)
-- [Bounded recurrence state](../../problem-solving/patterns/bounded-state-recurrences.md)
-- [Pass fusion and streaming](../../problem-solving/patterns/pass-fusion-and-streaming.md)
+- [Bounded recurrence state](../foundations/bounded-state-recurrences.md)
+- [Pass fusion and streaming](../foundations/pass-fusion-and-streaming.md)
 - [Packing optimizer research plan](../../research/packing-optimizer.md)
 
 ## Provenance
@@ -296,7 +296,7 @@ type, so it does not assume a free import.
 
 - **Entry title:** BigInteger digit-vector dynamic programming
 - **Status:** `tested`
-- **Categories:** `advanced`, `algorithmic-transformations`, `data-packing-and-lookups`
+- **Categories:** `obscure`, `algorithmic-transformations`, `data-packing-and-lookups`
 - **Mechanisms:** `digit-vector`, `dynamic-programming`, `packed-arithmetic`
 - **Minimum C#:** 3.0
 - **Minimum runtime:** .NET Framework 4.0 or compatible .NET

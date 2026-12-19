@@ -77,7 +77,7 @@ nullable or reference-typed expression that may produce `null`.
 - [Pattern matching](../foundations/pattern-matching.md)
 - [Side-effect expression weaving](side-effect-expression-weaving.md)
 - [Compiler and language rules](../foundations/compiler-and-language-rules.md)
-- [Void calls as false predicates](../obscure/void-calls-as-false-predicates.md)
+- [Void calls as false predicates](void-calls-as-false-predicates.md)
 
 ## Provenance
 
@@ -105,7 +105,7 @@ and rejected with CS8117.
 
 - **Entry title:** Bind temporary values inside patterns
 - **Status:** `tested`
-- **Categories:** `advanced`, `pattern-matching`, `compiler-and-language-rules`
+- **Categories:** `obscure`, `pattern-matching`, `compiler-and-language-rules`
 - **Mechanisms:** `pattern-capture`, `temporary-elimination`, `definite-assignment`, `expression-shaping`
 - **Minimum C#:** 8.0
 - **Minimum runtime:** Not specified

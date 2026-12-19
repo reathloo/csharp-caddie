@@ -2,32 +2,26 @@
 
 [C# Caddie](../../README.md) · [Techniques](../README.md) · [Catalog](../catalog.md)
 
-Advanced entries change representation, state, traversal, or library shape to
-remove more than local syntax. Their savings usually depend on a precisely
-declared domain and a complete-source break-even calculation.
+Advanced entries are demanding algorithmic transformations, complex language
+mechanisms, and sophisticated optimizations based on regular, documented C#
+behavior. They are proof- or representation-heavy without primarily depending
+on a rare or counterintuitive mechanism.
 
 ## Algorithms and representations
 
 | Technique | Main leverage |
 |---|---|
 | [Algorithmic transformations](algorithmic-transformations.md) | replace a phase, traversal, or stored intermediate result |
-| [Algebraic state encodings](algebraic-state-encodings.md) | relabel states until a table becomes arithmetic |
-| [BigInteger digit-vector DP](big-integer-digit-vectorization.md) | update many bounded state lanes with one integer operation |
+| [Equivalent-output search](equivalent-output-search.md) | choose the cheapest representative accepted by the contract |
+| [Finite-domain behavior](finite-domain-behavior.md) | replace computation with a complete bounded behavior table |
 | [Packed bitset lookups](packed-bitset-lookups.md) | encode finite membership as integer bits |
 | [Inverse string lookups](inverse-string-lookups.md) | reverse a finite mapping to shorten the carrier |
 | [Search-synthesized hashes](search-synthesized-hash-lookups.md) | synthesize a finite-domain index and table together |
-| [Base conversion as decompression](base-conversion-decompression.md) | let a short library call expand structured digit data |
-| [Unicode character packing](unicode-character-packing.md) | store several values per source scalar under character scoring |
 
 ## Expressions, APIs, and state
 
 | Technique | Main leverage |
 |---|---|
-| [ASCII low-bit projections](ascii-low-bit-projections.md) | replace parsing or classification with bounded bit arithmetic |
-| [Compound-assignment conversions](compound-assignment-conversions.md) | combine mutation, narrowing, and single evaluation |
-| [Pattern captures as temporaries](pattern-captures-as-temporaries.md) | bind a reusable value inside an expression |
-| [Tuple expression sequencing](tuple-expression-sequencing.md) | sequence effects and select one result |
-| [Side-effect expression weaving](side-effect-expression-weaving.md) | make state changes also produce control or output values |
 | [Telescoping state differences](telescoping-state-differences.md) | cancel adjacent old/new states inside an aggregate |
 | [Regex transducers](regex-transducers.md) | combine recognition, traversal, and rebuilding |
 | [Break-even aliasing](break-even-aliasing.md) | compare fixed declaration cost with repeated call savings |
@@ -40,5 +34,6 @@ declared domain and a complete-source break-even calculation.
 > counterexample, measurement scope, and evidence status before transferring a
 > technique to another challenge.
 
-For rare compiler, runtime, unsafe, or exception-driven mechanisms, continue to
-[Obscure techniques](../obscure/README.md).
+For rare, counterintuitive, compiler/runtime-dependent, unsafe, or otherwise
+unusual mechanisms, continue to [Obscure techniques](../obscure/README.md), even
+when the technique is not difficult.

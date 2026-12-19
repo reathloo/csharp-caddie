@@ -2,9 +2,10 @@
 
 [C# Caddie](../../README.md) · [Techniques](../README.md) · [Catalog](../catalog.md)
 
-Foundations are the broadly reusable mechanics that shape most C# golf. Start
-here to make a correct solution compact before reaching for narrow compiler or
-runtime behavior.
+Foundations are basic, relatively broadly applicable techniques. They include
+ordinary language and library mechanics as well as simpler algorithmic
+transformations that should be checked before specialized representations or
+unusual runtime behavior.
 
 ## Language and control
 
@@ -30,6 +31,16 @@ runtime behavior.
 | [Formatting](formatting.md) | format strings can replace padding or control flow |
 | [Functions, lambdas, and recursion](functions-lambdas-and-recursion.md) | signatures, delegates, helpers, or repeated calls are expensive |
 | [Runtime and project configuration](runtime-and-project-configuration.md) | wrappers, imports, aliases, or compiler options affect the score |
+
+## Algorithmic foundations
+
+| Technique | Main leverage |
+|---|---|
+| [Bounded recurrence state](bounded-state-recurrences.md) | retain only the fixed history that future steps need |
+| [Pass fusion and streaming](pass-fusion-and-streaming.md) | remove an intermediate collection and traversal |
+| [Grid linearization](grid-linearization.md) | replace rectangular nested loops with one encoded index |
+| [Gray-code traversal](gray-code-traversal.md) | enumerate binary states while toggling exactly one bit |
+| [Symmetry and periodicity](symmetry-and-periodicity.md) | reduce repeated behavior to a canonical range or formula |
 
 After the baseline is compact, continue with [Advanced techniques](../advanced/README.md)
 or inspect unusual environment-dependent options under

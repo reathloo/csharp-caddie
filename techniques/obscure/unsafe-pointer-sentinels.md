@@ -71,7 +71,7 @@ Milk's public C# answer to “Is it a Bumpy Word?”, improved with suggestions 
 - [Exception-terminated iteration](exception-terminated-iteration.md)
 - [Strings and text](../foundations/strings-and-text.md)
 - [Runtime and unsafe configuration](../foundations/runtime-and-project-configuration.md)
-- [Side-effect expression weaving](../advanced/side-effect-expression-weaving.md)
+- [Side-effect expression weaving](side-effect-expression-weaving.md)
 
 ## Verification
 

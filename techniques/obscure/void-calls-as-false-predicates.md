@@ -58,8 +58,8 @@ semantic promise of every C# implementation or future compiler.
 ## Related techniques
 
 - [Collections and LINQ](../foundations/collections-and-linq.md)
-- [Side-effect expression weaving](../advanced/side-effect-expression-weaving.md)
-- [Pattern captures as temporaries](../advanced/pattern-captures-as-temporaries.md)
+- [Side-effect expression weaving](side-effect-expression-weaving.md)
+- [Pattern captures as temporaries](pattern-captures-as-temporaries.md)
 - [Current code.golf C# profile](../../reference/code-golf-platform-profile.md)
 
 ## Provenance

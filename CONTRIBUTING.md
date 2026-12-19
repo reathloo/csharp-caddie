@@ -19,14 +19,23 @@ Ideas without a demonstrated saving may still belong under `research/candidates/
 
 Every technique has one primary page:
 
-- `techniques/foundations/` for broadly reusable language and library mechanics;
-- `techniques/advanced/` for structural, representation-heavy, or proof-sensitive techniques;
-- `techniques/obscure/` for rare compiler, runtime, exception, unsafe, or environment-dependent leverage.
+- `techniques/foundations/` for fundamental, relatively broadly applicable
+  language, library, and simpler algorithmic techniques;
+- `techniques/advanced/` for demanding algorithmic transformations, complex
+  language mechanisms, and advanced optimizations based on regular,
+  explainable C# behavior;
+- `techniques/obscure/` for rare, counterintuitive, or unusual techniques,
+  especially compiler quirks, runtime behavior, exceptional language
+  mechanisms, unsafe code, and environment-dependent leverage.
+
+Obscure has precedence for primary placement. A technique whose defining
+mechanism is unusual belongs under `techniques/obscure/` even when it is easy to
+apply. Difficulty alone does not make a technique obscure.
 
 Use metadata and `techniques/catalog.md` for secondary topics instead of
-duplicating the page. General problem-recognition strategies belong in
-`problem-solving/patterns/`; concrete rewrites of an existing algorithm belong
-in `techniques/advanced/algorithmic-transformations.md`. Deliberate
+duplicating the page. Problem recognition and search guidance stay under
+`problem-solving/`; reusable transformations themselves belong in the
+appropriate technique level. Deliberate
 partial-success candidates and environment shortcuts belong in
 `problem-solving/flaky-solutions.md` and `problem-solving/cheeses.md`.
 
@@ -40,8 +49,9 @@ Label each compared code block locally as **Baseline** or **Golfed variant** so 
 
 Directly below the H1 heading, use the compact summary line from the template. It contains only level, applicability, risk, and obscurity and should remain on one Markdown line so GitHub renders it horizontally when space permits.
 
-Algorithmic transformation patterns use
-[`templates/algorithmic-pattern-template.md`](templates/algorithmic-pattern-template.md).
+Algorithmic techniques use the same template. Include its recognition signal,
+transformation, invariant, and cost-ledger sections when the entry changes more
+than local syntax.
 Do not publish complete challenge submissions or enough challenge-specific
 constants, payloads, and intermediate steps to reconstruct one. Extract the
 reusable mechanism and demonstrate it with an independently constructed minimal
